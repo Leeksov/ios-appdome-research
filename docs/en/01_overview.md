@@ -8,7 +8,8 @@
 | SDK | Appdome (full suite) |
 | Protection modules | 11 (Anti-Frida, Enclave, SSL, Threat Scope, etc.) |
 | Encrypted imports | 573 out of 754 symbols |
-| Encrypted strings | 588 unique addresses (399 unique values) — **100% decrypted** |
+| Encrypted strings (pool 1) | 588 unique addresses (399 unique values) — **100% decrypted** via Unicorn |
+| Detection flag names | 14 hooking framework names — **100% decrypted** (DobbyHook, Substrate, Frida-Gum, etc.) |
 | dladdr call sites | 9242 |
 | getenv call sites | 155 |
 | String decryption calls | 1042 |

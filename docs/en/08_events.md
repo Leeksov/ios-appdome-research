@@ -193,13 +193,30 @@ Severity 2 = non-critical detection (e.g. suspicious but not confirmed). Severit
 
 ### 14 Named Detection Flags — sub_358670 @ 0x358670
 
-The 15-bit detection bitmask (bits 0–14 at `a1+80`) is converted to human-readable names by `sub_358670`. Each of the 14 bit positions (0–13) maps to a named detection category, computed via a **computed goto** (`BR X9` jump table):
+The 15-bit detection bitmask (bits 0–14 at `a1+80`) is converted to human-readable names by `sub_358670`. Each of the 14 bit positions (0–13) maps to a named detection category, computed via a **computed goto** (`BR X9` jump table at `unk_9D4100`, base `loc_3587C8`).
 
-- Names are **AES-encrypted** using the same T-tables (`BD934C`/`BD974C`/`BD9B4C`/`BD9F4C`) as `sub_2123CC`
-- Each branch decrypts its name independently
-- The function is 76 KB (0x12C40 bytes) — one large decryption routine per flag
+All 14 names have been **fully decrypted** via the same Unicorn Engine approach as `sub_2123CC` (ciphertext at `0xB2E4A4`–`0xB2E598`):
 
-The names themselves are still encrypted; extraction requires the same Unicorn Engine approach as `sub_2123CC`.
+| Bit | Flag name | Type |
+|-----|-----------|------|
+| 0 | `DobbyHook` | Single framework |
+| 1 | `Substrate` | Single framework |
+| 2 | `Substitute` | Single framework |
+| 3 | `Ellekit` | Single framework |
+| 4 | `Fishhook` | Single framework |
+| 5 | `Libhooker` | Single framework |
+| 6 | `Frida-Gum` | Single framework |
+| 7 | `DobbyHook or Substitute` | Compound (2) |
+| 8 | `DobbyHook or Ellekit` | Compound (2) |
+| 9 | `Ellekit or Substrate` | Compound (2) |
+| 10 | `Libhooker or Substitute` | Compound (2) |
+| 11 | `Frida-Gum or DobbyHook` | Compound (2) |
+| 12 | `Frida-Gum, DobbyHook or Ellekit` | Compound (3) |
+| 13 | `Frida-Gum, Ellekit or Substrate` | Compound (3) |
+
+**Key insight**: All 14 flags are **hooking framework detections** — the bitmask tracks which iOS hooking engines (DobbyHook, Cydia Substrate, Substitute, Ellekit, Fishhook, Libhooker, Frida-Gum) have been detected, individually or in combination. Compound flags fire when multiple frameworks are detected simultaneously.
+
+**Technical details**: Each flag name is inline-AES encrypted (76 KB function contains 14 independent AES decryption state machines, one per bit). The T-tables (`BD934C`/`BD974C`/`BD9B4C`/`BD9F4C`) are shared with `sub_2123CC`. Ciphertext pool: `0xB2E4A4` → `0xB2E598` (consecutive null-terminated strings).
 
 ## Event Metadata
 

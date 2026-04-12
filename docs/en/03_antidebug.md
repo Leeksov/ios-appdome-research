@@ -376,6 +376,76 @@ Both `j__CCCrypt` (slot `0x19D`) and `j__$sScPMa` (slot `0x19F`) are encrypted i
 | `-[huebnXtyQVGszmbJGzZTvFnRyKWqPpwHhr viewWillDisappear:]` | 0x17FCC0 |
 | `-[huebnXtyQVGszmbJGzZTvFnRyKWqPpwHhr viewWillLayoutSubviews]` | 0x17FD68 |
 
+## Module Registration — sub_29233C (InitFunc_1 callback) @ 0x29233C
+
+Called as an `InitFunc_1` callback during SDK initialization. Registers all 12 Appdome security modules and encodes the SDK version string.
+
+### Module membership bitset
+
+Iterates the data range `ptr_sub_1C0E68..unk_BF09B0` (24-byte entries, in groups of 2):
+```c
+for each pair (v0, v18) in table:
+    v56[v0]  = 1;  // mark module v0 as present
+    v56[v18] = 1;  // mark module v18 as present
+```
+The result is a 32-byte local bitset `v56[32]` — one flag per module. This is passed to `sub_1C2DC4` before registration.
+
+### Module registration loop
+
+Calls `sub_291DC4(module_id, 1, 0)` for module IDs 1–12:
+```c
+for (v20 = 1; v20 != 13; v20++) {
+    sub_291DC4(v20, 1, 0);   // register module as "available"
+}
+// Then pass-2: sub_291DC4(v0, 0, v1) for ids 13–14 (sub-modules)
+```
+`sub_291DC4` is the Appdome module registration API — each security feature (Anti-Frida, Secure Enclave, SSL, Threat Scope, etc.) registers itself with an ID.
+
+### Version string encoding (anti-tamper probe)
+
+Encodes the `aLibloaderVersi` string (33 bytes) using NEON `vaddq_s8`:
+```c
+// NEON path (16-byte blocks):
+v36 = vaddq_s8(vdupq_n_s8(v31), xmmword_9D3F10);  // index-based offset
+v38[i] = vaddq_s8(vaddq_s8(v36, src_block), 0x05050505...); // shift by 5
+
+// Scalar tail:
+v43[v35] = v35 + aLibloaderVersi[v35] + 5;  // byte = position + char + 5
+```
+The encoded version string is passed to `sub_2244F4` — this function validates the SDK version (the position-dependent encoding means a patched binary will produce a different encoded string, triggering a mismatch).
+
+Sets `byte_C1E274 = 1` and `byte_C1E275 = 1` as initialization completion flags.
+
+## Binary Section Hasher — sub_1BB1E8 @ 0x1BB1E8
+
+Computes SHA-256 integrity hashes over specified binary sections. Called as part of the binary integrity verification pipeline.
+
+### Calling convention
+```c
+sub_1BB1E8(context, a2, output_hash_buf)
+```
+
+### Algorithm
+```c
+v3 = *(DWORD**)(a2 + 64);  // load section descriptor array
+// v3[0] = entry stride, v3[1] = entry count
+
+for (v6 = 0; v6 < v3[1]; v6++) {
+    entry = (char*)v3 + v3[0] * v6;  // entry = base + stride * index
+    // entry layout:
+    //   [+0]  stride (used for indexing)
+    //   [+4]  length of section data (CC_LONG)
+    //   [+8]  section VA / pointer to data
+
+    CC_SHA256(entry + 8, entry_length, output_hash_buf);
+    sub_8D039C(context, *(qword*)(entry+8), output_hash_buf, entry_length);
+}
+```
+
+Each entry describes a binary section: the VA at `+8` and length at `+4`. SHA-256 is computed over the section bytes and forwarded to `sub_8D039C` (the integrity result accumulator). If any section has been patched, the hash will not match the expected value, triggering a detection event.
+
+**Note**: `j___s10Foundation8TimeZoneVMa` is called after SHA-256 to release the temporary buffer — this is Swift Foundation overhead from the interop layer, not a functional integrity check.
+
 ## What is NOT Used
 
 | Technique | Status |
