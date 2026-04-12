@@ -1,0 +1,346 @@
+# Anti-Debug System
+
+## Debugger Detection Methods
+
+### 1. sysctl P_TRACED (10 calls)
+
+**Symbol**: `_sysctl` (decrypted #38)  
+**Stub**: 0x8D0C00
+
+#### How it works:
+```c
+int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()};
+struct kinfo_proc info;
+sysctl(mib, 4, &info, &size, NULL, 0);
+if (info.kp_proc.p_flag & P_TRACED) {
+    // Debugger attached
+}
+```
+
+#### Key trap — AES key poisoning:
+
+**Function**: `sub_2359B8` @ 0x2359B8
+
+Instead of an explicit `if (debugged) exit()` check, Appdome **embeds sysctl into the AES key expansion**:
+
+```
+1. unw_step() — stack unwinding
+2. sysctl(kern.proc.pid) — query P_TRACED
+3. sysctl result is XOR'd with the AES round key
+4. If P_TRACED=0 (clean) → XOR does not change the key → AES works correctly
+5. If P_TRACED=1 (debug) → XOR corrupts the key → AES produces garbage
+6. AES key expansion continues with a CORRUPTED key
+7. ALL encryption in the application stops working
+```
+
+**Why it is impossible to bypass**:
+- No explicit `if/exit` — nothing to patch
+- sysctl result is used as part of the AES key
+- Patching sysctl → different key → encryption broken
+- Even hooking sysctl to return 0 → key will be XOR'd with 0 → may work, but the EXACT original value must be returned
+
+### 2. _kill_debugger (12 calls)
+
+**GOT**: 0xC2C3C0  
+**Stub**: `stub_kill_debugger` @ 0x8D0984
+
+#### Call distribution:
+
+| Address | Context |
+|-------|----------|
+| 0x31C8AC | Inside AES-CTR (main crypto-trap) |
+| 0x1C79D8 | Trampoline |
+| 0x279B70 | Trampoline |
+| 0x308B60 | Trampoline |
+| 0x35427C | Trampoline |
+| 0x3C57F0 | Trampoline |
+| 0x881378 | Trampoline |
+| 0x8A87D8 | Near import resolver |
+| 0x8A8D84 | Near import resolver |
+| 0x8BCB3C | Inside AES-ECB |
+| 0x8BD004 | Trampoline |
+| 0x8C12CC | Final check |
+
+#### Crypto-trap AES-CTR:
+
+**Function**: `appdome_aes_ctr_with_kill_debugger_trap` @ 0x31C818 (3012 bytes)
+
+```
+AES-CTR encryption (T-tables: BD934C/BD974C/BD9B4C/BD9F4C):
+│
+├─ Initialize round keys from v92 (unk_BBA120)
+├─ ▶ BL stub_kill_debugger ◀ ← CALL AT THE BEGINNING
+├─ Main loop:
+│  ├─ SubBytes via T-tables
+│  ├─ ShiftRows + MixColumns  
+│  ├─ AddRoundKey
+│  ├─ XOR plaintext with keystream (veorq_s8 / veor_s8)
+│  ├─ Counter++ (big-endian)
+│  └─ Repeat for each 16-byte block
+├─ Finalization
+└─ Cleanup via sub_8D0228
+```
+
+**If _kill_debugger is NOP'd out**:
+- The function will continue executing
+- But the AES state will be corrupted (the skipped instruction affects registers)
+- Encryption will produce incorrect results
+- The application will crash later at a random location
+
+### 3. Exception Port Check — Thread Architecture
+
+**Symbol**: `exception_port_has_receive_right` (self-import)  
+**GOT**: 0xC2C078  
+**Stub**: `stub_exception_port_has_receive_right` @ 0x8CFEC8
+
+**Launcher**: `sub_3298B0` @ 0x3298B0 → spawns thread via `sub_8B2CC8` @ 0x8B3ACC  
+**Thread function**: `appdome_exception_port_checker_main` @ 0x32A148 (0x3BA8 = 15,272 bytes)  
+**Once guard**: `byte_C242F8` — prevents double execution
+
+#### Thread launch flow (`sub_3298B0`):
+```
+1. Decrypt thread name unk_B2DA70 → unk_C077F2 (via sub_2123CC)
+2. Set thread name via sub_2532D8
+3. Conditional on byte_C07802 (already initialized flag)
+4. sub_8B2CC8(&unk_C077B8, 16, appdome_exception_port_checker_main, &loc_32A14C)
+   └── arg0 = thread name  arg1 = name length
+       arg2 = thread function  arg3 = cleanup callback
+```
+
+Also performs Swift Set operations for framework whitelist checking during launch (same `j___sSh15minimumCapacityShyxGSi_tcfC` pattern as `sub_33D8E8`).
+
+#### Main checker entry (0x32DC50):
+```
+1. Load byte_C242F8 (once guard)
+2. If already set → return immediately
+3. Else → call sub_8C660C(&_dispatch_main_q, &ptr__NSConcreteGlobalBlock)
+         → dispatches checking loop to main GCD queue
+```
+
+#### `stub_exception_port_has_receive_right` — self-referential stub:
+```
+8cfec8  ADRP X16, off_B50C70@PAGE
+8cfecc  LDR  X16, [X16, off_B50C70@PAGEOFF]  ; off_B50C70 → loc_32A150
+8cfed0  BR   X16                              ; jumps BACK INTO exception checker
+```
+
+`off_B50C70` points to `loc_32A150` — a sub-function embedded **inside**
+`appdome_exception_port_checker_main` itself. This self-referential pattern
+fragments analysis.
+
+#### `loc_32A150` — Mach port rights checker:
+```
+1. Stack canary setup (unk_B50538 guard)
+2. Read W0 = [unk_B506B8]  ← mach_task_self_ port value (32-bit)
+3. j__$ss6HasherV8_combineyys6UInt64VF(W0)  ← Swift Hasher._combine(port)
+4. LDRB W8, [SP+6]                           ← read hasher state byte
+5. TST W8, #2                                ← check bit 1
+6. State machine → W14 = 0 or 1
+7. Stack canary check → abort if overwritten
+8. Return W14 & 1
+```
+
+Swift `Hasher._combine` is abused to obfuscate the port rights check —
+the raw port name value is hashed to prevent static analysis of the exact comparison.
+
+#### Runtime symbol resolution inside exception checker:
+```
+dlsym(RTLD_DEFAULT, symbol_at_[X19+0x38])  → stored in off_C07830
+```
+Resolves `task_get_exception_ports` (or related Mach API) **at runtime** to avoid
+having it visible in the import table.
+
+#### How it works (overall):
+```c
+// Mach exception ports — the exception handling mechanism in XNU
+// A debugger (lldb/debugserver) installs an exception handler
+// which creates a receive right on the exception port
+
+// Symbol resolved at runtime via dlsym:
+task_get_exception_ports(mach_task_self(), EXC_MASK_ALL, ...);
+
+// Self-referential stub → loc_32A150:
+if (exception_port_has_receive_right(port)) {
+    // stub_send_gating_event OR sub_3AD5B4(context, severity=2)
+}
+```
+
+**Why it is effective**:
+- lldb MUST register an exception handler to function
+- The exception handler cannot be removed without breaking debugging
+- `task_get_exception_ports` resolved via dlsym — not in the static import table
+- Self-referential stub defeats naive call-graph analysis
+
+### 4. Secure Thread Integrity (11 calls)
+
+**Symbol**: `_check_secure_threads` (self-import)  
+**GOT**: 0xC2C368  
+**Stub**: `stub_check_secure_threads` @ 0x8D0384
+
+#### Crypto-trap AES-ECB:
+
+**Function**: `appdome_aes_ecb_with_check_secure_threads_trap` @ 0x8BB3A4
+
+```
+AES-256 ECB encryption:
+├─ Read InitFunc_1 for key material 
+├─ bswap32() endian conversion
+├─ AES-256 key schedule:
+│  ├─ Nk=8 (256-bit key)
+│  ├─ 14 rounds
+│  ├─ RotWord + SubBytes (via T-tables)
+│  ├─ XOR with Rcon
+│  └─ 60 round keys
+├─ AES block cipher (14 rounds)
+├─ Result → sub_8B57B0
+└─ ▶ BL stub_check_secure_threads ◀ ← CALL AT THE END
+```
+
+#### What _check_secure_threads verifies:
+- All Appdome monitoring threads are alive
+- Threads are not suspended (SIGSTOP)
+- Thread priorities have not been changed
+- Thread stacks have not been modified
+- Thread TLS is intact
+
+## Hardware Crypto Detection — appdome_InitFunc_hw_crypto_check @ 0x46ADC
+
+Runs once at initialization (run-once guard at `byte_BF4198`). Probes ARM64 Crypto Extension instructions by catching SIGILL via exception handling — each instruction is attempted and if it executes without crashing, the corresponding bit is set in `dword_C1E048`.
+
+| Function | Instruction | Feature | Bit in dword_C1E048 |
+|----------|-------------|---------|---------------------|
+| `sub_469C0` | `MOV V15.16B, V15.16B` | NEON | 0x01 |
+| `sub_469C8` | `MRS X0, CNTPCT_EL0` | High-res timer | 0x02 |
+| `sub_469D0` | `AESE V0.16B, V0.16B` | AES Crypto Extension | 0x04 |
+| `sub_469D8` | `SHA1H S0, S0` | SHA1 Crypto Extension | 0x08 |
+| `sub_469E0` | `SHA256SU0 V0.4S, V0.4S` | SHA256 Crypto Extension | 0x10 |
+| `sub_469E8` | `PMULL V0.1Q, V0.1D, V0.1D` | PMULL / AES-GCM | 0x24 |
+
+**What it is used for**: Selects between hardware-accelerated and software AES/SHA implementations at runtime. Also reads/modifies `CFPreferences` during probing. The result bitmask `dword_C1E048` is consulted by the crypto subsystem to choose the fastest available path.
+
+**Anti-tamper relevance**: On emulators or heavily modified kernels, some ARM Crypto Extension instructions may be disabled. If `dword_C1E048` reads as 0, the protection modules may refuse to initialize or report a threat.
+
+Also uses `j___availability_version_check` on `&unk_BBD9FB` — if the iOS version check fails, `dword_C1E048` is set from the version result and the function returns early, skipping the hardware probes.
+
+## Crypto API Usage
+
+| # in blob | Symbol | Usage | Calls |
+|-----------|--------|-------|-------|
+| 29 | `_CC_MD5` | Legacy hashes for compatibility | — |
+| 41 | `_CCHmac` | HMAC-SHA256 for integrity tokens | 3 |
+| 49 | `_CCCrypt` | AES encryption/decryption (primary) | **117** |
+| 57 | `_CC_SHA1` | SHA1 hash | — |
+| 68 | `_CC_SHA256` | SHA256 for code integrity | — |
+| 73 | `_CC_SHA384` | SHA384 for signatures | — |
+
+`_CCCrypt` (117 calls) is used throughout:
+- Detection string decryption
+- Network traffic encryption
+- EFS (encrypted file system)
+- Crypto-trap functions (sections 3.2, 4.1)
+
+`_CCHmac` (3 calls) — integrity tokens:
+
+| Function | Address |
+|---------|---------|
+| `sub_1BAE90` | 0x1BAE90 |
+| `sub_27FD1C` | 0x27FD1C |
+| `sub_280270` | 0x280270 |
+
+## Mach VM / Memory Protection
+
+- **`mach_vm_region`** — string found @ 0xBEE137, but **no xrefs** (dead code or reserved)
+- **NOT present**: `vm_protect`, `vm_read`, `vm_write`, `task_for_pid`, `task_threads`, `task_info`
+- **NOT present**: direct syscalls (`SVC #0x80`) for mach_vm operations
+
+Appdome does **not** use direct VM operations for anti-tamper. Instead:
+- `_dladdr` verifies code origin (9242 calls)
+- AES T-table integrity (corrupted tables → corrupted output)
+- Secure threads monitor memory state
+
+## CCCrypt Anti-Tamper Method Instrumentation
+
+Every instrumented ObjC method starts with a **fake CCCrypt call** — this is NOT real encryption.
+
+### Pattern (in every hooked method):
+```assembly
+; 1. Store [self, classRef] on stack (dataOut)
+STP  X0, X8, [SP]           ; self + OBJC_CLASS__foo → stack buffer
+
+; 2. Load selector name as "algorithm" (garbage arg)
+LDR  X1, [selRef_methodName]
+
+; 3. FAKE CCCrypt call with SP as output, selector as algorithm
+MOV  X0, SP
+BL   j__CCCrypt              ; slot 0x19D — will fail with kCCParamError
+
+; 4. dladdr chain — hook/origin detection
+BL   j__dladdr(self, selector_string)
+BL   j____error              ; get errno ptr → check libc origin
+BL   j__dladdr(errno_ptr, another_selector)
+BL   j__dladdr(self->ivar, setter_selector)
+
+; 5. Cleanup
+BL   j__$sScPMa(errno_result) ; slot 0x19F — likely CFRelease/os_release
+```
+
+### Purpose (what it actually detects):
+1. **CCCrypt hook probe**: if `j__CCCrypt` has been replaced (fishhook/Substrate), the stub's GOT entry points to attacker code. The call itself fails (garbage args), but if it succeeds — CCCrypt was hooked to accept arbitrary input.
+2. **Origin chain**: each `dladdr` verifies the calling address belongs to the expected module (`libloader`, UIKit, libSystem). An inline hook or Frida trampoline would show a different `dli_fname`.
+3. **Anti-analysis padding**: makes static CFG and call-graph analysis much harder.
+
+Both `j__CCCrypt` (slot `0x19D`) and `j__$sScPMa` (slot `0x19F`) are encrypted imports resolved through the AES import resolver at `0x8A8BEC`.
+
+### Example callers of j__CCCrypt:
+| Method | Address |
+|--------|---------|
+| `-[cYmBWSgXWJxYRCHINjHlzUVzCfUOmx viewDidLoad]` | 0x17DD30 |
+| `-[DOCZQhrJogOEKjSlnvKzcqezNhmbTnZrTKmZuQmozQbG viewDidLoad]` | 0x17EB74 |
+| `-[huebnXtyQVGszmbJGzZTvFnRyKWqPpwHhr viewDidLoad]` | 0x17F968 |
+| `-[huebnXtyQVGszmbJGzZTvFnRyKWqPpwHhr viewWillAppear:]` | 0x17FBF8 |
+| `-[huebnXtyQVGszmbJGzZTvFnRyKWqPpwHhr viewWillDisappear:]` | 0x17FCC0 |
+| `-[huebnXtyQVGszmbJGzZTvFnRyKWqPpwHhr viewWillLayoutSubviews]` | 0x17FD68 |
+
+## What is NOT Used
+
+| Technique | Status |
+|---------|--------|
+| `ptrace(PT_DENY_ATTACH)` | NOT present |
+| Inline `SVC #0x80` syscalls | NOT present (instruction not found) |
+| `getppid() != 1` (launchd check) | NOT present |
+| `isatty(STDOUT)` | NOT present |
+| `csops` (code signing ops) | NOT present |
+| `task_for_pid` | NOT present |
+
+## Complete Anti-Debug Map
+
+```
+  [Every ObjC method]
+  ├── CCCrypt(SP, sel, garbage)  ← stub hook probe  (slot 0x19D)
+  ├── dladdr chain (self, errno, ivars) ← origin checks
+  └── $sScPMa(cleanup)                              (slot 0x19F)
+
+                    ┌─── On every crypto call ───┐
+                    │                             │
+┌──────────────┐    │  AES-CTR: _kill_debugger    │
+│   sysctl     │────│  AES-ECB: _check_secure_threads│
+│  P_TRACED    │    │  AES key: sysctl poison     │
+└──────┬───────┘    └─────────────────────────────┘
+       │
+       │            ┌─── Thread (sub_3298B0 spawner) ──────────┐
+       ▼            │                                           │
+  Debugger? ───────▶│  Exception port check (appdome_excpt...) │
+       │            │   └── stub → off_B50C70 → loc_32A150     │
+       │            │   └── Swift Hasher._combine(task_port)   │
+       │            │   └── dlsym(task_get_exception_ports)    │
+       │            │  Secure thread validation                 │
+       │            └──────────┬────────────────────────────────┘
+       │                       │
+       ▼                       ▼
+  ┌─────────────┐    ┌──────────────────┐
+  │ AES key     │    │ _send_gating_    │
+  │ poisoned    │    │ event (severity  │
+  │ (silent     │    │ 2/6, ECDSA      │
+  │ corruption) │    │ signed)          │
+  └─────────────┘    └──────────────────┘
+```

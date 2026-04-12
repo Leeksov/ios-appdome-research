@@ -1,0 +1,2364 @@
+{
+  "summary": {
+    "total_sources": 588,
+    "decrypted": 588,
+    "failed": 0,
+    "stub_calls": 0,
+    "error_count": 0
+  },
+  "strings": [
+    {
+      "src_addr": "0xb20195",
+      "decrypted": "127.0.0.1"
+    },
+    {
+      "src_addr": "0xb20266",
+      "decrypted": "&queue_threads_scheduler_thread"
+    },
+    {
+      "src_addr": "0xb20286",
+      "decrypted": "&run_init_end"
+    },
+    {
+      "src_addr": "0xb2055b",
+      "decrypted": "<plist"
+    },
+    {
+      "src_addr": "0xb20562",
+      "decrypted": "</plist>"
+    },
+    {
+      "src_addr": "0xb228b9",
+      "decrypted": "VolatileLogger::_mutex"
+    },
+    {
+      "src_addr": "0xb22a25",
+      "decrypted": "iwerhg984hgsa0dg929b"
+    },
+    {
+      "src_addr": "0xb22a3a",
+      "decrypted": "oci"
+    },
+    {
+      "src_addr": "0xb22a3e",
+      "decrypted": "&secstr_test_thread"
+    },
+    {
+      "src_addr": "0xb230b2",
+      "decrypted": ",\n ‪ %@ ‬"
+    },
+    {
+      "src_addr": "0xb230c0",
+      "decrypted": "Initiated exit"
+    },
+    {
+      "src_addr": "0xb230cf",
+      "decrypted": "Initiated exit"
+    },
+    {
+      "src_addr": "0xb230de",
+      "decrypted": "Initiated exit"
+    },
+    {
+      "src_addr": "0xb230ed",
+      "decrypted": "ERROR: empty mixpanel data"
+    },
+    {
+      "src_addr": "0xb2364a",
+      "decrypted": "DomainCommunicationList"
+    },
+    {
+      "src_addr": "0xb23662",
+      "decrypted": "DomainCommunicationList"
+    },
+    {
+      "src_addr": "0xb2367a",
+      "decrypted": "DomainCommunicationList::init_lock"
+    },
+    {
+      "src_addr": "0xb2369d",
+      "decrypted": "FilesSet"
+    },
+    {
+      "src_addr": "0xb236a6",
+      "decrypted": "appdome_early_access"
+    },
+    {
+      "src_addr": "0xb236bb",
+      "decrypted": "_early_access.txt"
+    },
+    {
+      "src_addr": "0xb23731",
+      "decrypted": "threshold_list_mutex"
+    },
+    {
+      "src_addr": "0xb23746",
+      "decrypted": "threshold_mutex"
+    },
+    {
+      "src_addr": "0xb23756",
+      "decrypted": "threshold_cond"
+    },
+    {
+      "src_addr": "0xb23765",
+      "decrypted": "92da239b900f6f8b17581e55adcf76f6"
+    },
+    {
+      "src_addr": "0xb237e0",
+      "decrypted": "appdome.sp.backtrace.io"
+    },
+    {
+      "src_addr": "0xb237f8",
+      "decrypted": "checkip.amazonaws.com"
+    },
+    {
+      "src_addr": "0xb2380e",
+      "decrypted": "api.mixpanel.com"
+    },
+    {
+      "src_addr": "0xb2381f",
+      "decrypted": "decide.mixpanel.com"
+    },
+    {
+      "src_addr": "0xb23833",
+      "decrypted": "ARM64"
+    },
+    {
+      "src_addr": "0xb23839",
+      "decrypted": "ARMV7"
+    },
+    {
+      "src_addr": "0xb2383f",
+      "decrypted": "ARMV7 thumb2"
+    },
+    {
+      "src_addr": "0xb2384c",
+      "decrypted": "gdb ARMV7 thumb"
+    },
+    {
+      "src_addr": "0xb2385c",
+      "decrypted": "Unknown type"
+    },
+    {
+      "src_addr": "0xb23869",
+      "decrypted": "AnalyticsEndpointURL"
+    },
+    {
+      "src_addr": "0xb238f0",
+      "decrypted": "/dev/"
+    },
+    {
+      "src_addr": "0xb238f6",
+      "decrypted": "/proc/"
+    },
+    {
+      "src_addr": "0xb238fd",
+      "decrypted": "/System/"
+    },
+    {
+      "src_addr": "0xb23906",
+      "decrypted": "/Library/"
+    },
+    {
+      "src_addr": "0xb23910",
+      "decrypted": "ipHost_rwlock"
+    },
+    {
+      "src_addr": "0xb2397a",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_22a107ad70d4eeb4f096e4e830db54cc"
+    },
+    {
+      "src_addr": "0xb239bc",
+      "decrypted": "048f9d9ad21bc137ee48300e90374d37"
+    },
+    {
+      "src_addr": "0xb239dd",
+      "decrypted": "symbol"
+    },
+    {
+      "src_addr": "0xb239e4",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb239eb",
+      "decrypted": "Symbol is hooked since svc #80 instruction isn't the second instruction"
+    },
+    {
+      "src_addr": "0xb23a33",
+      "decrypted": "addrHex"
+    },
+    {
+      "src_addr": "0xb23c8e",
+      "decrypted": "&worker_thread"
+    },
+    {
+      "src_addr": "0xb23c9d",
+      "decrypted": "worker_thread_lock"
+    },
+    {
+      "src_addr": "0xb23cb0",
+      "decrypted": "worker_thread_cond"
+    },
+    {
+      "src_addr": "0xb23e54",
+      "decrypted": "sessionMapperLock"
+    },
+    {
+      "src_addr": "0xb23e66",
+      "decrypted": "^(OPTIONS|GET|HEAD|POST|PUT|DELETE|TRACE|CONNECT|PATCH) [^ ]+ HTTP"
+    },
+    {
+      "src_addr": "0xb23ea9",
+      "decrypted": "DirectConnectMapper"
+    },
+    {
+      "src_addr": "0xb240e0",
+      "decrypted": "SettingsDict::mapLock"
+    },
+    {
+      "src_addr": "0xb240f6",
+      "decrypted": "CONNECT "
+    },
+    {
+      "src_addr": "0xb240ff",
+      "decrypted": "CONNECT "
+    },
+    {
+      "src_addr": "0xb24108",
+      "decrypted": "Failed to extract the host name from http connect."
+    },
+    {
+      "src_addr": "0xb2413b",
+      "decrypted": "ed8350552e0e780156c6cec5643d1af8"
+    },
+    {
+      "src_addr": "0xb2415c",
+      "decrypted": "DeveventDetailedErrorMessage"
+    },
+    {
+      "src_addr": "0xb24179",
+      "decrypted": "ed8350552e0e780156c6cec5643d1af8"
+    },
+    {
+      "src_addr": "0xb2419a",
+      "decrypted": "Failed to extract the port from http connect."
+    },
+    {
+      "src_addr": "0xb241c8",
+      "decrypted": "ed8350552e0e780156c6cec5643d1af8"
+    },
+    {
+      "src_addr": "0xb241e9",
+      "decrypted": "DeveventDetailedErrorMessage"
+    },
+    {
+      "src_addr": "0xb24206",
+      "decrypted": "ed8350552e0e780156c6cec5643d1af8"
+    },
+    {
+      "src_addr": "0xb24227",
+      "decrypted": "GET "
+    },
+    {
+      "src_addr": "0xb2422c",
+      "decrypted": "fTjs9rArCiJEVX"
+    },
+    {
+      "src_addr": "0xb2423b",
+      "decrypted": "%s/%s"
+    },
+    {
+      "src_addr": "0xb24268",
+      "decrypted": "external_encryption_key_offline_folder"
+    },
+    {
+      "src_addr": "0xb2428f",
+      "decrypted": "external_encryption_key_offline_timeout"
+    },
+    {
+      "src_addr": "0xb242b7",
+      "decrypted": "external_encryption_key_offline_timestamp"
+    },
+    {
+      "src_addr": "0xb24300",
+      "decrypted": "external_encryption_key_offline_timeout"
+    },
+    {
+      "src_addr": "0xb24328",
+      "decrypted": "external_encryption_key_offline_timestamp"
+    },
+    {
+      "src_addr": "0xb24352",
+      "decrypted": "8bbc13ee4eb62e9707537fd948d5ef20"
+    },
+    {
+      "src_addr": "0xb24373",
+      "decrypted": "action"
+    },
+    {
+      "src_addr": "0xb2437a",
+      "decrypted": "expired"
+    },
+    {
+      "src_addr": "0xb24382",
+      "decrypted": "8bbc13ee4eb62e9707537fd948d5ef20"
+    },
+    {
+      "src_addr": "0xb243ca",
+      "decrypted": "external_encryption_key_offline_folder"
+    },
+    {
+      "src_addr": "0xb24418",
+      "decrypted": "external_encryption_key_offline_folder"
+    },
+    {
+      "src_addr": "0xb2443f",
+      "decrypted": "%s/%s"
+    },
+    {
+      "src_addr": "0xb24483",
+      "decrypted": "%02X"
+    },
+    {
+      "src_addr": "0xb24488",
+      "decrypted": "%02x"
+    },
+    {
+      "src_addr": "0xb2448d",
+      "decrypted": "%02X"
+    },
+    {
+      "src_addr": "0xb24492",
+      "decrypted": "%02x"
+    },
+    {
+      "src_addr": "0xb24497",
+      "decrypted": "%1hhx"
+    },
+    {
+      "src_addr": "0xb2449d",
+      "decrypted": "%2hhx"
+    },
+    {
+      "src_addr": "0xb244a3",
+      "decrypted": "RZwOx9tNGyCF285SQhWVbPFNt2jPdBUjq6duOBB9VPVMp64pDACSCosanjmxsMam"
+    },
+    {
+      "src_addr": "0xb244e4",
+      "decrypted": "localhost"
+    },
+    {
+      "src_addr": "0xb244ee",
+      "decrypted": "127.0.0.1"
+    },
+    {
+      "src_addr": "0xb244f8",
+      "decrypted": "::ffff:127.0.0.1"
+    },
+    {
+      "src_addr": "0xb24509",
+      "decrypted": "::1"
+    },
+    {
+      "src_addr": "0xb2450d",
+      "decrypted": "0.0.0.0"
+    },
+    {
+      "src_addr": "0xb24515",
+      "decrypted": "::"
+    },
+    {
+      "src_addr": "0xb24518",
+      "decrypted": "127.0.0.1"
+    },
+    {
+      "src_addr": "0xb24522",
+      "decrypted": "%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x"
+    },
+    {
+      "src_addr": "0xb2456a",
+      "decrypted": "127.0.0.1"
+    },
+    {
+      "src_addr": "0xb24585",
+      "decrypted": "$s1$%06x$%s$%s"
+    },
+    {
+      "src_addr": "0xb245a8",
+      "decrypted": "exception_server"
+    },
+    {
+      "src_addr": "0xb2460d",
+      "decrypted": "UIImage"
+    },
+    {
+      "src_addr": "0xb24615",
+      "decrypted": "initWithContentsOfFile:"
+    },
+    {
+      "src_addr": "0xb2462d",
+      "decrypted": "imageWithContentsOfFile:"
+    },
+    {
+      "src_addr": "0xb2477e",
+      "decrypted": "KnqeajD8$UM4$j!91tj*0iwar9E&VrwU#MmlTqfTzyFv7iXqaJ"
+    },
+    {
+      "src_addr": "0xb247b1",
+      "decrypted": "#$AD"
+    },
+    {
+      "src_addr": "0xb247b6",
+      "decrypted": "$#"
+    },
+    {
+      "src_addr": "0xb24a2c",
+      "decrypted": "uTPEauDexK34zwVRiCRp"
+    },
+    {
+      "src_addr": "0xb24a41",
+      "decrypted": "j1O1pP4cpnaLPxs2xoSf"
+    },
+    {
+      "src_addr": "0xb2531a",
+      "decrypted": "AD_SHARED_PTHREAD_ITEMS"
+    },
+    {
+      "src_addr": "0xb25332",
+      "decrypted": "AD_SHARED_PTHREAD_ITEMS"
+    },
+    {
+      "src_addr": "0xb2534a",
+      "decrypted": "I"
+    },
+    {
+      "src_addr": "0xb2534c",
+      "decrypted": "O"
+    },
+    {
+      "src_addr": "0xb2534e",
+      "decrypted": "wrvOOrlUrlkmm77Np9qlHVqpp3gddkmv1ekweQgrreMQ9i6wRiPC3yPm801Z"
+    },
+    {
+      "src_addr": "0xb25421",
+      "decrypted": "private_certs"
+    },
+    {
+      "src_addr": "0xb2542f",
+      "decrypted": ".pem"
+    },
+    {
+      "src_addr": "0xb25434",
+      "decrypted": "C"
+    },
+    {
+      "src_addr": "0xb25436",
+      "decrypted": "US"
+    },
+    {
+      "src_addr": "0xb25439",
+      "decrypted": "O"
+    },
+    {
+      "src_addr": "0xb2543b",
+      "decrypted": "Appdome"
+    },
+    {
+      "src_addr": "0xb25443",
+      "decrypted": "CN"
+    },
+    {
+      "src_addr": "0xb25446",
+      "decrypted": "Intermediate Appdome CA"
+    },
+    {
+      "src_addr": "0xb2545e",
+      "decrypted": "critical,CA:TRUE,pathlen:1"
+    },
+    {
+      "src_addr": "0xb25479",
+      "decrypted": "critical,cRLSign,digitalSignature,keyCertSign"
+    },
+    {
+      "src_addr": "0xb254a7",
+      "decrypted": "serverAuth,clientAuth"
+    },
+    {
+      "src_addr": "0xb254bd",
+      "decrypted": "CN"
+    },
+    {
+      "src_addr": "0xb254c0",
+      "decrypted": "DNS:"
+    },
+    {
+      "src_addr": "0xb25f62",
+      "decrypted": "%02x"
+    },
+    {
+      "src_addr": "0xb25f67",
+      "decrypted": "openssl_errors"
+    },
+    {
+      "src_addr": "0xb25f76",
+      "decrypted": "MD5"
+    },
+    {
+      "src_addr": "0xb25f7a",
+      "decrypted": "SHA256"
+    },
+    {
+      "src_addr": "0xb25f81",
+      "decrypted": "MD5"
+    },
+    {
+      "src_addr": "0xb25f85",
+      "decrypted": "SHA256"
+    },
+    {
+      "src_addr": "0xb25ff2",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26002",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26012",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26022",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26032",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26042",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26052",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26062",
+      "decrypted": "PersistGroupMap"
+    },
+    {
+      "src_addr": "0xb26072",
+      "decrypted": "Persistency"
+    },
+    {
+      "src_addr": "0xb2607e",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2608e",
+      "decrypted": "ed9d0e2eaae14a4bba0f853a071cd8d2"
+    },
+    {
+      "src_addr": "0xb260af",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb260bf",
+      "decrypted": "PersistGroupMap"
+    },
+    {
+      "src_addr": "0xb260cf",
+      "decrypted": "PersistGroupMap"
+    },
+    {
+      "src_addr": "0xb26105",
+      "decrypted": "save_dictionary_to_file_lock"
+    },
+    {
+      "src_addr": "0xb26122",
+      "decrypted": "save_dictionary_to_file_cond"
+    },
+    {
+      "src_addr": "0xb2613f",
+      "decrypted": "ed9d0e2eaae14a4bba0f853a071cd8d2"
+    },
+    {
+      "src_addr": "0xb26160",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26170",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26180",
+      "decrypted": "PersistGroupNames"
+    },
+    {
+      "src_addr": "0xb26192",
+      "decrypted": "PersistGroupMap"
+    },
+    {
+      "src_addr": "0xb261a2",
+      "decrypted": "PersistGroupNames"
+    },
+    {
+      "src_addr": "0xb261b4",
+      "decrypted": "ed9d0e2eaae14a4bba0f853a071cd8d2"
+    },
+    {
+      "src_addr": "0xb261d5",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb261e5",
+      "decrypted": "ed9d0e2eaae14a4bba0f853a071cd8d2"
+    },
+    {
+      "src_addr": "0xb26206",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb26216",
+      "decrypted": "PersistGroupMap"
+    },
+    {
+      "src_addr": "0xb262da",
+      "decrypted": "718c00ca96c8288179b41a83ab469d3f"
+    },
+    {
+      "src_addr": "0xb262fb",
+      "decrypted": "action"
+    },
+    {
+      "src_addr": "0xb26302",
+      "decrypted": "noSecret"
+    },
+    {
+      "src_addr": "0xb2630b",
+      "decrypted": "718c00ca96c8288179b41a83ab469d3f"
+    },
+    {
+      "src_addr": "0xb2632c",
+      "decrypted": "92d47e8d32fe69916da218195d940349"
+    },
+    {
+      "src_addr": "0xb2634d",
+      "decrypted": "path"
+    },
+    {
+      "src_addr": "0xb26352",
+      "decrypted": "errno"
+    },
+    {
+      "src_addr": "0xb26358",
+      "decrypted": "strerror"
+    },
+    {
+      "src_addr": "0xb26361",
+      "decrypted": "upgrade_source_function"
+    },
+    {
+      "src_addr": "0xb26379",
+      "decrypted": "efs_upgrade_reason_status"
+    },
+    {
+      "src_addr": "0xb26393",
+      "decrypted": "92d47e8d32fe69916da218195d940349"
+    },
+    {
+      "src_addr": "0xb263b4",
+      "decrypted": "Tracking fd=%d: %s"
+    },
+    {
+      "src_addr": "0xb263fb",
+      "decrypted": "EfsUpgrade"
+    },
+    {
+      "src_addr": "0xb26406",
+      "decrypted": "EfsUpgrade"
+    },
+    {
+      "src_addr": "0xb26411",
+      "decrypted": "EfsUpgrade"
+    },
+    {
+      "src_addr": "0xb2641c",
+      "decrypted": "%s.%s.flock"
+    },
+    {
+      "src_addr": "0xb26428",
+      "decrypted": "%s.%s.flock"
+    },
+    {
+      "src_addr": "0xb26434",
+      "decrypted": "efs_crypt_file_in_place_lock"
+    },
+    {
+      "src_addr": "0xb279f5",
+      "decrypted": "NSXMLParser"
+    },
+    {
+      "src_addr": "0xb27a01",
+      "decrypted": "initWithContentsOfURL:"
+    },
+    {
+      "src_addr": "0xb281c0",
+      "decrypted": "EfsNsReadOnly"
+    },
+    {
+      "src_addr": "0xb281ce",
+      "decrypted": "EfsNsOmitData"
+    },
+    {
+      "src_addr": "0xb281dc",
+      "decrypted": "EfsNsOmitString"
+    },
+    {
+      "src_addr": "0xb281ec",
+      "decrypted": "EfsNsOmitDictionary"
+    },
+    {
+      "src_addr": "0xb28200",
+      "decrypted": "EfsNsOmitArray"
+    },
+    {
+      "src_addr": "0xb2820f",
+      "decrypted": "EfsNsOmitStream"
+    },
+    {
+      "src_addr": "0xb2821f",
+      "decrypted": "EfsNsOmitManager"
+    },
+    {
+      "src_addr": "0xb28230",
+      "decrypted": "EfsNsProtocol"
+    },
+    {
+      "src_addr": "0xb2823e",
+      "decrypted": "EfsNsEncryptPlistFiles"
+    },
+    {
+      "src_addr": "0xb28255",
+      "decrypted": "EfsNsOmitData"
+    },
+    {
+      "src_addr": "0xb28263",
+      "decrypted": "EfsNsOmitString"
+    },
+    {
+      "src_addr": "0xb28273",
+      "decrypted": "EfsNsOmitDictionary"
+    },
+    {
+      "src_addr": "0xb28287",
+      "decrypted": "EfsNsOmitArray"
+    },
+    {
+      "src_addr": "0xb28296",
+      "decrypted": "EfsNsOmitQuickLook"
+    },
+    {
+      "src_addr": "0xb282a9",
+      "decrypted": "EfsNsOmitPDFKit"
+    },
+    {
+      "src_addr": "0xb282b9",
+      "decrypted": "EfsNsOmitImage"
+    },
+    {
+      "src_addr": "0xb282c8",
+      "decrypted": "EfsNsOmitMail"
+    },
+    {
+      "src_addr": "0xb282d6",
+      "decrypted": "EfsNsOmitNSXMLParser"
+    },
+    {
+      "src_addr": "0xb284f5",
+      "decrypted": "NSFileManager"
+    },
+    {
+      "src_addr": "0xb28503",
+      "decrypted": "defaultManager"
+    },
+    {
+      "src_addr": "0xb28512",
+      "decrypted": "init"
+    },
+    {
+      "src_addr": "0xb29829",
+      "decrypted": "PDFDocument"
+    },
+    {
+      "src_addr": "0xb29835",
+      "decrypted": "initWithURL:"
+    },
+    {
+      "src_addr": "0xb29842",
+      "decrypted": "initWithData:"
+    },
+    {
+      "src_addr": "0xb298ec",
+      "decrypted": "NSFileHandle"
+    },
+    {
+      "src_addr": "0xb298f9",
+      "decrypted": "fileHandleForReadingAtPath:"
+    },
+    {
+      "src_addr": "0xb29915",
+      "decrypted": "fileHandleForWritingAtPath:"
+    },
+    {
+      "src_addr": "0xb29931",
+      "decrypted": "fileHandleForUpdatingAtPath:"
+    },
+    {
+      "src_addr": "0xb2994e",
+      "decrypted": "fileHandleForReadingFromURL:error:"
+    },
+    {
+      "src_addr": "0xb29971",
+      "decrypted": "fileHandleForWritingToURL:error:"
+    },
+    {
+      "src_addr": "0xb29992",
+      "decrypted": "fileHandleForUpdatingURL:error:"
+    },
+    {
+      "src_addr": "0xb299b2",
+      "decrypted": "initWithFileDescriptor:"
+    },
+    {
+      "src_addr": "0xb299ca",
+      "decrypted": "initWithFileDescriptor:closeOnDealloc:"
+    },
+    {
+      "src_addr": "0xb299f1",
+      "decrypted": "NSFileWrapper"
+    },
+    {
+      "src_addr": "0xb299ff",
+      "decrypted": "initWithURL:options:error:"
+    },
+    {
+      "src_addr": "0xb29a1a",
+      "decrypted": "initWithPath:"
+    },
+    {
+      "src_addr": "0xb2a6c1",
+      "decrypted": "NSDictionary"
+    },
+    {
+      "src_addr": "0xb2a6ce",
+      "decrypted": "newWithContentsOf:immutable:"
+    },
+    {
+      "src_addr": "0xb2a7d8",
+      "decrypted": "MFMailComposeViewController"
+    },
+    {
+      "src_addr": "0xb2a7f4",
+      "decrypted": "addAttachmentData:mimeType:fileName:"
+    },
+    {
+      "src_addr": "0xb2a819",
+      "decrypted": "UIDocumentInteractionController"
+    },
+    {
+      "src_addr": "0xb2a839",
+      "decrypted": "interactionControllerWithURL:"
+    },
+    {
+      "src_addr": "0xb2a857",
+      "decrypted": "UIActivityViewController"
+    },
+    {
+      "src_addr": "0xb2a870",
+      "decrypted": "initWithActivityItems:applicationActivities:"
+    },
+    {
+      "src_addr": "0xb2ad7d",
+      "decrypted": "UIImage"
+    },
+    {
+      "src_addr": "0xb2ad85",
+      "decrypted": "initWithContentsOfFile:"
+    },
+    {
+      "src_addr": "0xb2ae67",
+      "decrypted": "NSArray"
+    },
+    {
+      "src_addr": "0xb2ae6f",
+      "decrypted": "newWithContentsOf:immutable:"
+    },
+    {
+      "src_addr": "0xb2af79",
+      "decrypted": "NSString"
+    },
+    {
+      "src_addr": "0xb2af82",
+      "decrypted": "initWithContentsOfFile:encoding:error:"
+    },
+    {
+      "src_addr": "0xb2afa9",
+      "decrypted": "initWithContentsOfFile:usedEncoding:error:"
+    },
+    {
+      "src_addr": "0xb2afd4",
+      "decrypted": "writeToFile:atomically:encoding:error:"
+    },
+    {
+      "src_addr": "0xb2affb",
+      "decrypted": "initWithContentsOfURL:encoding:error:"
+    },
+    {
+      "src_addr": "0xb2b021",
+      "decrypted": "initWithContentsOfURL:usedEncoding:error:"
+    },
+    {
+      "src_addr": "0xb2b04b",
+      "decrypted": "writeToURL:atomically:encoding:error:"
+    },
+    {
+      "src_addr": "0xb2b3fa",
+      "decrypted": "NSData"
+    },
+    {
+      "src_addr": "0xb2b401",
+      "decrypted": "initWithContentsOfFile:options:error:"
+    },
+    {
+      "src_addr": "0xb2b427",
+      "decrypted": "initWithContentsOfFile:"
+    },
+    {
+      "src_addr": "0xb2b43f",
+      "decrypted": "writeToFile:options:error:"
+    },
+    {
+      "src_addr": "0xb2b45a",
+      "decrypted": "writeToFile:atomically:"
+    },
+    {
+      "src_addr": "0xb2b472",
+      "decrypted": "initWithContentsOfURL:options:error:"
+    },
+    {
+      "src_addr": "0xb2b497",
+      "decrypted": "initWithContentsOfURL:"
+    },
+    {
+      "src_addr": "0xb2b4ae",
+      "decrypted": "writeToURL:atomically:"
+    },
+    {
+      "src_addr": "0xb2b4c5",
+      "decrypted": "writeToURL:options:error:"
+    },
+    {
+      "src_addr": "0xb2b4df",
+      "decrypted": "dataWithContentsOfURL:"
+    },
+    {
+      "src_addr": "0xb2b4f6",
+      "decrypted": "dataWithContentsOfFile:"
+    },
+    {
+      "src_addr": "0xb2b50e",
+      "decrypted": "dataWithContentsOfURL:options:error:"
+    },
+    {
+      "src_addr": "0xb2b533",
+      "decrypted": "dataWithContentsOfFile:options:error:"
+    },
+    {
+      "src_addr": "0xb2b559",
+      "decrypted": "NSMutableData"
+    },
+    {
+      "src_addr": "0xb2b567",
+      "decrypted": "initWithContentsOfFile:options:error:"
+    },
+    {
+      "src_addr": "0xb2b58d",
+      "decrypted": "initWithContentsOfFile:"
+    },
+    {
+      "src_addr": "0xb2b5a5",
+      "decrypted": "writeToFile:options:error:"
+    },
+    {
+      "src_addr": "0xb2b5c0",
+      "decrypted": "writeToFile:atomically:"
+    },
+    {
+      "src_addr": "0xb2b5d8",
+      "decrypted": "initWithContentsOfURL:options:error:"
+    },
+    {
+      "src_addr": "0xb2b5fd",
+      "decrypted": "initWithContentsOfURL:"
+    },
+    {
+      "src_addr": "0xb2b614",
+      "decrypted": "writeToURL:atomically:"
+    },
+    {
+      "src_addr": "0xb2b62b",
+      "decrypted": "writeToURL:options:error:"
+    },
+    {
+      "src_addr": "0xb2b645",
+      "decrypted": "dataWithContentsOfURL:"
+    },
+    {
+      "src_addr": "0xb2b65c",
+      "decrypted": "dataWithContentsOfFile:"
+    },
+    {
+      "src_addr": "0xb2b674",
+      "decrypted": "dataWithContentsOfURL:options:error:"
+    },
+    {
+      "src_addr": "0xb2b699",
+      "decrypted": "dataWithContentsOfFile:options:error:"
+    },
+    {
+      "src_addr": "0xb2c667",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2c677",
+      "decrypted": "LibloaderStartEventSent"
+    },
+    {
+      "src_addr": "0xb2c68f",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2c69f",
+      "decrypted": "LibloaderBuildID"
+    },
+    {
+      "src_addr": "0xb2c6b0",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2c6c0",
+      "decrypted": "LibloaderBuildID"
+    },
+    {
+      "src_addr": "0xb2c6d1",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2c6e1",
+      "decrypted": "460693409adf7e5c8001e6036e00c896"
+    },
+    {
+      "src_addr": "0xb2c702",
+      "decrypted": "installation_id"
+    },
+    {
+      "src_addr": "0xb2c712",
+      "decrypted": "upgradedFrom"
+    },
+    {
+      "src_addr": "0xb2c71f",
+      "decrypted": "internalEvent"
+    },
+    {
+      "src_addr": "0xb2c72d",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2c732",
+      "decrypted": "460693409adf7e5c8001e6036e00c896"
+    },
+    {
+      "src_addr": "0xb2c753",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2c763",
+      "decrypted": "LibloaderStartEventSent"
+    },
+    {
+      "src_addr": "0xb2c77b",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2c78b",
+      "decrypted": "LibloaderBuildID"
+    },
+    {
+      "src_addr": "0xb2c79c",
+      "decrypted": "PersistDictDflt"
+    },
+    {
+      "src_addr": "0xb2c7ac",
+      "decrypted": "47ef7b2f27fe830cd51a535e7b8d7bf8"
+    },
+    {
+      "src_addr": "0xb2c7cd",
+      "decrypted": "internalEvent"
+    },
+    {
+      "src_addr": "0xb2c7db",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2c7e0",
+      "decrypted": "installation_id"
+    },
+    {
+      "src_addr": "0xb2c7f0",
+      "decrypted": "47ef7b2f27fe830cd51a535e7b8d7bf8"
+    },
+    {
+      "src_addr": "0xb2cb61",
+      "decrypted": "AnalyticsEndpointURL"
+    },
+    {
+      "src_addr": "0xb2cb76",
+      "decrypted": "MixPanelRemovedFields"
+    },
+    {
+      "src_addr": "0xb2cb8c",
+      "decrypted": "MixpanelLocationByGps"
+    },
+    {
+      "src_addr": "0xb2cba2",
+      "decrypted": "MixpanelCheckNetworkAvailability"
+    },
+    {
+      "src_addr": "0xb2d3f4",
+      "decrypted": "AntampFrameworksDylibCommands"
+    },
+    {
+      "src_addr": "0xb2d41e",
+      "decrypted": "info"
+    },
+    {
+      "src_addr": "0xb2d423",
+      "decrypted": "/private/var/containers/Bundle/Application/"
+    },
+    {
+      "src_addr": "0xb2d44f",
+      "decrypted": "name"
+    },
+    {
+      "src_addr": "0xb2d474",
+      "decrypted": "AntampDylibLoadCommands"
+    },
+    {
+      "src_addr": "0xb2d4ac",
+      "decrypted": "AntampRpathLoadCommands"
+    },
+    {
+      "src_addr": "0xb2d4c4",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d4e5",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d4ec",
+      "decrypted": "AddedDylibs"
+    },
+    {
+      "src_addr": "0xb2d4f8",
+      "decrypted": "DylibNames"
+    },
+    {
+      "src_addr": "0xb2d503",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d524",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d545",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d54c",
+      "decrypted": "RemoveDylibs"
+    },
+    {
+      "src_addr": "0xb2d559",
+      "decrypted": "RemovedDylibsHashes"
+    },
+    {
+      "src_addr": "0xb2d56d",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d58e",
+      "decrypted": "hashes"
+    },
+    {
+      "src_addr": "0xb2d595",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d5b6",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d5bd",
+      "decrypted": "AddedDylibs"
+    },
+    {
+      "src_addr": "0xb2d5c9",
+      "decrypted": "DylibNames"
+    },
+    {
+      "src_addr": "0xb2d5d4",
+      "decrypted": "FrameworkName"
+    },
+    {
+      "src_addr": "0xb2d5e2",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d603",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d624",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d62b",
+      "decrypted": "AddedDylibs"
+    },
+    {
+      "src_addr": "0xb2d637",
+      "decrypted": "DylibNames"
+    },
+    {
+      "src_addr": "0xb2d642",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d663",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d684",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d68b",
+      "decrypted": "RemoveDylibs"
+    },
+    {
+      "src_addr": "0xb2d698",
+      "decrypted": "RemovedDylibsHashes"
+    },
+    {
+      "src_addr": "0xb2d6ac",
+      "decrypted": "FrameworkName"
+    },
+    {
+      "src_addr": "0xb2d6ba",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d6db",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d6fc",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d703",
+      "decrypted": "RemoveDylibs"
+    },
+    {
+      "src_addr": "0xb2d710",
+      "decrypted": "RemovedDylibsHashes"
+    },
+    {
+      "src_addr": "0xb2d724",
+      "decrypted": "68faa0bdfcdfe01d79b592199b200bf1"
+    },
+    {
+      "src_addr": "0xb2d745",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_9d0e3e524dbf8399e14e9c1ecbb1cc5f"
+    },
+    {
+      "src_addr": "0xb2d787",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d78e",
+      "decrypted": "AppChecksumError"
+    },
+    {
+      "src_addr": "0xb2d79f",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_9d0e3e524dbf8399e14e9c1ecbb1cc5f"
+    },
+    {
+      "src_addr": "0xb2d7e1",
+      "decrypted": "AntampAppTextHash"
+    },
+    {
+      "src_addr": "0xb2d7f3",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_af32354ba9ec7fe000757be3fbfa5dfa"
+    },
+    {
+      "src_addr": "0xb2d835",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d83c",
+      "decrypted": "AppChecksumError"
+    },
+    {
+      "src_addr": "0xb2d84d",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_af32354ba9ec7fe000757be3fbfa5dfa"
+    },
+    {
+      "src_addr": "0xb2d88f",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_82018789c0a3a2e4b36627f44c18d51e"
+    },
+    {
+      "src_addr": "0xb2d8d1",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d8d8",
+      "decrypted": "AppChecksumError"
+    },
+    {
+      "src_addr": "0xb2d8e9",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_82018789c0a3a2e4b36627f44c18d51e"
+    },
+    {
+      "src_addr": "0xb2d9af",
+      "decrypted": "dbf40d1c4fbf5e2d7be3d41ce524cf16_d99970598856f4e54dfba86a55988f57"
+    },
+    {
+      "src_addr": "0xb2d9f1",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2d9f8",
+      "decrypted": "AppChecksumError"
+    },
+    {
+      "src_addr": "0xb2da09",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2da10",
+      "decrypted": "AppChecksumError"
+    },
+    {
+      "src_addr": "0xb2da21",
+      "decrypted": "modifiedSelectorsNamesChunk"
+    },
+    {
+      "src_addr": "0xb2da70",
+      "decrypted": "AntiDebuggingTest"
+    },
+    {
+      "src_addr": "0xb2da82",
+      "decrypted": "SecurityTestRecurrence"
+    },
+    {
+      "src_addr": "0xb2da99",
+      "decrypted": "SecurityTestTriggers"
+    },
+    {
+      "src_addr": "0xb2dac0",
+      "decrypted": "3850ed6979e9bc7f3998ec73ac706817_9a79c7cbc5ba3c56afa2889adf238a4f"
+    },
+    {
+      "src_addr": "0xb2db02",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2db09",
+      "decrypted": "NativeDebuggerIsConnected"
+    },
+    {
+      "src_addr": "0xb2db23",
+      "decrypted": "3850ed6979e9bc7f3998ec73ac706817_9a79c7cbc5ba3c56afa2889adf238a4f"
+    },
+    {
+      "src_addr": "0xb2db9c",
+      "decrypted": "anti_debugging_run"
+    },
+    {
+      "src_addr": "0xb2dbaf",
+      "decrypted": "3850ed6979e9bc7f3998ec73ac706817_197debf77d5d0b29eae92283723fddec"
+    },
+    {
+      "src_addr": "0xb2dbf1",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2dbf8",
+      "decrypted": "NativeDebuggerIsConnected"
+    },
+    {
+      "src_addr": "0xb2dc12",
+      "decrypted": "3850ed6979e9bc7f3998ec73ac706817_197debf77d5d0b29eae92283723fddec"
+    },
+    {
+      "src_addr": "0xb2dc69",
+      "decrypted": "12f07a24fe3c75ab9e3501f1e04a9832"
+    },
+    {
+      "src_addr": "0xb2dc8a",
+      "decrypted": "12f07a24fe3c75ab9e3501f1e04a9832"
+    },
+    {
+      "src_addr": "0xb2dcff",
+      "decrypted": "27d1c93b46fee7210b266e1e6478c059"
+    },
+    {
+      "src_addr": "0xb2dd20",
+      "decrypted": "data"
+    },
+    {
+      "src_addr": "0xb2dd25",
+      "decrypted": "27d1c93b46fee7210b266e1e6478c059"
+    },
+    {
+      "src_addr": "0xb2dd46",
+      "decrypted": "accessed_r_pages_count"
+    },
+    {
+      "src_addr": "0xb2dd5d",
+      "decrypted": "accessed_rw_pages_count"
+    },
+    {
+      "src_addr": "0xb2dd75",
+      "decrypted": "accessed_heap_pages_count"
+    },
+    {
+      "src_addr": "0xb2dd8f",
+      "decrypted": "total_pages_count"
+    },
+    {
+      "src_addr": "0xb2dda1",
+      "decrypted": "total_heap_pages_count"
+    },
+    {
+      "src_addr": "0xb2ddb8",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2ddbd",
+      "decrypted": "is_full_dump"
+    },
+    {
+      "src_addr": "0xb2ddca",
+      "decrypted": "4356840ff2192e1a65e22e75fd2eda5d_f3174e8065184cf58851de5d46282091"
+    },
+    {
+      "src_addr": "0xb2de0c",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2de11",
+      "decrypted": "is_data_dump"
+    },
+    {
+      "src_addr": "0xb2de1e",
+      "decrypted": "4356840ff2192e1a65e22e75fd2eda5d_ce86dbf03b769755e3eaf708be5e91d8"
+    },
+    {
+      "src_addr": "0xb2de60",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2de65",
+      "decrypted": "is_data_dump"
+    },
+    {
+      "src_addr": "0xb2de72",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2de77",
+      "decrypted": "is_writable_data_dump"
+    },
+    {
+      "src_addr": "0xb2de8d",
+      "decrypted": "4356840ff2192e1a65e22e75fd2eda5d_ac528a9d81c982c77f6fcbbba8afce07"
+    },
+    {
+      "src_addr": "0xb2decf",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2ded4",
+      "decrypted": "is_data_dump"
+    },
+    {
+      "src_addr": "0xb2dee1",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2dee6",
+      "decrypted": "is_heap_dump"
+    },
+    {
+      "src_addr": "0xb2def3",
+      "decrypted": "4356840ff2192e1a65e22e75fd2eda5d_c355869dededa5f1a1de96f9a9783677"
+    },
+    {
+      "src_addr": "0xb2df35",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2df3a",
+      "decrypted": "is_data_dump"
+    },
+    {
+      "src_addr": "0xb2df47",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2df4c",
+      "decrypted": "is_lib_data_dump"
+    },
+    {
+      "src_addr": "0xb2df5d",
+      "decrypted": "4356840ff2192e1a65e22e75fd2eda5d_1ce1e4e82dbeaaa9d8c32d7a53cba845"
+    },
+    {
+      "src_addr": "0xb2dfab",
+      "decrypted": "AntiMemdump"
+    },
+    {
+      "src_addr": "0xb2dfb7",
+      "decrypted": "SecurityTestRecurrence"
+    },
+    {
+      "src_addr": "0xb2dfce",
+      "decrypted": "SecurityTestTriggers"
+    },
+    {
+      "src_addr": "0xb2dfef",
+      "decrypted": "disable_branch_into_libloader"
+    },
+    {
+      "src_addr": "0xb2e021",
+      "decrypted": "disable_main_scramble"
+    },
+    {
+      "src_addr": "0xb2e037",
+      "decrypted": "BindingUIApplicationMainLazyData"
+    },
+    {
+      "src_addr": "0xb2e058",
+      "decrypted": "segment_offset"
+    },
+    {
+      "src_addr": "0xb2e067",
+      "decrypted": "segment_name"
+    },
+    {
+      "src_addr": "0xb2e074",
+      "decrypted": "lib_name"
+    },
+    {
+      "src_addr": "0xb2e07d",
+      "decrypted": "symbol_name"
+    },
+    {
+      "src_addr": "0xb2e089",
+      "decrypted": "addr_high"
+    },
+    {
+      "src_addr": "0xb2e093",
+      "decrypted": "addr_low"
+    },
+    {
+      "src_addr": "0xb2e09c",
+      "decrypted": "ios_binding_new_format"
+    },
+    {
+      "src_addr": "0xb2e0c1",
+      "decrypted": "15.7"
+    },
+    {
+      "src_addr": "0xb2e226",
+      "decrypted": "CA-certs"
+    },
+    {
+      "src_addr": "0xb2e23a",
+      "decrypted": "AppObjcClasses"
+    },
+    {
+      "src_addr": "0xb2e3de",
+      "decrypted": "e8197ef5981bda480b34c9e4f85e5bfe"
+    },
+    {
+      "src_addr": "0xb2e3ff",
+      "decrypted": "data"
+    },
+    {
+      "src_addr": "0xb2e5ab",
+      "decrypted": "62fb2dfe750c5340380de075f2b00c67"
+    },
+    {
+      "src_addr": "0xb2e5cc",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2e5d3",
+      "decrypted": "imageName"
+    },
+    {
+      "src_addr": "0xb2e5dd",
+      "decrypted": "symbol"
+    },
+    {
+      "src_addr": "0xb2e5e4",
+      "decrypted": "62fb2dfe750c5340380de075f2b00c67"
+    },
+    {
+      "src_addr": "0xb2e605",
+      "decrypted": "fusetime_libs"
+    },
+    {
+      "src_addr": "0xb2e6a5",
+      "decrypted": "62fb2dfe750c5340380de075f2b00c67"
+    },
+    {
+      "src_addr": "0xb2e6c6",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb2e6cd",
+      "decrypted": "imageName"
+    },
+    {
+      "src_addr": "0xb2e6d7",
+      "decrypted": "symbol"
+    },
+    {
+      "src_addr": "0xb2e6de",
+      "decrypted": "address"
+    },
+    {
+      "src_addr": "0xb2e6e6",
+      "decrypted": "addressLibrary"
+    },
+    {
+      "src_addr": "0xb2e6f5",
+      "decrypted": "62fb2dfe750c5340380de075f2b00c67"
+    },
+    {
+      "src_addr": "0xb2e851",
+      "decrypted": "f675b33dc35619b55d09dfefd6e7bfd3"
+    },
+    {
+      "src_addr": "0xb2e872",
+      "decrypted": "functionName"
+    },
+    {
+      "src_addr": "0xb2e87f",
+      "decrypted": "f675b33dc35619b55d09dfefd6e7bfd3"
+    },
+    {
+      "src_addr": "0xb2e8a0",
+      "decrypted": "2b2c98ca9fb278a5bf14b3fe9ac8cc95"
+    },
+    {
+      "src_addr": "0xb2e8c1",
+      "decrypted": "hookFramework"
+    },
+    {
+      "src_addr": "0xb2e8cf",
+      "decrypted": "functionName"
+    },
+    {
+      "src_addr": "0xb2e8dc",
+      "decrypted": "2b2c98ca9fb278a5bf14b3fe9ac8cc95"
+    },
+    {
+      "src_addr": "0xb2e919",
+      "decrypted": "DetectHookFrameworksIOSTest"
+    },
+    {
+      "src_addr": "0xb2e935",
+      "decrypted": "SecurityTestRecurrence"
+    },
+    {
+      "src_addr": "0xb2e94c",
+      "decrypted": "SecurityTestTriggers"
+    },
+    {
+      "src_addr": "0xb2e984",
+      "decrypted": "EfsRulebaseJson"
+    },
+    {
+      "src_addr": "0xb2e994",
+      "decrypted": "action"
+    },
+    {
+      "src_addr": "0xb2e99b",
+      "decrypted": "platform"
+    },
+    {
+      "src_addr": "0xb2e9a4",
+      "decrypted": "allow"
+    },
+    {
+      "src_addr": "0xb2e9aa",
+      "decrypted": "protect"
+    },
+    {
+      "src_addr": "0xb2e9b2",
+      "decrypted": "ios"
+    },
+    {
+      "src_addr": "0xb2e9b6",
+      "decrypted": "android"
+    },
+    {
+      "src_addr": "0xb2e9be",
+      "decrypted": "absolute_path"
+    },
+    {
+      "src_addr": "0xb2e9cc",
+      "decrypted": "min_os"
+    },
+    {
+      "src_addr": "0xb2e9d3",
+      "decrypted": "max_os"
+    },
+    {
+      "src_addr": "0xb2e9da",
+      "decrypted": "comment"
+    },
+    {
+      "src_addr": "0xb2e9e2",
+      "decrypted": "wildcard"
+    },
+    {
+      "src_addr": "0xb2e9eb",
+      "decrypted": "regex"
+    },
+    {
+      "src_addr": "0xb2e9f1",
+      "decrypted": "&init_efs_rulebase"
+    },
+    {
+      "src_addr": "0xb2ea04",
+      "decrypted": "efs_rulebase_cacheLock"
+    },
+    {
+      "src_addr": "0xb2ea1b",
+      "decrypted": "externalID"
+    },
+    {
+      "src_addr": "0xb2ea35",
+      "decrypted": "0ca039ccd041ccc282b01e8ea7cbf1ff"
+    },
+    {
+      "src_addr": "0xb2ea56",
+      "decrypted": "bf8e70c2a69f0d78dbf8a8edc0772483"
+    },
+    {
+      "src_addr": "0xb2ea77",
+      "decrypted": "15f30429404e0a7a88fbd69a793da285"
+    },
+    {
+      "src_addr": "0xb2ea98",
+      "decrypted": "{\"error\":\"Unknown EventID\"}\n"
+    },
+    {
+      "src_addr": "0xb2eab5",
+      "decrypted": "UUID"
+    },
+    {
+      "src_addr": "0xb2eaba",
+      "decrypted": "threatCode"
+    },
+    {
+      "src_addr": "0xb2eac5",
+      "decrypted": "UUID"
+    },
+    {
+      "src_addr": "0xb2eaca",
+      "decrypted": "15f30429404e0a7a88fbd69a793da285"
+    },
+    {
+      "src_addr": "0xb2eaeb",
+      "decrypted": "{\"error\":\"Unknown EventID\"}\n"
+    },
+    {
+      "src_addr": "0xb2eb08",
+      "decrypted": "internalEvent"
+    },
+    {
+      "src_addr": "0xb2eb16",
+      "decrypted": "true"
+    },
+    {
+      "src_addr": "0xb2eb1b",
+      "decrypted": "Detection Only"
+    },
+    {
+      "src_addr": "0xb2eb2a",
+      "decrypted": ". Event Timestamp: "
+    },
+    {
+      "src_addr": "0xb2eb3e",
+      "decrypted": "DeveventDetailedErrorMessage"
+    },
+    {
+      "src_addr": "0xb2eb5b",
+      "decrypted": "Threat event"
+    },
+    {
+      "src_addr": "0xb2eb68",
+      "decrypted": "b96e7a45095f5ed683d3169f4c7196ee"
+    },
+    {
+      "src_addr": "0xb2eb89",
+      "decrypted": "adconfig_devevents"
+    },
+    {
+      "src_addr": "0xb2eb9c",
+      "decrypted": "tracked_events_data_mutex"
+    },
+    {
+      "src_addr": "0xb2ebb6",
+      "decrypted": "threatCode"
+    },
+    {
+      "src_addr": "0xb2ebc1",
+      "decrypted": "events_sleep_time_before_exit"
+    },
+    {
+      "src_addr": "0xb2ebdf",
+      "decrypted": "disable_event_registration_hooks"
+    },
+    {
+      "src_addr": "0xb2ec00",
+      "decrypted": "events_disable_message_extra_data"
+    },
+    {
+      "src_addr": "0xb2ec22",
+      "decrypted": "events_debug_mode"
+    },
+    {
+      "src_addr": "0xb2efa7",
+      "decrypted": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "src_addr": "0xb2efcc",
+      "decrypted": "PastEventStore"
+    },
+    {
+      "src_addr": "0xb2efdb",
+      "decrypted": "externalID"
+    },
+    {
+      "src_addr": "0xb2efe6",
+      "decrypted": "externalID"
+    },
+    {
+      "src_addr": "0xb2eff1",
+      "decrypted": "dynamicEvent"
+    },
+    {
+      "src_addr": "0xb2effe",
+      "decrypted": "ignoreDuplication"
+    },
+    {
+      "src_addr": "0xb2f010",
+      "decrypted": "eventCodes"
+    },
+    {
+      "src_addr": "0xb2f01b",
+      "decrypted": "reasonData"
+    },
+    {
+      "src_addr": "0xb2f026",
+      "decrypted": "messagePolicy"
+    },
+    {
+      "src_addr": "0xb2f034",
+      "decrypted": "messagePolicy"
+    },
+    {
+      "src_addr": "0xb2f042",
+      "decrypted": "message"
+    },
+    {
+      "src_addr": "0xb2f04a",
+      "decrypted": "The app has detected a potential security threat on this device."
+    },
+    {
+      "src_addr": "0xb2f08b",
+      "decrypted": "message"
+    },
+    {
+      "src_addr": "0xb2f093",
+      "decrypted": "shortMessage"
+    },
+    {
+      "src_addr": "0xb2f0a0",
+      "decrypted": "showTheMessage"
+    },
+    {
+      "src_addr": "0xb2f0af",
+      "decrypted": "messageTypePopup"
+    },
+    {
+      "src_addr": "0xb2f0c0",
+      "decrypted": "quitAfterMessage"
+    },
+    {
+      "src_addr": "0xb2f0d1",
+      "decrypted": "conditionalExit"
+    },
+    {
+      "src_addr": "0xb2f0e1",
+      "decrypted": "dispatchAppNotification"
+    },
+    {
+      "src_addr": "0xb2f0f9",
+      "decrypted": "enforce"
+    },
+    {
+      "src_addr": "0xb2f101",
+      "decrypted": "enforce_feature"
+    },
+    {
+      "src_addr": "0xb2f111",
+      "decrypted": "notifyViaUrl"
+    },
+    {
+      "src_addr": "0xb2f11e",
+      "decrypted": "threatEventsScore"
+    },
+    {
+      "src_addr": "0xb2f130",
+      "decrypted": "extendedMetadata"
+    },
+    {
+      "src_addr": "0xb2f141",
+      "decrypted": "extendedMessageText"
+    },
+    {
+      "src_addr": "0xb2f155",
+      "decrypted": "dynamicEvent"
+    },
+    {
+      "src_addr": "0xb2f162",
+      "decrypted": "invalidateSecret"
+    },
+    {
+      "src_addr": "0xb2f173",
+      "decrypted": "sendAnalytics"
+    },
+    {
+      "src_addr": "0xb2f181",
+      "decrypted": "urlToOpen"
+    },
+    {
+      "src_addr": "0xb2f18b",
+      "decrypted": "locales"
+    },
+    {
+      "src_addr": "0xb2f193",
+      "decrypted": "enforcement_fail_safe"
+    },
+    {
+      "src_addr": "0xb2f1a9",
+      "decrypted": "EventRegistrator"
+    },
+    {
+      "src_addr": "0xb2f1ba",
+      "decrypted": "EventDispatcher"
+    },
+    {
+      "src_addr": "0xb2f576",
+      "decrypted": "CLLocationManager"
+    },
+    {
+      "src_addr": "0xb2f588",
+      "decrypted": "setDelegate:"
+    },
+    {
+      "src_addr": "0xb2f595",
+      "decrypted": "init"
+    },
+    {
+      "src_addr": "0xb2f9a8",
+      "decrypted": "NSNotificationCenter"
+    },
+    {
+      "src_addr": "0xb2f9bd",
+      "decrypted": "addObserverForName:object:queue:usingBlock:"
+    },
+    {
+      "src_addr": "0xb2f9e9",
+      "decrypted": "addObserver:selector:name:object:"
+    },
+    {
+      "src_addr": "0xb2fa0b",
+      "decrypted": "NSNotificationCenter"
+    },
+    {
+      "src_addr": "0xb2fa20",
+      "decrypted": "removeObserver:name:object:"
+    },
+    {
+      "src_addr": "0xb2fa3c",
+      "decrypted": "NSUserDefaults"
+    },
+    {
+      "src_addr": "0xb2fa4b",
+      "decrypted": "stringForKey:"
+    },
+    {
+      "src_addr": "0xb2fcd5",
+      "decrypted": "e5f54f7ec8b9e8fdd7b3be63ce56be93"
+    },
+    {
+      "src_addr": "0xb2fcf6",
+      "decrypted": "Seed"
+    },
+    {
+      "src_addr": "0xb2ffa7",
+      "decrypted": "EVENTS_METADATA_IMPL"
+    },
+    {
+      "src_addr": "0xb2ffbc",
+      "decrypted": "enable_extended_metadata_for_all_events"
+    },
+    {
+      "src_addr": "0xb30136",
+      "decrypted": "timestamp"
+    },
+    {
+      "src_addr": "0xb301d7",
+      "decrypted": "EVENTS_SCORE"
+    },
+    {
+      "src_addr": "0xb301e4",
+      "decrypted": "EVENTS_SCORE"
+    },
+    {
+      "src_addr": "0xb301f1",
+      "decrypted": "dynamic_event_lifespan"
+    },
+    {
+      "src_addr": "0xb30208",
+      "decrypted": "events_min_score"
+    },
+    {
+      "src_addr": "0xb30219",
+      "decrypted": "events_max_score"
+    },
+    {
+      "src_addr": "0xb3022a",
+      "decrypted": "eventsScoreInstanceLock"
+    },
+    {
+      "src_addr": "0xb30299",
+      "decrypted": "NSBundle"
+    },
+    {
+      "src_addr": "0xb302a2",
+      "decrypted": "URLForResource:withExtension:subdirectory:"
+    },
+    {
+      "src_addr": "0xb302cd",
+      "decrypted": "FrameworkEncAddNSBundle"
+    },
+    {
+      "src_addr": "0xb307d1",
+      "decrypted": "AppStrTab"
+    },
+    {
+      "src_addr": "0xb307db",
+      "decrypted": "AppSymTab"
+    },
+    {
+      "src_addr": "0xb307e5",
+      "decrypted": "AppIndirect"
+    },
+    {
+      "src_addr": "0xb307f1",
+      "decrypted": "IosImpHooksIncludedBinariesFile"
+    },
+    {
+      "src_addr": "0xb30811",
+      "decrypted": "IosImpHooksExcludedBinariesFile"
+    },
+    {
+      "src_addr": "0xb308af",
+      "decrypted": "CallNSURLConnectionOrigChallengeHandler"
+    },
+    {
+      "src_addr": "0xb32b90",
+      "decrypted": "IOS_NETWORK_HOOKS"
+    },
+    {
+      "src_addr": "0xb32ba2",
+      "decrypted": "init_network_handling_on_app_launch"
+    },
+    {
+      "src_addr": "0xb32bc6",
+      "decrypted": "DoNotCallUrlSessionOrigChallengeHandler"
+    },
+    {
+      "src_addr": "0xb32c0e",
+      "decrypted": "OmitNSURLSession"
+    },
+    {
+      "src_addr": "0xb32c3a",
+      "decrypted": "OmitNSURLSession"
+    },
+    {
+      "src_addr": "0xb32c4b",
+      "decrypted": "OmitNSURLConnection"
+    },
+    {
+      "src_addr": "0xb32c5f",
+      "decrypted": "OmitWKWebView"
+    },
+    {
+      "src_addr": "0xb32c6d",
+      "decrypted": "OmitWKWebView"
+    },
+    {
+      "src_addr": "0xb32c7b",
+      "decrypted": "OmitUIWebView"
+    },
+    {
+      "src_addr": "0xb32c89",
+      "decrypted": "OmitSFSafariViewController"
+    },
+    {
+      "src_addr": "0xb32ca4",
+      "decrypted": "OmitNSURLProtocol"
+    },
+    {
+      "src_addr": "0xb32cb6",
+      "decrypted": "OmitSFAuthenticationSession"
+    },
+    {
+      "src_addr": "0xb32cd2",
+      "decrypted": "OmitNSURLConnection"
+    },
+    {
+      "src_addr": "0xb3a3c0",
+      "decrypted": "IosNetworkHooksRulebaseJson"
+    },
+    {
+      "src_addr": "0xb3a3dc",
+      "decrypted": "comment"
+    },
+    {
+      "src_addr": "0xb3a3e4",
+      "decrypted": "wildcard"
+    },
+    {
+      "src_addr": "0xb3a3ed",
+      "decrypted": "action"
+    },
+    {
+      "src_addr": "0xb3a739",
+      "decrypted": "laziz_exports"
+    },
+    {
+      "src_addr": "0xb3a747",
+      "decrypted": "got_restore_data"
+    },
+    {
+      "src_addr": "0xb3a758",
+      "decrypted": "laziz_exports_arm64"
+    },
+    {
+      "src_addr": "0xb3a76c",
+      "decrypted": "got_restore_data_arm64"
+    },
+    {
+      "src_addr": "0xb3a7aa",
+      "decrypted": "LAZIZ"
+    },
+    {
+      "src_addr": "0xb3a7b0",
+      "decrypted": "scramble_text_section"
+    },
+    {
+      "src_addr": "0xb3a7c6",
+      "decrypted": "encrypt_app_strings"
+    },
+    {
+      "src_addr": "0xb3a7da",
+      "decrypted": "encrypt_app_const_data"
+    },
+    {
+      "src_addr": "0xb3a7f1",
+      "decrypted": "strip_app_exe"
+    },
+    {
+      "src_addr": "0xb3a7ff",
+      "decrypted": "strip_app_exe_exports"
+    },
+    {
+      "src_addr": "0xb3a815",
+      "decrypted": "scramble_text_section_3rd"
+    },
+    {
+      "src_addr": "0xb3a82f",
+      "decrypted": "laziz_no_app_checksum_key"
+    },
+    {
+      "src_addr": "0xb3a849",
+      "decrypted": "scramble_non_lazy_imports"
+    },
+    {
+      "src_addr": "0xb3a863",
+      "decrypted": "scramble_lazy_imports"
+    },
+    {
+      "src_addr": "0xb3a947",
+      "decrypted": "obfuscate_3rd_blacklist"
+    },
+    {
+      "src_addr": "0xb3ab67",
+      "decrypted": "OCSwiftSecString"
+    },
+    {
+      "src_addr": "0xb3ab78",
+      "decrypted": "alloc"
+    },
+    {
+      "src_addr": "0xb3ab7e",
+      "decrypted": "allocWithZone:"
+    },
+    {
+      "src_addr": "0xb3aca1",
+      "decrypted": "UIViewController"
+    },
+    {
+      "src_addr": "0xb3acb2",
+      "decrypted": "beginAppearanceTransition:animated:"
+    },
+    {
+      "src_addr": "0xb3ad4d",
+      "decrypted": "%s%s"
+    },
+    {
+      "src_addr": "0xb3ad52",
+      "decrypted": "SecurityTriggerTests"
+    },
+    {
+      "src_addr": "0xb3ad67",
+      "decrypted": "SecurityTriggerModulus"
+    },
+    {
+      "src_addr": "0xb3ad7e",
+      "decrypted": "UIView"
+    },
+    {
+      "src_addr": "0xb3ad85",
+      "decrypted": "hitTest:withEvent:"
+    },
+    {
+      "src_addr": "0xb3adb8",
+      "decrypted": "&early_test_thread_start"
+    },
+    {
+      "src_addr": "0xb3add1",
+      "decrypted": "SecurityTestRecurrence"
+    },
+    {
+      "src_addr": "0xb3ade8",
+      "decrypted": "SecurityTestFirstRunDelay"
+    },
+    {
+      "src_addr": "0xb3ae02",
+      "decrypted": "SecurityTestTriggers"
+    },
+    {
+      "src_addr": "0xb3ae17",
+      "decrypted": "SecurityTestIndices"
+    },
+    {
+      "src_addr": "0xb3ae2b",
+      "decrypted": "SecurityTestRecurrence"
+    },
+    {
+      "src_addr": "0xb3ae42",
+      "decrypted": "SecurityTestTriggers"
+    },
+    {
+      "src_addr": "0xb3ae89",
+      "decrypted": "SecurityChecksMaxTestRecur"
+    },
+    {
+      "src_addr": "0xb3aea4",
+      "decrypted": "&do_security_checks_thread"
+    },
+    {
+      "src_addr": "0xb3aeeb",
+      "decrypted": "SECURITY_CHECKS"
+    },
+    {
+      "src_addr": "0xb3aefb",
+      "decrypted": "security_checks_enable_webview_trigger"
+    },
+    {
+      "src_addr": "0xb3afdd",
+      "decrypted": "HiddenMetadataPath"
+    },
+    {
+      "src_addr": "0xb3aff0",
+      "decrypted": "DisableMetadataMagicCorruption"
+    },
+    {
+      "src_addr": "0xb3b00f",
+      "decrypted": "GlobalMetadataRelativePath"
+    },
+    {
+      "src_addr": "0xb3b02a",
+      "decrypted": "UnityEncIosEncodedKey"
+    },
+    {
+      "src_addr": "0xb3b11c",
+      "decrypted": "WkWebViewInAppFilesInstallHooksImmediatelly"
+    },
+    {
+      "src_addr": "0xb3b852",
+      "decrypted": "ecc9dac88c78306c1a76e56058f5e219_9c1374e9609d1be49c396f49c5eb6324"
+    },
+    {
+      "src_addr": "0xb3b894",
+      "decrypted": "reason"
+    },
+    {
+      "src_addr": "0xb3b8a9",
+      "decrypted": "data"
+    },
+    {
+      "src_addr": "0xb3b8ae",
+      "decrypted": "ecc9dac88c78306c1a76e56058f5e219_9c1374e9609d1be49c396f49c5eb6324"
+    }
+  ],
+  "failed_addrs": []
+}
