@@ -244,6 +244,117 @@ ERROR: empty mixpanel data     — analytics error
 {"error":"Unknown EventID"}\n  — backend error response
 ```
 
+---
+
+## String Pool 2 — ObjC Hook Targets (sub_215020)
+
+### Overview
+
+| Parameter | Value |
+|-----------|-------|
+| Decryption function | `sub_215020` @ 0x215020 |
+| Number of calls | 3265 |
+| Unique values | 812 |
+| Source address range | 0xB20xxx — 0xB3Bxxx (`__objc_ctorinfo`) |
+| Encryption | Same T-tables as pool 1 (BD934C/BD974C/BD9B4C/BD9F4C) |
+| Key | via `sub_26AAB0(&ctx, BDB590, 1)` — differs from pool 1 |
+| **Decrypted** | **3265 / 3265 (100%)** — Unicorn Engine ARM64 emulation |
+
+### Call pattern (ARM64):
+```asm
+ADRP  X1, #page
+ADD   X1, X1, #imm12   ; encrypted source
+BL    sub_215020        ; decrypt in-place
+```
+
+### Key emulation challenges
+- `sub_21FFB8` @ 0x21FFB8 — Swift hash-set lookup cache; must be skipped (returns 0)
+- `sub_2200CC` @ 0x2200CC — Swift hash-set insert; must be skipped
+- `qword_C04380`, `0xB50538`, `0xB50558` — DYLD chained-fixup sentinels (`0xFF…FF` in static binary); must be zeroed before each call
+- Mach-O stub sled `[0x8CF718, 0x8D2F50]` — `ADRP+LDR+BR X16` pattern; GOT unresolved in static binary; must intercept entire range
+
+### Pool 2 Content
+
+#### NSURLSession Delegates (13)
+```
+URLSession:dataTask:didBecomeDownloadTask:
+URLSession:dataTask:didReceiveData:
+URLSession:dataTask:didReceiveResponse:completionHandler:
+URLSession:dataTask:willCacheResponse:completionHandler:
+URLSession:didReceiveChallenge:completionHandler:
+URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:
+URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:
+URLSession:task:didCompleteWithError:
+URLSession:task:didFinishCollectingMetrics:
+URLSession:task:didReceiveChallenge:completionHandler:
+URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:
+URLSession:task:needNewBodyStream:
+URLSession:task:willPerformHTTPRedirection:newRequest:completionHandler:
+```
+
+#### NSURLProtocol Delegates (9)
+```
+URLProtocol:cachedResponseIsValid:
+URLProtocol:didCancelAuthenticationChallenge:
+URLProtocol:didFailWithError:
+URLProtocol:didLoadData:
+URLProtocol:didReceiveAuthenticationChallenge:
+URLProtocol:didReceiveResponse:cacheStoragePolicy:
+URLProtocol:wasRedirectedToRequest:redirectResponse:
+URLProtocolDidFinishLoading:
+```
+
+#### WKWebView Delegates (8)
+```
+webView
+webView:authenticationChallenge:shouldAllowDeprecatedTLS:
+webView:decidePolicyForNavigationAction:decisionHandler:
+webView:decidePolicyForNavigationAction:preferences:decisionHandler:
+webView:decidePolicyForNavigationResponse:decisionHandler:
+webView:didReceiveAuthenticationChallenge:completionHandler:
+webView:didReceiveServerRedirectForProvisionalNavigation:
+webView:shouldStartLoadWithRequest:navigationType:
+```
+
+#### NSFileManager / File I/O (25)
+```
+copyItemAtPath:toPath:error:           copyItemAtURL:toURL:error:
+createDirectoryAtPath:withIntermediateDirectories:attributes:error:
+createFileAtPath:contents:attributes:
+dataWithContentsOfFile:               dataWithContentsOfURL:options:error:
+fileHandleForReadingAtPath:           fileHandleForUpdatingAtPath:
+fileHandleForWritingAtPath:
+fileManager:shouldCopyItemAtPath:toPath:      fileManager:shouldCopyItemAtURL:toURL:
+fileManager:shouldMoveItemAtPath:toPath:      fileManager:shouldMoveItemAtURL:toURL:
+fileManager:shouldProceedAfterError:copyingItemAtPath:toPath:
+fileManager:shouldProceedAfterError:copyingItemAtURL:toURL:
+fileManager:shouldProceedAfterError:movingItemAtPath:toPath:
+fileManager:shouldProceedAfterError:movingItemAtURL:toURL:
+initWithContentsOfFile:encoding:error:        initWithContentsOfFile:usedEncoding:error:
+initWithContentsOfURL:options:error:
+moveItemAtPath:toPath:error:           moveItemAtURL:toURL:error:
+removeItemAtPath:error:
+writeToFile:atomically:encoding:error:        writeToFile:options:error:
+```
+
+#### Internal on* Callback Architecture (12)
+These reveal Appdome's internal SSL/network hook event pipeline:
+```
+onPreRequestInit:       onRequestInit:         onRequestStart:
+onRequestFailed:        onResponseInit:
+onPreCredsForChallenge: onPostCredsForChallenge:
+onHTTPRedirection:      onDismissHTTPRedirection:
+onHandleURLScheme:      onDeprecatedTLS:
+onWebViewInit:
+```
+
+#### Obfuscated Internal Selectors (~185)
+Appdome's own ObjC methods use randomized selector names to prevent hooking.
+Example pattern: `ABiDtaxogFevKfeujweVlUCuKAD`, `BvhZYjokymNAuNEut:NteV:dDoY:`, etc.
+Full list: `data/decrypted_strings_pool2.json`
+
+---
+
 ## Tools
 
 ### Address dump (IDA):
@@ -251,12 +362,19 @@ ERROR: empty mixpanel data     — analytics error
 # Run ida_dump_encrypted_strings.py → /tmp/appdome_strings_dump.json
 ```
 
-### Decryption (Unicorn Engine):
+### Decryption — Pool 1 (Unicorn Engine):
 ```bash
 pip install unicorn
 python scripts/appdome_unicorn_decrypt.py /path/to/libloader \
     --json /tmp/appdome_strings_dump.json \
     --out data/decrypted_strings.json
+```
+
+### Decryption — Pool 2 (Unicorn Engine):
+```bash
+pip install unicorn
+python scripts/decrypt_pool2.py
+# Output: data/decrypted_strings_pool2.json
 ```
 
 ## Conclusion: Detection Architecture
@@ -268,4 +386,4 @@ Instead, Appdome detects these threats via:
 2. **getenv** (155 calls) — checks DYLD_INSERT_LIBRARIES and similar variables
 3. **dlopen/dlsym probing** — probes for known libraries at runtime
 4. **__dyld_image_count + __dyld_get_image_header** — iterates all loaded dylibs
-5. **Separate encrypted string pool** (if it exists in 0xBD0xxx range)
+5. **String pool 2** (sub_215020) — 812 ObjC selectors used as hook targets for EFS and network monitoring

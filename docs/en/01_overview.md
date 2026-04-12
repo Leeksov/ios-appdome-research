@@ -9,10 +9,11 @@
 | Protection modules | 11 (Anti-Frida, Enclave, SSL, Threat Scope, etc.) |
 | Encrypted imports | 573 out of 754 symbols |
 | Encrypted strings (pool 1) | 588 unique addresses (399 unique values) — **100% decrypted** via Unicorn |
+| Encrypted strings (pool 2) | 3265 calls / 812 unique ObjC selectors — **100% decrypted** via Unicorn |
 | Detection flag names | 14 hooking framework names — **100% decrypted** (DobbyHook, Substrate, Frida-Gum, etc.) |
 | dladdr call sites | 9242 |
 | getenv call sites | 155 |
-| String decryption calls | 1042 |
+| String decryption calls | 1042 (pool 1) + 3265 (pool 2) |
 
 ## Protection Architecture
 
@@ -24,11 +25,12 @@
 │  ├── Real names in encrypted blob (1MB)                  │
 │  └── Resolver: decrypt → dlsym(RTLD_DEFAULT, name)       │
 │                                                           │
-│  Layer 2: String Encryption (custom AES)                 │
-│  ├── 588 encrypted strings (SDK config/infrastructure)   │
-│  ├── Decryption via sub_2123CC (1042 calls)              │
-│  ├── Separate key from import encryption                  │
-│  └── NOT jailbreak paths — config/infra strings only     │
+│  Layer 2: String Encryption (custom AES, 2 pools)        │
+│  ├── Pool 1: 588 strings (SDK config/infra) — sub_2123CC │
+│  ├── Pool 2: 812 ObjC selectors (EFS/network hooks)      │
+│  │           sub_215020 — 3265 call sites                │
+│  ├── Both pools share T-tables; different keys           │
+│  └── NOT jailbreak paths — config/EFS/hook targets only  │
 │                                                           │
 │  Layer 3: Control Flow Flattening                        │
 │  ├── State-machine obfuscation in all security functions │
