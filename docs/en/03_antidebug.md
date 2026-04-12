@@ -174,8 +174,8 @@ if (exception_port_has_receive_right(port)) {
 ### 4. Secure Thread Integrity (11 calls)
 
 **Symbol**: `_check_secure_threads` (self-import)  
-**GOT**: 0xC2C368  
-**Stub**: `stub_check_secure_threads` @ 0x8D0384
+**GOT**: 0xC2C368 / `off_B50F98`  
+**Stub**: `stub_check_secure_threads` @ 0x8D0384 → `off_B50F98` → `nullsub_13` (static placeholder; GOT filled at runtime)
 
 #### Crypto-trap AES-ECB:
 
@@ -192,16 +192,91 @@ AES-256 ECB encryption:
 │  ├─ XOR with Rcon
 │  └─ 60 round keys
 ├─ AES block cipher (14 rounds)
-├─ Result → sub_8B57B0
-└─ ▶ BL stub_check_secure_threads ◀ ← CALL AT THE END
+├─ Result → sub_8B57B0 (thread registry check, see below)
+└─ ▶ BL stub_check_secure_threads ◀ ← CALL AT THE END (only if error path triggered)
 ```
 
-#### What _check_secure_threads verifies:
-- All Appdome monitoring threads are alive
-- Threads are not suspended (SIGSTOP)
-- Thread priorities have not been changed
-- Thread stacks have not been modified
-- Thread TLS is intact
+#### Thread Registry Architecture
+
+The real work happens in `sub_8B57B0` and the supporting infrastructure:
+
+**Global thread registry** (initialized by `sub_8B6278` error path):
+
+| Global | Address | Role |
+|--------|---------|------|
+| `qword_C1DDB0` | 0xC1DDB0 | Doubly-linked list head of registered threads (0x18-byte node) |
+| `qword_C1DDC8` | 0xC1DDC8 | Hash set / quick-lookup table for thread IDs (0x28-byte object) |
+| `qword_C1DDA8` | 0xC1DDA8 | Swift collection of thread entries (0x28-byte object) |
+| `qword_C1DDB8` | 0xC1DDB8 | Secondary thread context store (0x28-byte object) |
+| `qword_C1DDA0` | 0xC1DDA0 | State anchor passed to `sub_26B330` |
+
+**Thread entry structure** (~0x50 bytes):
+
+| Offset | Type | Field |
+|--------|------|-------|
+| +24 | int32 | State/generation counter (negative = invalid) |
+| +40 | 16 bytes | Last known state snapshot (replaced per check) |
+| +48 | uint32 | Increment counter |
+| +56 | uint8 | Activity flag (non-zero = skip this thread) |
+| +64 | uint32 | Mach thread port / thread ID |
+
+#### Thread Check Flow — `sub_8B57B0` @ 0x8B57B0
+
+```
+1. sub_26B330(buf, qword_C1DDA0)  → initialize cipher state
+2. Swift Set via minimumCapacity(qword_C1DDC8)
+3. sub_1FBCE0(qword_C1DDB8, &current_entry)  → look up current context
+4. For each entry i in qword_C1DDA8 linked list:
+   a. sub_1FBCE0(qword_C1DDA8, i+2)  → look up thread entry
+   b. IF *(entry+56) == 0 (not flagged):
+      → sub_8B6278(entry, 1, state_buf)  ← core thread check
+      → accumulate result into v2
+5. Return v2 (1 = some thread failed)
+```
+
+#### Core Thread Checker — `sub_8B6278` @ 0x8B6278
+
+When called with `a2=1` (check mode):
+```
+1. Copy a3 (16-byte state) into thread_entry+40
+2. v51 = sub_2921D8(*(uint32*)(entry+64), 11)
+   → classifies thread ID into bucket (pure arithmetic, no calls)
+3. if (v51 & 0xFFFFFFFE) == 2:
+   → check qword_C1DDC8+24 (hash table depth)
+   → lookup thread ID in hash set at qword_C1DDC8 via bucket chain
+4. sub_8B7ACC(qword_C1DDB0, &entry, &entry)
+   → insert/update thread in doubly-linked tree at qword_C1DDB0
+5. Returns 1 if thread is no longer registered / has been modified
+```
+
+`sub_8B7ACC` is a sorted binary tree insert — inserts the thread node using `sub_8B7BDC` as comparator.
+
+#### Static Stub Check — `sub_8C0C5C` @ 0x8C0C5C (the GOT caller)
+
+This function wraps the static stubs and is called periodically:
+```
+1. sub_215020(buf1, &unk_B3B2FD, 0)  → decrypt thread descriptor string 1
+2. sub_215020(buf2, &unk_B3B808, 0)  → decrypt thread descriptor string 2
+3. sub_2123CC(buf3, &unk_B3B11C, 0)  → decrypt thread name
+4. sub_8CF760()  → sub_8BDF40() → return 0  (placeholder — filled at runtime)
+5. sub_8CF754()  → sub_29B438() → return 0  (placeholder)
+6. sub_8CF718()  → 0x30A188 (MOV W0,0; RET) (placeholder)
+7. Check byte_C1DF18 (set by sub_286AC0 — thread alive result)
+8. On failure: stub_check_secure_threads()  → _send_gating_event
+```
+
+All three sub_8CF7xx functions are `return 0` in the static binary — their GOT entries (`off_B50F98`, etc.) are replaced at runtime by Appdome initialization with the real thread state checks.
+
+#### Static vs Runtime state:
+
+| Component | Static binary | At runtime |
+|-----------|--------------|-----------|
+| `stub_check_secure_threads` | → `nullsub_13` (RET) | → real liveness reporter |
+| `sub_8CF760()` | → `return 0` | → real thread state check |
+| `sub_8CF754()` | → `return 0` | → real thread state check |
+| `sub_8CF718()` | → `return 0` | → real thread state check |
+
+**Conclusion**: in the static binary, ALL thread checks are disabled (return 0). The protection is activated by the Appdome runtime initialization that fills the GOT entries with real implementations loaded from the encrypted import blob.
 
 ## Hardware Crypto Detection — appdome_InitFunc_hw_crypto_check @ 0x46ADC
 
