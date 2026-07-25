@@ -542,6 +542,14 @@ def _deflat(mba):
         goto_target = tail.l.b
         if goto_target not in disp_blks:
             continue
+        # Skip dispatcher-internal trampolines (all predecessors are in dispatcher)
+        all_preds_disp = True
+        for j in range(blk.npred()):
+            if blk.pred(j) not in disp_blks:
+                all_preds_disp = False
+                break
+        if all_preds_disp and blk.npred() > 0:
+            continue
 
         # Try: local propagation → predecessor trace → forward dataflow
         tv = _resolve_sv_in_block(mba, i, sv_reg, reg_map, disp_blks)
@@ -554,11 +562,9 @@ def _deflat(mba):
         real = state_map[tv]
         if real >= mba.qty:
             continue
-        # Only skip if target is the main dispatcher entry (has many preds)
-        if real in disp_blks:
-            rb = mba.get_mblock(real)
-            if rb.npred() > 4:
-                continue  # main dispatcher — don't redirect into it
+        # Skip only the main dispatcher entry (max-preds block)
+        if real == disp:
+            continue
 
         # Safety: don't redirect if target already has us as predecessor
         # (would create duplicate edge → verifier reject)
