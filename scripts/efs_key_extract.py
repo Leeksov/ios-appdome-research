@@ -53,7 +53,14 @@ def main():
             pass
 
     print(f"[*] Loading {binary}...")
-    module = emu.load_module(binary, exec_init_array=False)
+    try:
+        module = emu.load_module(binary, exec_init_array=False)
+    except Exception as e:
+        print(f"  [!] Load error (expected): {str(e)[:80]}")
+        module = emu.find_module("libloader")
+        if not module:
+            print("[-] Cannot find loaded module")
+            return
     base = module.base
 
     print(f"[+] Module loaded at {base:#x}")
@@ -175,8 +182,85 @@ def main():
             except Exception as e:
                 print(f"    Failed {sym_name}: {e}")
 
-    # Also hook sub_2240DC (logging) to suppress
-    emu.add_interceptor(base + 0x2240DC, lambda ctx: None)
+    # Suppress logging and error handler
+    emu.add_interceptor(base + 0x2240DC, lambda *a: None)
+    def hook_err(*a): emu.set_retval(0)
+    emu.add_interceptor(base + 0xE43C0, hook_err)
+
+    # Fix crypto init functions: sub_29C1D0 and sub_29C0FC return 1 (success code)
+    # but caller uses return value as pointer. Need them to properly init SHA ctx.
+    # sub_134C54 copies SHA-256 H values into the context struct.
+    # We intercept sub_29C1D0/sub_29C0FC to call sub_134C54 on the input context
+    # and return it (not 1).
+    def hook_crypto_init_fix(*args):
+        ctx = emu.get_arg(0)
+        if ctx and ctx > 0x10000:
+            # Call the actual struct initializer
+            emu.call_address(base + 0x134C54, ctx)
+            emu.set_retval(ctx)
+        else:
+            emu.set_retval(0)
+    emu.add_interceptor(base + 0x29C1D0, hook_crypto_init_fix)
+
+    def hook_crypto_init2_fix(*args):
+        ctx = emu.get_arg(0)
+        if ctx and ctx > 0x10000:
+            emu.call_address(base + 0x132E24, ctx)
+            emu.set_retval(ctx)
+        else:
+            emu.set_retval(0)
+    emu.add_interceptor(base + 0x29C0FC, hook_crypto_init2_fix)
+
+    # Intercept SHA-256 update (sub_132EE4 / sub_29BC48) with Python implementation
+    import hashlib
+    sha_states = {}  # ctx_addr → hashlib.sha256 object
+
+    def hook_sha256_update(*args):
+        ctx = emu.get_arg(0)
+        data_ptr = emu.get_arg(1)
+        data_len = emu.get_arg(2)
+        if ctx not in sha_states:
+            sha_states[ctx] = hashlib.sha256()
+        if data_ptr and 0 < data_len < 0x10000000:
+            data = emu.read_bytes(data_ptr, data_len)
+            sha_states[ctx].update(data)
+        emu.set_retval(1)
+    # Instead of interceptors (which fail on tail-called functions),
+    # use add_hook with code callback for SHA-256 functions
+    from unicorn.arm64_const import UC_ARM64_REG_X0, UC_ARM64_REG_X1, UC_ARM64_REG_X2, UC_ARM64_REG_LR, UC_ARM64_REG_PC
+
+    def sha256_update_hook(uc, address, size, user_data):
+        ctx_val = uc.reg_read(UC_ARM64_REG_X0)
+        data_ptr = uc.reg_read(UC_ARM64_REG_X1)
+        data_len = uc.reg_read(UC_ARM64_REG_X2)
+        lr = uc.reg_read(UC_ARM64_REG_LR)
+
+        if ctx_val not in sha_states:
+            sha_states[ctx_val] = hashlib.sha256()
+        if data_ptr and 0 < data_len < 0x10000000:
+            data = bytes(uc.mem_read(data_ptr, data_len))
+            sha_states[ctx_val].update(data)
+
+        # Return 1 and skip function
+        uc.reg_write(UC_ARM64_REG_X0, 1)
+        uc.reg_write(UC_ARM64_REG_PC, lr)
+
+    emu.add_hook(base + 0x132EE4, sha256_update_hook)
+
+    def sha256_final_hook(uc, address, size, user_data):
+        output = uc.reg_read(UC_ARM64_REG_X0)
+        ctx_val = uc.reg_read(UC_ARM64_REG_X1)
+        lr = uc.reg_read(UC_ARM64_REG_LR)
+
+        if ctx_val in sha_states:
+            digest = sha_states[ctx_val].digest()
+            uc.mem_write(output, digest)
+            print(f"  [SHA-256] Final: {digest.hex()}")
+
+        uc.reg_write(UC_ARM64_REG_X0, 1)
+        uc.reg_write(UC_ARM64_REG_PC, lr)
+
+    emu.add_hook(base + 0x132FE8, sha256_final_hook)
 
     # ── Step 1: sub_281D58 (RSA key derive) ── THEN full sub_281DA8 ──
     print(f"\n[*] Step 1: Calling sub_281D58 (RSA key derive)...")
@@ -190,7 +274,25 @@ def main():
     result = emu.read_u64(base + QWORD_C05650)
     print(f"[*] qword_C05650 = {result:#x}")
 
-    # Now call full sub_281DA8 — with RSA already done and blob reader hooked
+    # Verify resolver cache works by calling memcpy stub
+    print(f"\n[*] Testing resolver cache...")
+    cache_base = emu.read_u64(base + 0xC0A398)
+    print(f"    Cache base: {cache_base:#x}")
+    if cache_base:
+        memcpy_addr = emu.read_u64(cache_base + 369 * 8)
+        print(f"    Cache[369] (memcpy): {memcpy_addr:#x}")
+    # Test: call memcpy stub
+    try:
+        test_src = emu.create_buffer(16)
+        test_dst = emu.create_buffer(16)
+        emu.write_bytes(test_src, b"HELLO WORLD!\x00\x00\x00\x00")
+        emu.call_address(base + 0x8D0A74, test_dst, test_src, 12)
+        result_bytes = emu.read_bytes(test_dst, 12)
+        print(f"    memcpy test: {result_bytes}")
+    except Exception as e:
+        print(f"    memcpy test FAILED: {e}")
+
+    # Now call full sub_281DA8
     print(f"\n[*] Calling sub_281DA8 (full rulebase init)...")
     emu.write_u8(base + BYTE_C05673, 0)
     try:
