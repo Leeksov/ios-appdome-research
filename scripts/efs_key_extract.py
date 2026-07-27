@@ -52,15 +52,11 @@ def main():
         except Exception:
             pass
 
+    # Pre-register hooks that need to be active DURING module loading
+    # (Chomper loads libloader, ObjC +load may call into crypto)
+
     print(f"[*] Loading {binary}...")
-    try:
-        module = emu.load_module(binary, exec_init_array=False)
-    except Exception as e:
-        print(f"  [!] Load error (expected): {str(e)[:80]}")
-        module = emu.find_module("libloader")
-        if not module:
-            print("[-] Cannot find loaded module")
-            return
+    module = emu.load_module(binary, exec_init_array=False)
     base = module.base
 
     print(f"[+] Module loaded at {base:#x}")
@@ -246,6 +242,17 @@ def main():
         uc.reg_write(UC_ARM64_REG_PC, lr)
 
     emu.add_hook(base + 0x132EE4, sha256_update_hook)
+
+    # Patch SHA-256 functions to RET immediately (our hook handles logic)
+    RET_INSN = b'\xC0\x03\x5F\xD6'  # ARM64 RET
+    for addr in [0x132EE4, 0x132FE8, 0x130F40]:
+        emu.write_bytes(base + addr, RET_INSN)
+    # Verify patch
+    patched = emu.read_bytes(base + 0x132EE4, 4)
+    print(f"    Patch verify: {patched.hex()} (expect c0035fd6)")
+    # Also patch the thunk
+    emu.write_bytes(base + 0x29BC48, RET_INSN)
+    emu.write_bytes(base + 0x29BC50, RET_INSN)
 
     def sha256_final_hook(uc, address, size, user_data):
         output = uc.reg_read(UC_ARM64_REG_X0)
