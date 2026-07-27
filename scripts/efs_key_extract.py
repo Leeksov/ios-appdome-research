@@ -229,43 +229,62 @@ def main():
         ctx_val = uc.reg_read(UC_ARM64_REG_X0)
         data_ptr = uc.reg_read(UC_ARM64_REG_X1)
         data_len = uc.reg_read(UC_ARM64_REG_X2)
-        lr = uc.reg_read(UC_ARM64_REG_LR)
 
         if ctx_val not in sha_states:
             sha_states[ctx_val] = hashlib.sha256()
         if data_ptr and 0 < data_len < 0x10000000:
             data = bytes(uc.mem_read(data_ptr, data_len))
             sha_states[ctx_val].update(data)
+            print(f"  [SHA update] ctx={ctx_val:#x} len={data_len} total={sha_states[ctx_val].digest()[:4].hex()}")
 
-        # Return 1 and skip function
+        # Set return value; patched RET will execute after this
         uc.reg_write(UC_ARM64_REG_X0, 1)
-        uc.reg_write(UC_ARM64_REG_PC, lr)
 
     emu.add_hook(base + 0x132EE4, sha256_update_hook)
 
-    # Patch SHA-256 functions to RET immediately (our hook handles logic)
+    # Patch SHA-256 update and finalize to RET (our hooks handle them)
+    # BUT keep sub_130F40 (compress) NATIVE — it's self-contained ARM64 code
+    # that computes the actual SHA-256 rounds. The EVP chain calls it via vtable.
     RET_INSN = b'\xC0\x03\x5F\xD6'  # ARM64 RET
-    for addr in [0x132EE4, 0x132FE8, 0x130F40]:
+    for addr in [0x132EE4, 0x132FE8]:
         emu.write_bytes(base + addr, RET_INSN)
-    # Verify patch
-    patched = emu.read_bytes(base + 0x132EE4, 4)
-    print(f"    Patch verify: {patched.hex()} (expect c0035fd6)")
-    # Also patch the thunk
+    # Patch thunks too
     emu.write_bytes(base + 0x29BC48, RET_INSN)
     emu.write_bytes(base + 0x29BC50, RET_INSN)
+    print(f"    SHA patches applied (update+finalize=RET, compress=NATIVE)")
+
+    # Hook sub_2A1704 (custom AES engine) — log key schedule input
+    def aes_engine_hook(uc, address, size, user_data):
+        # sub_2A1704 args: (key_schedule, rounds?, buf, ...)
+        a0 = uc.reg_read(UC_ARM64_REG_X0)
+        a1 = uc.reg_read(UC_ARM64_REG_X1)
+        a2 = uc.reg_read(UC_ARM64_REG_X2)
+        lr = uc.reg_read(UC_ARM64_REG_LR)
+        # Read key schedule (first 32 bytes)
+        try:
+            ks = bytes(uc.mem_read(a0, 64))
+            print(f"  [AES ENGINE] schedule={ks[:32].hex()} args=({a0:#x},{a1:#x},{a2:#x})")
+        except:
+            print(f"  [AES ENGINE] args=({a0:#x},{a1:#x},{a2:#x}) (can't read)")
+    emu.add_hook(base + 0x2A1704, aes_engine_hook)
 
     def sha256_final_hook(uc, address, size, user_data):
         output = uc.reg_read(UC_ARM64_REG_X0)
         ctx_val = uc.reg_read(UC_ARM64_REG_X1)
-        lr = uc.reg_read(UC_ARM64_REG_LR)
 
         if ctx_val in sha_states:
             digest = sha_states[ctx_val].digest()
             uc.mem_write(output, digest)
-            print(f"  [SHA-256] Final: {digest.hex()}")
+            print(f"  [SHA-256 FINAL] ctx={ctx_val:#x} → {digest.hex()}")
+        else:
+            # Try ALL contexts — maybe ctx_val is wrong
+            for k, v in sha_states.items():
+                digest = v.digest()
+                uc.mem_write(output, digest)
+                print(f"  [SHA-256 FINAL] fallback ctx={k:#x} → {digest.hex()}")
+                break
 
         uc.reg_write(UC_ARM64_REG_X0, 1)
-        uc.reg_write(UC_ARM64_REG_PC, lr)
 
     emu.add_hook(base + 0x132FE8, sha256_final_hook)
 
