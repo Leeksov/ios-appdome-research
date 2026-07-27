@@ -25,6 +25,7 @@ QWORD_C05650 = 0xC05650   # derived crypto context
 QWORD_C05658 = 0xC05658   # parsed rulebase dictionary
 BYTE_C05673 = 0xC05673    # init flag
 DWORD_BDC348 = 0xBDC348   # page size
+DWORD_C1E048 = 0xC1E048   # hw crypto bitmask (0 = all SW)
 
 
 def main():
@@ -59,9 +60,11 @@ def main():
     print(f"    sub_281D58 = {base + FUNC_281D58:#x}")
 
     # Initialize globals
-    emu.write_u8(base + BYTE_C05673, 0)       # init flag = not done
+    emu.write_u8(base + BYTE_C05673, 0)        # init flag = not done
     emu.write_u32(base + DWORD_BDC348, 0x4000)  # page size
-    # Force SW crypto path (bit 0 = 1 → use software crypto, not HW)
+    # Force SW crypto path: dword_C1E048 = 0 (no HW crypto features)
+    emu.write_u32(base + DWORD_C1E048, 0)       # disable all HW crypto
+    # Set feature flags
     flags = emu.read_u64(base + 0xBDB796)
     emu.write_u64(base + 0xBDB796, flags | 1)
 
@@ -126,20 +129,51 @@ def main():
     # Hook sub_132F6C — crypto hw init that makes syscall
     def hook_crypto_hw(*args):
         emu.set_retval(0)  # return success
-    # Hook sub_134C54 (aes_init) — both HW and SW paths land here
-    # It calls sub_132F6C which does a kernel syscall that crashes in Chomper
-    def hook_aes_init(*args):
-        # Return the input arg (crypto context pointer) as "success"
-        emu.set_retval(emu.get_arg(0))
-    emu.add_interceptor(base + 0x134C54, hook_aes_init)
-    # Hook sub_132E24 (aes_init2) — another crypto init path
-    emu.add_interceptor(base + 0x132E24, hook_aes_init)
-    # Hook the ENTIRE crypto init chain
-    for addr in [0x29BC50, 0x29EEA0, 0x29BC48, 0x134F40, 0x1340FC, 0x1332D8]:
-        try:
-            emu.add_interceptor(base + addr, hook_aes_init)
-        except:
-            pass
+    # Pre-populate import resolver cache so stubs resolve without encryption
+    # The stubs do: MOV X16, #idx; B resolver_dispatcher
+    # Resolver at 0x8A8BEC reads cache at unk_C0A398: cache[idx] → function ptr
+    # We need to map each stub's idx to the real libc function address
+
+    # Find stub indices and map to chomper-resolved symbols
+    import_map = {
+        0x8D0A74: "_memcpy",    # memcpy — CRITICAL for SHA-256 update
+        0x8D0A50: "_malloc",
+        0x8D018C: "_malloc",
+        0x8D036C: "_bzero",
+        0x8D0174: "_free",
+        0x8D0F30: "_dispatch_once_f",
+        0x8D0228: "___cxa_throw",
+        0x8D1218: "_strlen",
+        0x8D11DC: "_strcmp",
+        0x8D0378: "_calloc",
+        0x8D06E4: "_free",
+        0x8D07C8: "_dlsym",
+        0x8D0B28: "_mmap",
+        0x8D13BC: "_vm_allocate",
+    }
+
+    # Read each stub's X16 index from its first instruction
+    for stub_addr, sym_name in import_map.items():
+        insn_bytes = emu.read_bytes(base + stub_addr, 4)
+        insn = struct.unpack('<I', insn_bytes)[0]
+        if (insn & 0xFFE0001F) == 0xD2800010:  # MOVZ X16, #imm
+            idx = (insn >> 5) & 0xFFFF
+            # Find the real function address in chomper's loaded modules
+            try:
+                sym = emu.get_symbol(sym_name)
+                if sym:
+                    real_addr = sym.address
+                    # Write to resolver cache: cache_base + idx*8 = real_addr
+                    cache_base = emu.read_u64(base + 0xC0A398)
+                    if cache_base == 0:
+                        cache_buf = emu.create_buffer(987 * 8)
+                        emu.write_u64(base + 0xC0A390, cache_buf)
+                        emu.write_u64(base + 0xC0A398, cache_buf)
+                        cache_base = cache_buf
+                    emu.write_u64(cache_base + idx * 8, real_addr)
+                    print(f"    Resolved {sym_name}: idx={idx} → {real_addr:#x}")
+            except Exception as e:
+                print(f"    Failed {sym_name}: {e}")
 
     # Also hook sub_2240DC (logging) to suppress
     emu.add_interceptor(base + 0x2240DC, lambda ctx: None)
