@@ -67,9 +67,9 @@ def main():
     emu.write_u32(base + DWORD_BDC348, 0x4000)  # page size
     # Force SW crypto path: dword_C1E048 = 0 (no HW crypto features)
     emu.write_u32(base + DWORD_C1E048, 0)       # disable all HW crypto
-    # Set feature flags
+    # Set feature flags — CLEAR bit 0 to force direct crypto path (non-EVP)
     flags = emu.read_u64(base + 0xBDB796)
-    emu.write_u64(base + 0xBDB796, flags | 1)
+    emu.write_u64(base + 0xBDB796, flags & ~1)
 
     # ── Hook rulebase file reader ──
     # sub_28285C reads rulebase blob from file. Hook it to return data from disk.
@@ -129,164 +129,186 @@ def main():
         emu.set_retval(7)  # return "success" (non-zero)
     emu.add_interceptor(base + 0x29F0CC, hook_stack_init)
 
-    # Hook sub_132F6C — crypto hw init that makes syscall
-    def hook_crypto_hw(*args):
-        emu.set_retval(0)  # return success
-    # Pre-populate import resolver cache so stubs resolve without encryption
-    # The stubs do: MOV X16, #idx; B resolver_dispatcher
-    # Resolver at 0x8A8BEC reads cache at unk_C0A398: cache[idx] → function ptr
-    # We need to map each stub's idx to the real libc function address
+    # Pre-populate ALL import resolver cache entries from data/Appdome_imports.txt
+    # Parse the full import table (570 symbols)
+    import re
+    imports_file = os.path.join(os.path.dirname(__file__), "..", "data", "Appdome_imports.txt")
+    import_by_idx = {}
+    with open(imports_file) as f:
+        for line in f:
+            m = re.match(r'0x[0-9a-f]+ index: (\d+), (.+)', line.strip())
+            if m:
+                import_by_idx[int(m.group(1))] = m.group(2)
 
-    # Find stub indices and map to chomper-resolved symbols
-    import_map = {
-        0x8D0A74: "_memcpy",    # memcpy — CRITICAL for SHA-256 update
-        0x8D0A50: "_malloc",
-        0x8D018C: "_malloc",
-        0x8D036C: "_bzero",
-        0x8D0174: "_free",
-        0x8D0F30: "_dispatch_once_f",
-        0x8D0228: "___cxa_throw",
-        0x8D1218: "_strlen",
-        0x8D11DC: "_strcmp",
-        0x8D0378: "_calloc",
-        0x8D06E4: "_free",
-        0x8D07C8: "_dlsym",
-        0x8D0B28: "_mmap",
-        0x8D13BC: "_vm_allocate",
-    }
+    # Allocate cache buffer for all indices
+    max_idx = max(import_by_idx.keys()) + 1
+    cache_buf = emu.create_buffer(max_idx * 8)
+    emu.write_u64(base + 0xC0A390, cache_buf)
+    emu.write_u64(base + 0xC0A398, cache_buf)
 
-    # Read each stub's X16 index from its first instruction
-    for stub_addr, sym_name in import_map.items():
-        insn_bytes = emu.read_bytes(base + stub_addr, 4)
-        insn = struct.unpack('<I', insn_bytes)[0]
-        if (insn & 0xFFE0001F) == 0xD2800010:  # MOVZ X16, #imm
-            idx = (insn >> 5) & 0xFFFF
-            # Find the real function address in chomper's loaded modules
+    # Map C function names to their Chomper-resolved addresses
+    resolved = 0
+    failed_syms = []
+    for idx, sym_name in sorted(import_by_idx.items()):
+        # Try with and without leading underscore
+        addr = None
+        for prefix in ["_", ""]:
             try:
-                sym = emu.get_symbol(sym_name)
+                sym = emu.get_symbol(prefix + sym_name)
                 if sym:
-                    real_addr = sym.address
-                    # Write to resolver cache: cache_base + idx*8 = real_addr
-                    cache_base = emu.read_u64(base + 0xC0A398)
-                    if cache_base == 0:
-                        cache_buf = emu.create_buffer(987 * 8)
-                        emu.write_u64(base + 0xC0A390, cache_buf)
-                        emu.write_u64(base + 0xC0A398, cache_buf)
-                        cache_base = cache_buf
-                    emu.write_u64(cache_base + idx * 8, real_addr)
-                    print(f"    Resolved {sym_name}: idx={idx} → {real_addr:#x}")
-            except Exception as e:
-                print(f"    Failed {sym_name}: {e}")
+                    addr = sym.address
+                    break
+            except Exception:
+                pass
+        if addr:
+            emu.write_u64(cache_buf + idx * 8, addr)
+            resolved += 1
+        else:
+            failed_syms.append(sym_name)
+
+    print(f"    Import cache: {resolved}/{len(import_by_idx)} resolved, {len(failed_syms)} missing")
+    if failed_syms[:10]:
+        print(f"    Missing (first 10): {', '.join(failed_syms[:10])}")
 
     # Suppress logging and error handler
     emu.add_interceptor(base + 0x2240DC, lambda *a: None)
     def hook_err(*a): emu.set_retval(0)
     emu.add_interceptor(base + 0xE43C0, hook_err)
 
-    # Fix crypto init functions: sub_29C1D0 and sub_29C0FC return 1 (success code)
-    # but caller uses return value as pointer. Need them to properly init SHA ctx.
-    # sub_134C54 copies SHA-256 H values into the context struct.
-    # We intercept sub_29C1D0/sub_29C0FC to call sub_134C54 on the input context
-    # and return it (not 1).
-    def hook_crypto_init_fix(*args):
-        ctx = emu.get_arg(0)
-        if ctx and ctx > 0x10000:
-            # Call the actual struct initializer
-            emu.call_address(base + 0x134C54, ctx)
-            emu.set_retval(ctx)
-        else:
-            emu.set_retval(0)
-    emu.add_interceptor(base + 0x29C1D0, hook_crypto_init_fix)
-
-    def hook_crypto_init2_fix(*args):
-        ctx = emu.get_arg(0)
-        if ctx and ctx > 0x10000:
-            emu.call_address(base + 0x132E24, ctx)
-            emu.set_retval(ctx)
-        else:
-            emu.set_retval(0)
-    emu.add_interceptor(base + 0x29C0FC, hook_crypto_init2_fix)
-
-    # Intercept SHA-256 update (sub_132EE4 / sub_29BC48) with Python implementation
-    import hashlib
-    sha_states = {}  # ctx_addr → hashlib.sha256 object
-
-    def hook_sha256_update(*args):
-        ctx = emu.get_arg(0)
-        data_ptr = emu.get_arg(1)
-        data_len = emu.get_arg(2)
-        if ctx not in sha_states:
-            sha_states[ctx] = hashlib.sha256()
-        if data_ptr and 0 < data_len < 0x10000000:
-            data = emu.read_bytes(data_ptr, data_len)
-            sha_states[ctx].update(data)
-        emu.set_retval(1)
-    # Instead of interceptors (which fail on tail-called functions),
-    # use add_hook with code callback for SHA-256 functions
     from unicorn.arm64_const import UC_ARM64_REG_X0, UC_ARM64_REG_X1, UC_ARM64_REG_X2, UC_ARM64_REG_LR, UC_ARM64_REG_PC
+    import hashlib
+
+    # libsystem_kernel's memcpy/memmove uses platform-specific ARM64 instructions
+    # (DC ZVA etc.) that Unicorn can't emulate. Override memcpy stubs with a
+    # simple Python implementation.
+    def hook_memcpy(*args):
+        dst = emu.get_arg(0)
+        src = emu.get_arg(1)
+        n = emu.get_arg(2)
+        if dst and src and 0 < n < 0x10000000:
+            data = emu.read_bytes(src, n)
+            emu.write_bytes(dst, data)
+        emu.set_retval(dst)
+    emu.add_interceptor(base + 0x8D0A74, hook_memcpy)  # memcpy
+    # Also hook the bzero stub
+    def hook_bzero(*args):
+        dst = emu.get_arg(0)
+        n = emu.get_arg(1)
+        if dst and 0 < n < 0x10000000:
+            emu.write_bytes(dst, b'\x00' * n)
+        emu.set_retval(dst)
+    emu.add_interceptor(base + 0x8D036C, hook_bzero)  # bzero
+
+    print(f"    memcpy/bzero interceptors installed")
+
+    # Both SHA-256 and SHA-512 compress functions use ARMv8 SHA crypto extension
+    # instructions (SHA256H, SHA256SU0, etc.) that Unicorn cannot emulate.
+    # Implement ALL SHA variants in Python and patch out native functions.
+    sha_states = {}  # ctx_addr → hashlib hash object
+
+    # Strategy: patch the COMPRESS functions to RET (they use crypto extensions),
+    # but let update/finalize run natively for buffer management.
+    # Use interceptors on update/finalize to capture data in Python hashlib.
+    # The finalize interceptor writes the correct hash to the output buffer.
+    MOV1_RET = b'\x20\x00\x80\x52\xC0\x03\x5F\xD6'  # MOV W0, #1; RET
+
+    # Patch COMPRESS functions (crypto extension code) to return immediately:
+    # SHA-256 compress: sub_130F40
+    # SHA-512 compress: sub_133280
+    emu.write_bytes(base + 0x130F40, MOV1_RET)
+    emu.write_bytes(base + 0x133280, MOV1_RET)
+
+    # Now update/finalize will run natively (memcpy buffers, update bit counts)
+    # but compression is skipped → state stays at IV.
+    # We capture ALL data going into update via Unicorn hooks on update entry,
+    # and override the finalize output with the correct Python hash.
+
+    # Use Unicorn CODE hooks (not interceptors) on the update/finalize entries
+    from unicorn import UC_HOOK_CODE
 
     def sha256_update_hook(uc, address, size, user_data):
         ctx_val = uc.reg_read(UC_ARM64_REG_X0)
         data_ptr = uc.reg_read(UC_ARM64_REG_X1)
         data_len = uc.reg_read(UC_ARM64_REG_X2)
-
         if ctx_val not in sha_states:
-            sha_states[ctx_val] = hashlib.sha256()
+            sha_states[ctx_val] = hashlib.new('sha256')
         if data_ptr and 0 < data_len < 0x10000000:
             data = bytes(uc.mem_read(data_ptr, data_len))
             sha_states[ctx_val].update(data)
-            print(f"  [SHA update] ctx={ctx_val:#x} len={data_len} total={sha_states[ctx_val].digest()[:4].hex()}")
+            print(f"  [sha256 UPD] ctx={ctx_val:#x} len={data_len}")
 
-        # Set return value; patched RET will execute after this
-        uc.reg_write(UC_ARM64_REG_X0, 1)
-
-    emu.add_hook(base + 0x132EE4, sha256_update_hook)
-
-    # Patch SHA-256 update and finalize to RET (our hooks handle them)
-    # BUT keep sub_130F40 (compress) NATIVE — it's self-contained ARM64 code
-    # that computes the actual SHA-256 rounds. The EVP chain calls it via vtable.
-    RET_INSN = b'\xC0\x03\x5F\xD6'  # ARM64 RET
-    for addr in [0x132EE4, 0x132FE8]:
-        emu.write_bytes(base + addr, RET_INSN)
-    # Patch thunks too
-    emu.write_bytes(base + 0x29BC48, RET_INSN)
-    emu.write_bytes(base + 0x29BC50, RET_INSN)
-    print(f"    SHA patches applied (update+finalize=RET, compress=NATIVE)")
-
-    # Hook sub_2A1704 (custom AES engine) — log key schedule input
-    def aes_engine_hook(uc, address, size, user_data):
-        # sub_2A1704 args: (key_schedule, rounds?, buf, ...)
-        a0 = uc.reg_read(UC_ARM64_REG_X0)
-        a1 = uc.reg_read(UC_ARM64_REG_X1)
-        a2 = uc.reg_read(UC_ARM64_REG_X2)
-        lr = uc.reg_read(UC_ARM64_REG_LR)
-        # Read key schedule (first 32 bytes)
-        try:
-            ks = bytes(uc.mem_read(a0, 64))
-            print(f"  [AES ENGINE] schedule={ks[:32].hex()} args=({a0:#x},{a1:#x},{a2:#x})")
-        except:
-            print(f"  [AES ENGINE] args=({a0:#x},{a1:#x},{a2:#x}) (can't read)")
-    emu.add_hook(base + 0x2A1704, aes_engine_hook)
+    def sha512_update_hook(uc, address, size, user_data):
+        ctx_val = uc.reg_read(UC_ARM64_REG_X0)
+        data_ptr = uc.reg_read(UC_ARM64_REG_X1)
+        data_len = uc.reg_read(UC_ARM64_REG_X2)
+        if ctx_val not in sha_states:
+            sha_states[ctx_val] = hashlib.new('sha512')
+        if data_ptr and 0 < data_len < 0x10000000:
+            data = bytes(uc.mem_read(data_ptr, data_len))
+            sha_states[ctx_val].update(data)
+            print(f"  [sha512 UPD] ctx={ctx_val:#x} len={data_len}")
 
     def sha256_final_hook(uc, address, size, user_data):
         output = uc.reg_read(UC_ARM64_REG_X0)
         ctx_val = uc.reg_read(UC_ARM64_REG_X1)
-
+        digest = None
         if ctx_val in sha_states:
             digest = sha_states[ctx_val].digest()
-            uc.mem_write(output, digest)
-            print(f"  [SHA-256 FINAL] ctx={ctx_val:#x} → {digest.hex()}")
         else:
-            # Try ALL contexts — maybe ctx_val is wrong
             for k, v in sha_states.items():
-                digest = v.digest()
-                uc.mem_write(output, digest)
-                print(f"  [SHA-256 FINAL] fallback ctx={k:#x} → {digest.hex()}")
-                break
+                if v.digest_size == 32:
+                    digest = v.digest()
+                    ctx_val = k
+                    break
+        if digest and output:
+            uc.mem_write(output, digest)
+            print(f"  [SHA256 FINAL] ctx={ctx_val:#x} → {digest.hex()}")
 
-        uc.reg_write(UC_ARM64_REG_X0, 1)
+    def sha512_final_hook(uc, address, size, user_data):
+        output = uc.reg_read(UC_ARM64_REG_X0)
+        ctx_val = uc.reg_read(UC_ARM64_REG_X1)
+        digest = None
+        if ctx_val in sha_states:
+            digest = sha_states[ctx_val].digest()
+        else:
+            for k, v in sha_states.items():
+                if v.digest_size == 64:
+                    digest = v.digest()
+                    ctx_val = k
+                    break
+        if digest and output:
+            uc.mem_write(output, digest)
+            print(f"  [SHA512 FINAL] ctx={ctx_val:#x} → {digest.hex()}")
 
-    emu.add_hook(base + 0x132FE8, sha256_final_hook)
+    # SHA init hooks — reset Python state when context is (re-)initialized
+    def sha256_init_hook(uc, address, size, user_data):
+        ctx_val = uc.reg_read(UC_ARM64_REG_X0)
+        sha_states[ctx_val] = hashlib.new('sha256')
+        print(f"  [sha256 INIT] ctx={ctx_val:#x}")
+
+    def sha512_init_hook(uc, address, size, user_data):
+        ctx_val = uc.reg_read(UC_ARM64_REG_X0)
+        sha_states[ctx_val] = hashlib.new('sha512')
+        print(f"  [sha512 INIT] ctx={ctx_val:#x}")
+
+    # SHA-256 init: sub_132E24
+    emu.uc.hook_add(UC_HOOK_CODE, sha256_init_hook,
+                    begin=base + 0x132E24, end=base + 0x132E24 + 4)
+    # SHA-512 init: sub_134C54
+    emu.uc.hook_add(UC_HOOK_CODE, sha512_init_hook,
+                    begin=base + 0x134C54, end=base + 0x134C54 + 4)
+    # SHA-256 update/finalize
+    emu.uc.hook_add(UC_HOOK_CODE, sha256_update_hook,
+                    begin=base + 0x132EE4, end=base + 0x132EE4 + 4)
+    emu.uc.hook_add(UC_HOOK_CODE, sha256_final_hook,
+                    begin=base + 0x132FE8, end=base + 0x132FE8 + 4)
+    # SHA-512 update/finalize
+    emu.uc.hook_add(UC_HOOK_CODE, sha512_update_hook,
+                    begin=base + 0x134E90, end=base + 0x134E90 + 4)
+    emu.uc.hook_add(UC_HOOK_CODE, sha512_final_hook,
+                    begin=base + 0x134C90, end=base + 0x134C90 + 4)
+
+    print(f"    SHA-256 + SHA-512 patches installed (Python impl, crypto ext bypass)")
 
     # ── Step 1: sub_281D58 (RSA key derive) ── THEN full sub_281DA8 ──
     print(f"\n[*] Step 1: Calling sub_281D58 (RSA key derive)...")
@@ -318,251 +340,141 @@ def main():
     except Exception as e:
         print(f"    memcpy test FAILED: {e}")
 
-    # Now call full sub_281DA8
-    print(f"\n[*] Calling sub_281DA8 (full rulebase init)...")
-    emu.write_u8(base + BYTE_C05673, 0)
-    try:
-        emu.call_address(base + FUNC_281DA8)
-        print(f"[+] sub_281DA8 returned!")
-    except Exception as e:
-        print(f"[-] sub_281DA8 failed: {e}")
+    # Skip sub_281DA8 (full rulebase init) — crypto extensions crash in Unicorn.
+    # Instead, extract intermediate key and do everything in pure Python.
 
-    dict_ptr = emu.read_u64(base + QWORD_C05658)
-    print(f"[*] qword_C05658 (dictionary) = {dict_ptr:#x}")
-
-    if dict_ptr != 0:
-        print(f"\n[+] *** DICTIONARY POPULATED! ***")
-        # Lookup UnityEncIosEncodedKey
-        try:
-            key_str = emu.create_string("UnityEncIosEncodedKey")
-            value_ptr = emu.call_address(base + 0x283C38, key_str, 0)
-            if value_ptr != 0:
-                value = emu.read_string(value_ptr)
-                print(f"[+] UnityEncIosEncodedKey = {value}")
-                import base64
-                raw_key = base64.b64decode(value)
-                print(f"[+] AES KEY: {raw_key.hex()} ({len(raw_key)} bytes)")
-        except Exception as e:
-            print(f"[-] Lookup failed: {e}")
-        return
-
-    print("[-] Dictionary still NULL after sub_281DA8")
+    # ── Step 2: Extract RSA intermediate key bytes ──
+    print(f"\n[*] Step 2: Extracting RSA intermediate key...")
     result = emu.read_u64(base + QWORD_C05650)
-    print(f"[*] qword_C05650 = {result:#x} (may have been updated)")
 
-    # ── Step 2: Call crypto init functions one by one ──
-    print(f"\n[*] Step 2: Crypto context setup...")
+    # qword_C05650 points to an RSA BIGNUM structure
+    # BIGNUM layout: { qword *d, int top, int dmax, int neg, int flags }
+    # d = pointer to limb array, top = number of limbs used
+    bn_d = emu.read_u64(result + 0)      # pointer to data
+    bn_top = emu.read_u32(result + 8)    # number of 64-bit limbs
+    bn_dmax = emu.read_u32(result + 12)
+    bn_neg = emu.read_u32(result + 16)
+    bn_flags = emu.read_u32(result + 20)
+    print(f"    BIGNUM: d={bn_d:#x} top={bn_top} dmax={bn_dmax} neg={bn_neg} flags={bn_flags:#x}")
 
-    # v13 = sub_29E314(qword_C05650) → deref → key_len
-    try:
-        v13 = emu.call_address(base + 0x29E314, result)
-        print(f"    sub_29E314(ctx) = {v13:#x} (key_len)")
-    except Exception as e:
-        print(f"    sub_29E314 failed: {e}")
-        v13 = 0
-
-    # v17 = sub_29E3CC(v13) → create 216-byte context
-    try:
-        v17 = emu.call_address(base + 0x29E3CC, v13)
-        print(f"    sub_29E3CC({v13:#x}) = {v17:#x} (SHA ctx)")
-    except Exception as e:
-        print(f"    sub_29E3CC failed: {e}")
-        v17 = 0
-
-    # v20 = sub_29C1D0(v17) → init SHA
-    try:
-        v20 = emu.call_address(base + 0x29C1D0, v17)
-        print(f"    sub_29C1D0({v17:#x}) = {v20:#x} (SHA init)")
-    except Exception as e:
-        print(f"    sub_29C1D0 failed: {e}")
-        v20 = 0
-
-    # v55 = sub_29E3A0(v20) → create 112-byte state
-    try:
-        v55 = emu.call_address(base + 0x29E3A0, v20)
-        print(f"    sub_29E3A0({v20:#x}) = {v55:#x} (hash state)")
-    except Exception as e:
-        print(f"    sub_29E3A0 failed: {e}")
-        v55 = 0
-
-    # v23 = sub_29C0FC(v55) → init hash state
-    try:
-        v23 = emu.call_address(base + 0x29C0FC, v55)
-        print(f"    sub_29C0FC({v55:#x}) = {v23:#x} (state init)")
-    except Exception as e:
-        print(f"    sub_29C0FC failed: {e}")
-        v23 = 0
-
-    if v17 == 0 or v55 == 0:
-        print("[-] Crypto setup failed — can't run KDF")
-        return
-
-    # ── Step 3: Read context data for KDF loop ──
-    print(f"\n[*] Step 3: Reading KDF inputs...")
-
-    # v25[5] = qword at offset 40 in SHA context (raw value, not pointer)
-    # sub_29E45C(v25, 5) = v17 + 8*5 = v17 + 40 → returns pointer to qword
-    # Then *v23 = value at that pointer → this IS the dword value
-    v25_5_addr = v17 + 40
-    v25_5_val = emu.read_u32(v25_5_addr)  # read as dword (used as dword in ~v26)
-    print(f"    v25[5] (SHA ctx+40) = {v25_5_val:#x}")
-
-    # Also read full SHA context for inspection
-    sha_ctx = emu.read_bytes(v17, 64)
-    print(f"    SHA ctx: {sha_ctx.hex()}")
-
-    # v55[0..7] = 8 dwords at hash state
-    state_vals = []
-    for i in range(8):
-        val = emu.read_u32(v55 + i * 4)
-        state_vals.append(val)
-    print(f"    state[0..7] = {[hex(v) for v in state_vals]}")
-
-    # ── Step 4: Run 64-iteration KDF in Python ──
-    print(f"\n[*] Step 4: Running 64-iter KDF...")
-
-    v26 = 2142444140  # seed from decompilation
-    for v24 in range(64):
-        v32 = (v26 >> 12) & 0x60
-        if v32 != 0:
-            v33 = 270565392
+    # But this might not be a simple BIGNUM — it could be a larger struct
+    # Let me try reading what sub_125B64 computes: (BN_num_bits(*(result+24)) + 7) / 8
+    # result + 24 = pointer to the actual BIGNUM
+    inner_ptr = emu.read_u64(result + 24)
+    print(f"    *(result+24) = {inner_ptr:#x}")
+    if inner_ptr > 0x10000:
+        bn_d2 = emu.read_u64(inner_ptr + 0)
+        bn_top2 = emu.read_u32(inner_ptr + 8)
+        print(f"    Inner BIGNUM: d={bn_d2:#x} top={bn_top2}")
+        if bn_d2 > 0x10000 and bn_top2 > 0 and bn_top2 < 100:
+            key_bytes = emu.read_bytes(bn_d2, bn_top2 * 8)
+            # BIGNUM stores in little-endian limbs but big-endian byte order per limb
+            import binascii
+            # Convert from LE limb array to big-endian byte string
+            limbs = struct.unpack(f'<{bn_top2}Q', key_bytes)
+            value = 0
+            for i in range(bn_top2 - 1, -1, -1):
+                value = (value << 64) | limbs[i]
+            key_hex = format(value, f'0{bn_top2 * 16}x')
+            print(f"    RSA output ({len(key_hex)//2} bytes): {key_hex[:64]}...")
+            intermediate_key = bytes.fromhex(key_hex)
         else:
-            v33 = 1880096768
-        v26 |= v33
-        v26 &= 0xFFFFFFFF
+            intermediate_key = None
+    else:
+        # Try direct interpretation
+        bn_d = emu.read_u64(result)
+        if bn_d > 0x10000:
+            raw = emu.read_bytes(bn_d, 256)
+            print(f"    Raw key data: {raw[:32].hex()}...")
+            intermediate_key = raw
+        else:
+            intermediate_key = None
 
-        if (v32 & (v32 - 1)) == 0:
-            # v23 = sub_29E45C(v25, 5) → v25 + 8*5 → read dword
-            v26 = (v25_5_val + (~v26 & 0xFFFFFFFF)) & 0xFFFFFFFF
-
-        mult = (0xAAAAAAAB * v26) & 0xFFFFFFFFFFFFFFFF
-        if (mult >> 9) & 0xFFFFFFFF <= 0x2AAAAA:
-            # v23 = sub_29E464(v55, v24 & 7) → v55 + 4*(v24&7)
-            v26 = (v26 + state_vals[v24 & 7]) & 0xFFFFFFFF
-
-        if (v26 & 3) != 0:
-            v26 = (~(2 * v26)) & 0xFFFFFFFC
-
-    print(f"    KDF result (v26) = {v26:#x}")
-
-    # ── Step 5: Try using KDF result to derive rulebase key ──
-    print(f"\n[*] Step 5: Derive rulebase key...")
-
-    # The KDF result (v26) is used by sub_29BC70 to finalize the hash.
-    # But the real question is: what gets passed to sub_288410 (TLV parser)?
-    # In sub_281DA8: sub_288410(dict, blob+1, size-5, v8, v62[0])
-    # v8 = sub_8AD198(sub_8ABA10()) = deref crypto context = key pointer
-    # v62[0] = sub_8ABA10() result
-    #
-    # v8 is the RSA-derived key POINTER. Let's read what it points to.
-    # qword_C05650 = crypto context. sub_8AD198 = deref → *ctx
-    ctx_ptr = emu.read_u64(result)  # deref qword_C05650
-    print(f"    *qword_C05650 = {ctx_ptr:#x}")
-    if ctx_ptr > 0x10000:
-        key_data = emu.read_bytes(ctx_ptr, 64)
-        print(f"    Key material (64B): {key_data.hex()}")
-
-    # Also try finalize with v17 (SHA context that has actual state)
-    try:
-        final_result = emu.call_address(base + 0x29BC70, v17)
-        print(f"    sub_29BC70(SHA_ctx) = {final_result:#x}")
-        if final_result > 0x10000:
-            final_data = emu.read_bytes(final_result, 64)
-            print(f"    Finalized: {final_data[:32].hex()}")
-    except Exception as e:
-        print(f"    sub_29BC70 failed: {e}")
-
-    # Try sub_29E414 — crypto_verify(result, qword_C05650)
-    try:
-        verify = emu.call_address(base + 0x29E414, final_result if final_result else v17, result)
-        print(f"    sub_29E414 (verify) = {verify:#x}")
-    except Exception as e:
-        print(f"    sub_29E414 failed: {e}")
-
-    # Try sub_29E344 — crypto_extract(result)
-    try:
-        extracted = emu.call_address(base + 0x29E344, final_result if final_result else v17)
-        print(f"    sub_29E344 (extract) = {extracted:#x}")
-        if extracted > 0x10000:
-            ext_data = emu.read_bytes(extracted, 32)
-            print(f"    Extracted: {ext_data.hex()}")
-    except Exception as e:
-        print(f"    sub_29E344 failed: {e}")
-
-    # Read results
-    dict_ptr = emu.read_u64(base + QWORD_C05658)
-    print(f"\n[*] qword_C05658 (dictionary) = {dict_ptr:#x}")
-
-    if dict_ptr == 0:
-        print("[-] Dictionary not populated — rulebase init failed")
-        if result != 0:
-            print("[*] But crypto context exists — trying raw key extraction...")
-            ctx = emu.read_bytes(result, 128)
-            for off in range(0, 128, 8):
-                ptr = struct.unpack_from('<Q', ctx, off)[0]
-                if ptr > 0x10000:
-                    try:
-                        data = emu.read_bytes(ptr, 32)
-                        print(f"    +{off}: {data.hex()}")
-                    except:
-                        pass
+    if not intermediate_key:
+        print("[-] Could not extract intermediate key")
         return
 
-    # ── Step 2: Lookup UnityEncIosEncodedKey via sub_283C38 ──
-    print(f"\n[+] Dictionary populated! Looking up UnityEncIosEncodedKey...")
+    # ── Step 3: Decrypt rulebase in pure Python ──
+    print(f"\n[*] Step 3: Rulebase decryption in Python...")
+    print(f"    Intermediate key ({len(intermediate_key)} bytes): {intermediate_key[:32].hex()}...")
 
-    # Create the lookup key string
-    key_str = emu.create_string("UnityEncIosEncodedKey")
+    # Rulebase structure from sub_281DA8:
+    # v14 = key_len = (BN_num_bits+7)/8 = 256 (RSA-2048)
+    # v59 = total - key_len - 64 = body length
+    # Blob layout: [body_to_decrypt (v59 bytes)] [key_data (256 bytes)] [signature (64 bytes)]
+    key_len = len(intermediate_key)
+    total = len(rulebase_data)
+    body_len = total - key_len - 64
 
-    try:
-        # sub_283C38(key_string, NULL) → returns config value
-        value_ptr = emu.call_address(base + 0x283C38, key_str, 0)
-        print(f"[*] sub_283C38 returned: {value_ptr:#x}")
+    print(f"    Rulebase: {total} bytes, body={body_len}, key_area={key_len}, sig=64")
 
-        if value_ptr != 0:
-            value = emu.read_string(value_ptr)
-            print(f"[+] UnityEncIosEncodedKey = {value}")
+    # The AES key is likely derived from the intermediate key via SHA-256 or SHA-512
+    # Let's try several common derivations:
+    from Crypto.Cipher import AES
 
-            # Base64 decode
-            import base64
+    # Try 1: SHA-256(intermediate_key) as AES key
+    aes_key_sha256 = hashlib.sha256(intermediate_key).digest()
+    print(f"    SHA-256(key): {aes_key_sha256.hex()}")
+
+    # Try 2: SHA-512(intermediate_key)[:32] as AES key
+    aes_key_sha512 = hashlib.sha512(intermediate_key).digest()[:32]
+    print(f"    SHA-512(key)[:32]: {aes_key_sha512.hex()}")
+
+    # Try 3: raw first 32 bytes
+    aes_key_raw = intermediate_key[:32]
+    print(f"    Raw key[:32]: {aes_key_raw.hex()}")
+
+    # Try 4: last 32 bytes
+    aes_key_last = intermediate_key[-32:]
+    print(f"    Raw key[-32:]: {aes_key_last.hex()}")
+
+    # The rulebase header (first 5 bytes) has a format indicator:
+    # byte[0] = format version, dword[1..4] = body size
+    rb_header = rulebase_data[:8]
+    print(f"    Rulebase header: {rb_header.hex()}")
+    rb_body = rulebase_data[5:]  # skip 5-byte header for TLV parse
+
+    # In sub_281DA8, the decrypt sequence:
+    # 1. sub_29E324(ctx, v56, v58) → decrypt key_data area (last 256 bytes before sig)
+    # 2. sub_29E320(ctx, v60, v59) → decrypt body
+    # v56 = blob_ptr + total - key_len = pointer to key_data area
+    # v58 = key_len = 256
+    # v60 = blob pointer (start)
+    # v59 = total - key_len - 64
+
+    key_area = rulebase_data[total - key_len - 64: total - 64]
+    body_area = rulebase_data[:total - key_len - 64]
+    signature = rulebase_data[total - 64:]
+
+    print(f"    Key area ({len(key_area)} bytes): {key_area[:32].hex()}...")
+    print(f"    Body area ({len(body_area)} bytes)")
+    print(f"    Signature: {signature[:32].hex()}...")
+
+    # Try decrypting with various key+IV combinations
+    # AES-256-CBC needs 32-byte key + 16-byte IV
+    # IV might be first 16 bytes of key_area, or zeros, or from intermediate key
+    for name, aes_key in [("SHA256(key)", aes_key_sha256),
+                          ("SHA512(key)[:32]", aes_key_sha512),
+                          ("raw[:32]", aes_key_raw),
+                          ("raw[-32:]", aes_key_last)]:
+        for iv_name, iv in [("zeros", b'\x00' * 16),
+                            ("key_area[:16]", key_area[:16]),
+                            ("inter_key[:16]", intermediate_key[:16])]:
             try:
-                raw_key = base64.b64decode(value)
-                print(f"[+] Base64 decoded: {raw_key.hex()} ({len(raw_key)} bytes)")
-
-                # Try decrypt metadata
-                meta_path = "/Users/leeksov/Downloads/AyuGram Desktop/Payload/OXIDE.app/Data/f998689c79049b"
-                if os.path.exists(meta_path):
-                    from Crypto.Cipher import AES
-                    meta = Path(meta_path).read_bytes()
-                    meta_iv = meta[0x20:0x30]
-                    meta_ct = meta[0x3C:]
-                    meta_ct_aligned = meta_ct[:len(meta_ct) - (len(meta_ct) % 16)]
-
-                    cipher = AES.new(raw_key, AES.MODE_CBC, meta_iv)
-                    pt = cipher.decrypt(meta_ct_aligned[:64])
-                    print(f"[*] Metadata decrypt attempt:")
-                    print(f"    First 16 bytes: {pt[:16].hex()}")
-                    print(f"    As u32[0]: {struct.unpack_from('<I', pt, 0)[0]:#x}")
-                    if pt[:4] == b'\xAF\x1B\xB1\xFA':
-                        print(f"    *** IL2CPP MAGIC FOUND! Metadata decrypted! ***")
-                    else:
-                        print(f"    (not IL2CPP magic — might need sub_2B3E90 derivation)")
-            except Exception as e:
-                print(f"[-] Base64 decode failed: {e}")
-    except Exception as e:
-        print(f"[-] Lookup failed: {e}")
-
-    # Also try other config keys
-    for config_key in ["GlobalMetadataRelativePath", "HiddenMetadataPath",
-                       "DisableMetadataMagicCorruption"]:
-        try:
-            ks = emu.create_string(config_key)
-            vp = emu.call_address(base + 0x283C38, ks, 0)
-            if vp != 0:
-                v = emu.read_string(vp)
-                print(f"    {config_key} = {v}")
-        except:
-            pass
+                cipher = AES.new(aes_key, AES.MODE_CBC, iv)
+                # Try decrypting the key area first
+                pt = cipher.decrypt(key_area[:16])
+                # Check if decrypted data looks valid (not random)
+                entropy = len(set(pt)) / 16.0
+                if entropy < 0.7:  # low entropy = likely valid
+                    print(f"    [{name} + {iv_name}] key_area decrypt: {pt.hex()} (entropy={entropy:.2f}) ***")
+                # Also check for TLV magic in body
+                cipher2 = AES.new(aes_key, AES.MODE_CBC, iv)
+                pt2 = cipher2.decrypt(body_area[:16])
+                if pt2[0:1] in [b'\x01', b'\x02', b'\x04', b'\x08', b'\x30']:
+                    print(f"    [{name} + {iv_name}] body decrypt: {pt2.hex()} ***TLV-like***")
+            except Exception:
+                pass
 
     print("\n[*] Done")
 
