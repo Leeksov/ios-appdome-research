@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+.DS_Store
+*.dSYM/
+.idea/
+.vscode/
+*.bak
+logs.txt
+
+# Binaries (large Mach-O files)
+libloader
+oxd_libloader/
+oxide_1.13.1019_libloader/
+
+# Tweak (separate repo)
+tweak/
