@@ -129,3 +129,55 @@ plaintext    = AES256_CBC_decrypt(aes_key, iv_from_header, ciphertext)
 | `0x775C38` | `dword_775C38` | Cipher mode bitmask (bit 2 = AES) |
 | `0x7434CF` | seed | 32-byte KDF seed (__adcfgvars) |
 | `0x7434C9` | seed_prefix | 6-byte seed validation prefix |
+
+## Anti-Tamper Binding (Stage 2.5)
+
+The KDF is **integrity-bound** to the binary code sections. This is the key anti-RE measure.
+
+### Binary Integrity HMAC
+`sub_24DE00` @ `0x24DE00`
+- Scans Mach-O segment/section headers
+- Computes HMAC over code sections (integrity measurement)
+- Stores results in globals: `unk_74D96D`, `unk_74DB7D`, `unk_74DE4A`
+- Keyed by labels at `unk_691A86`, `unk_691C96`, `unk_691EFD`
+
+### Seed Authentication
+`sub_1D4B24` @ `0x1D4B24`
+- Computes **HMAC-SHA256(key=binary_integrity_hash, message=seed)**
+- If the binary is patched → integrity HMAC changes → wrong authenticated seed → decryption silently fails
+- This prevents extracting the key from a modified binary
+
+### RSA Decrypt of Authenticated Seed  
+`sub_1F96E4` @ `0x1F96E4`
+- Takes HMAC'd seed, iterates RSA key slots at `qword_74DDE8[2]` and `[3]`
+- `sub_201204` → `sub_285C48` → `sub_2852F0` → RSA public-key operation
+- Extracts exactly **32 bytes** from RSA result
+- Verified by `sub_1B6620`
+
+### Full Algorithm (Updated)
+
+```
+BINARY CODE SECTIONS
+    |
+    v
+sub_24DE00 → HMAC(code_sections) → integrity_hash
+    |
+    v
+HMAC-SHA256(key=integrity_hash, msg=seed_32bytes) → authenticated_seed
+    |
+    v  
+RSA_public(authenticated_seed) → 32-byte raw_key
+    |
+    v
+KDF: SHA-512(salt) + 64 rounds HMAC-SHA256 expansion → AES-256 key
+    |
+    v
+AES-256-CBC decrypt(key, IV_from_header, rulebase_body)
+```
+
+### Implication for Static Key Extraction
+
+Since the KDF uses binary integrity as input, the key CANNOT be extracted from a patched binary. Options:
+1. Use the ORIGINAL unmodified binary for key derivation
+2. Hook at runtime (Frida/tweak) on an unmodified app to capture the derived key
+3. Replicate the exact HMAC computation on the original binary in Python
