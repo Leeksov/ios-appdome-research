@@ -21,7 +21,9 @@ Full reverse engineering of Appdome SDK v5.26.9654.71427 protection on iOS ARM64
 │   ├── 13_threat_scope.md              # Threat Scope dynamic enforcement
 │   ├── 14_runtime_killswitch.md        # Runtime killswitch (sub_4012A4 gate)
 │   ├── 15_anti_frida_ssl_init.md       # Anti-Frida, SSL, InitFunc_1 modules
-│   └── 16_efs_key_derivation_workflow.md
+│   ├── 16_efs_key_derivation_workflow.md
+│   ├── 17_libloader_v6_26_diff.md      # v5.26→v6.26 comprehensive diff
+│   └── 18_v6_26_security_functions.md   # v6.26 SecKey, biometric, anti-debug map
 ├── scripts/
 │   ├── cff_deflat.py                   # CFF deflattener (IDA microcode optblock_t)
 │   ├── deobfuscate_cff.py              # CFF reading aid (ctree, DOT export)
@@ -32,14 +34,16 @@ Full reverse engineering of Appdome SDK v5.26.9654.71427 protection on iOS ARM64
 │   ├── efs_key_extract.py              # Chomper-based EFS key extraction
 │   ├── efs_direct_decrypt.py           # Direct TLV parser approach
 │   ├── decrypt_flag_names.py           # Threat Scope flag name decryptor
-│   └── decrypt_pool2.py               # Secondary string pool decryptor
+│   ├── decrypt_pool2.py               # Secondary string pool decryptor
+│   └── appdome_v6_import_decrypt.py   # v6.26 XOR-32 import decryptor
 ├── data/
 │   ├── decrypted_strings.json          # 588 decrypted strings with addresses
 │   ├── decrypted_strings_pool2.json    # Secondary string pool
 │   ├── cff_functions.json              # 1039 CFF-obfuscated functions catalog
 │   ├── flag_names.json                 # Threat Scope flag names
 │   ├── flag_names_full.json            # Full flag name mapping
-│   └── Appdome_imports.txt            # 570 resolved import symbols
+│   ├── Appdome_imports.txt            # 570 resolved import symbols (v5.26)
+│   └── v6.26_imports.txt              # 488 decrypted imports (v6.26, XOR-32)
 ├── .gitignore
 └── README.md
 ```
