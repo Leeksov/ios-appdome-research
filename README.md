@@ -23,7 +23,8 @@ Full reverse engineering of Appdome SDK v5.26.9654.71427 protection on iOS ARM64
 │   ├── 15_anti_frida_ssl_init.md       # Anti-Frida, SSL, InitFunc_1 modules
 │   ├── 16_efs_key_derivation_workflow.md
 │   ├── 17_libloader_v6_26_diff.md      # v5.26→v6.26 comprehensive diff
-│   └── 18_v6_26_security_functions.md   # v6.26 SecKey, biometric, anti-debug map
+│   ├── 18_v6_26_security_functions.md   # v6.26 SecKey, biometric, anti-debug map
+│   └── 19_v6_26_kdf_chain.md            # v6.26 KDF chain (seed→RSA→AES key)
 ├── scripts/
 │   ├── cff_deflat.py                   # CFF deflattener (IDA microcode optblock_t)
 │   ├── deobfuscate_cff.py              # CFF reading aid (ctree, DOT export)
