@@ -12,6 +12,8 @@ Mode != 0 (code-bound) uses K = SHA1(__text)[0:20] || LE64(fp64) || SHA1(__text)
 """
 from __future__ import annotations
 
+import unicodedata
+
 import collections
 import hashlib
 import struct
@@ -47,7 +49,8 @@ def _plausible(s: bytes) -> bool:
         t = s.decode("utf-8")
     except UnicodeDecodeError:
         return False
-    return all(c.isprintable() or c in "\t\r\n" for c in t)
+    # Unicode format characters (Cf, e.g. U+202A/U+202C bidi embedding) occur in real UI strings.
+    return all(c.isprintable() or c in "\t\r\n" or unicodedata.category(c) == "Cf" for c in t)
 
 
 def _decode(b: bytes) -> str:
