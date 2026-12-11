@@ -1,0 +1,600 @@
+{
+ "oxide": {
+  "tests": [
+   {
+    "idx": 0,
+    "key": "LauaSniMJeXOBPJuihtFNANIMoeOXTKY",
+    "func": "0x4063C4",
+    "task": "0 active anti-debug",
+    "recurrence_s": 5,
+    "first_delay_s": 15,
+    "triggers": []
+   },
+   {
+    "idx": 1,
+    "key": "FxIvLimYFQXqNKVEmNRnjEMPBYuUiMqH",
+    "func": "0x409350",
+    "task": "1 conditional-exit survival",
+    "recurrence_s": 15,
+    "first_delay_s": 26,
+    "triggers": []
+   },
+   {
+    "idx": 2,
+    "key": "RsBTanRIJHjDkxWYRMRDRoglIcZJscCI",
+    "func": "0x42D3CC",
+    "task": "2 dylib LC check",
+    "recurrence_s": 0,
+    "first_delay_s": 2,
+    "triggers": []
+   },
+   {
+    "idx": 3,
+    "key": "ZZBqXSwUUaRhYFCGFXbIhuRyvHQMllKP",
+    "func": "0x4374E8",
+    "task": "3 get-task-allow",
+    "recurrence_s": 0,
+    "first_delay_s": 6,
+    "triggers": []
+   },
+   {
+    "idx": 4,
+    "key": "LZHbjsoOFzdcrRvNMxcNwSPNrmFIXZNn",
+    "func": "0x447F28",
+    "task": "4 Frida (threads/regions/files/ports)",
+    "recurrence_s": 13,
+    "first_delay_s": 11,
+    "triggers": []
+   },
+   {
+    "idx": 5,
+    "key": "qBtNUPJUsKgJKPMqQREwDNjJHlQTWnfv",
+    "func": "0x453320",
+    "task": "6 Frida getpeereid",
+    "recurrence_s": 11,
+    "first_delay_s": 17,
+    "triggers": []
+   },
+   {
+    "idx": 6,
+    "key": "ICunopvrjLlyhsWoALtNloTRZpPseTYj",
+    "func": "0x458D20",
+    "task": "7 injected threads",
+    "recurrence_s": 15,
+    "first_delay_s": 13,
+    "triggers": [
+     "fsHGLUfbiAOVBjAQOchmGDFPoSHQzrta"
+    ]
+   },
+   {
+    "idx": 7,
+    "key": "SFeqKJmdPJUHOTfmifEqAZSgSNavnYxf",
+    "func": "0x45A510",
+    "task": "8 anti-memdump",
+    "recurrence_s": 15,
+    "first_delay_s": 28,
+    "triggers": []
+   },
+   {
+    "idx": 8,
+    "key": "lESjGKaeeTAxLulaYolyUUvcJJIxpBua",
+    "func": "0x478C30",
+    "task": "11 swizzle (All/Custom)",
+    "recurrence_s": 15,
+    "first_delay_s": 14,
+    "triggers": []
+   },
+   {
+    "idx": 9,
+    "key": "LrNrOVLmYdZACLlpbVlIbmNAKrgqvhLj",
+    "func": "0x468290",
+    "task": "10 swizzle (Library)",
+    "recurrence_s": 60,
+    "first_delay_s": 14,
+    "triggers": []
+   },
+   {
+    "idx": 10,
+    "key": "zwyqIeHEuwHZaButeJgmhqgstxnocgAs",
+    "func": "0x466ABC",
+    "task": "9 swizzle (App)",
+    "recurrence_s": 60,
+    "first_delay_s": 11,
+    "triggers": []
+   },
+   {
+    "idx": 11,
+    "key": "nusTrxMNtkoPjHozueITwIfkXwoaYlON",
+    "func": "0x4839C8",
+    "task": "12 post-fuse integrity",
+    "recurrence_s": 0,
+    "first_delay_s": 12,
+    "triggers": []
+   },
+   {
+    "idx": 12,
+    "key": "excjyMFDelzEuVDdttGzYSCybJPMxgHl",
+    "func": "0x4AD56C",
+    "task": "13 JB port sweep",
+    "recurrence_s": 0,
+    "first_delay_s": 10,
+    "triggers": []
+   },
+   {
+    "idx": 13,
+    "key": "oxrDGXtOpCEXBNrFOwYzsaaIHZDdYIXt",
+    "func": "0x4AF0E8",
+    "task": "14 BRK scan",
+    "recurrence_s": 5,
+    "first_delay_s": 13,
+    "triggers": []
+   },
+   {
+    "idx": 14,
+    "key": "wjIdsbQcegRNbJxZroBWEqxgmmCmxjJG",
+    "func": "0x4B7030",
+    "task": "15 Corellium",
+    "recurrence_s": 0,
+    "first_delay_s": 12,
+    "triggers": []
+   },
+   {
+    "idx": 15,
+    "key": "RYPQFdlCfuHTRlDIoMsCaTFoHGeDoqjJ",
+    "func": "0x4C083C",
+    "task": "16 hook-framework scan",
+    "recurrence_s": 15,
+    "first_delay_s": 10,
+    "triggers": []
+   },
+   {
+    "idx": 16,
+    "key": "QzwAYfGyuKYSPHLrUGxOPjjXwwdMKUra",
+    "func": "0x4EE7C0",
+    "task": "17 RootHide",
+    "recurrence_s": 0,
+    "first_delay_s": 11,
+    "triggers": []
+   },
+   {
+    "idx": 17,
+    "key": "ApfugclakcvTHDxnhOJllweyhFQNyVqR",
+    "func": "0x549BE4",
+    "task": "18 fingerprint manipulation",
+    "recurrence_s": 15,
+    "first_delay_s": 5,
+    "triggers": []
+   },
+   {
+    "idx": 18,
+    "key": "FtDpvZhIFikZtmuPmxAxAOrksVqajuNm",
+    "func": "0x5B5668",
+    "task": "23 bypass files",
+    "recurrence_s": 0,
+    "first_delay_s": 10,
+    "triggers": []
+   },
+   {
+    "idx": 19,
+    "key": "BFjsUlCyRLHJCAfsBmjrnXQeygrpyLgz",
+    "func": "0x5B0F08",
+    "task": "20 RWX + bypass modules",
+    "recurrence_s": 0,
+    "first_delay_s": 12,
+    "triggers": []
+   },
+   {
+    "idx": 20,
+    "key": "hurWSWfgqbHxvHKaNLdsHcbEkkOYzhUi",
+    "func": "0x5B969C",
+    "task": "24 cy: lookup",
+    "recurrence_s": 0,
+    "first_delay_s": 12,
+    "triggers": []
+   },
+   {
+    "idx": 21,
+    "key": "CKsPTQFizUCDKKXLoufRCpBOQAVNycee",
+    "func": "0x5AF754",
+    "task": "19 JB SSH",
+    "recurrence_s": 0,
+    "first_delay_s": 11,
+    "triggers": []
+   },
+   {
+    "idx": 22,
+    "key": "FfcrFkiZAMQGZSQhbCWWrezAAVAVhOzF",
+    "func": "0x5B26DC",
+    "task": "21 jbserver/jbroot",
+    "recurrence_s": 0,
+    "first_delay_s": 12,
+    "triggers": []
+   },
+   {
+    "idx": 23,
+    "key": "UMvgViLRAKlGBPnHbxmTNsRmwRnxBXKN",
+    "func": "0x5B3E90",
+    "task": "22 JB history",
+    "recurrence_s": 0,
+    "first_delay_s": 10,
+    "triggers": []
+   },
+   {
+    "idx": 24,
+    "key": "ihrdpjkNOJLwDVYriyuxZUwYvvjyiPLt",
+    "func": "0x5C553C",
+    "task": "25 root-check",
+    "recurrence_s": 0,
+    "first_delay_s": 14,
+    "triggers": []
+   },
+   {
+    "idx": 25,
+    "key": "NFreFNlMWKezxQLcawZfSqHBPJfeWmiq",
+    "func": "0xB89F08",
+    "task": "26 MBD map/heartbeat",
+    "recurrence_s": 60,
+    "first_delay_s": 18,
+    "triggers": []
+   },
+   {
+    "idx": 26,
+    "key": "tOKytBZJxRTazfylfSrazTjqvKFRQrIi",
+    "func": "0xB95FE0",
+    "task": "27 signature/provisioning/min-OS",
+    "recurrence_s": 0,
+    "first_delay_s": 15,
+    "triggers": []
+   },
+   {
+    "idx": 27,
+    "key": "dpObfTEWoIJsHvcRudnBLKrjFvtmGlVl",
+    "func": "0xBB8CE8",
+    "task": "30 TASK_EXTMOD_INFO",
+    "recurrence_s": 5,
+    "first_delay_s": 14,
+    "triggers": []
+   },
+   {
+    "idx": null,
+    "key": "yenqAqmFScnArtQpkDgBXGwcDMFWfjKm",
+    "func": "0xB9DE50",
+    "task": "28 empty stub",
+    "recurrence_s": "absent(-1)",
+    "first_delay_s": "absent(0)",
+    "triggers": []
+   }
+  ],
+  "triggers": {
+   "fsHGLUfbiAOVBjAQOchmGDFPoSHQzrta": {
+    "modulus": 1,
+    "tests": [
+     "ICunopvrjLlyhsWoALtNloTRZpPseTYj"
+    ]
+   }
+  },
+  "magic": "vDbPJwpyJJSsKTjFvtHFXUYkxHpJItop"
+ },
+ "8ballpool": {
+  "tests": [
+   {
+    "idx": 0,
+    "key": "UveSWhcpJWlAzWvXLTBigaqdEuNNxCqM",
+    "func": "0x355CB8",
+    "task": "exit-survival / conditional exit",
+    "recurrence_s": 15,
+    "first_delay_s": 27,
+    "triggers": []
+   },
+   {
+    "idx": 1,
+    "key": "yVUyjgYSoHMhGdhcRmQOPavTnRWyJWis",
+    "func": "0x375444",
+    "task": "dylib load-command check",
+    "recurrence_s": 0,
+    "first_delay_s": 6,
+    "triggers": []
+   },
+   {
+    "idx": 2,
+    "key": "qYiiSjfesyFYERVkmnllAubPrPjmXBED",
+    "func": "0x37A7D4",
+    "task": "anti-debug",
+    "recurrence_s": 0,
+    "first_delay_s": 4,
+    "triggers": []
+   },
+   {
+    "idx": 3,
+    "key": "nkQEFewnKOnkEPSUIKUEFkXrOJEiRvGr",
+    "func": "0x37D1D0",
+    "task": "swizzle variant (hyp.)",
+    "recurrence_s": 15,
+    "first_delay_s": 5,
+    "triggers": []
+   },
+   {
+    "idx": 4,
+    "key": "qzpOMfDwppuYNTlTLSKgcWZAkKSXkdkx",
+    "func": "0x38E2B8",
+    "task": "swizzle variant (hyp.)",
+    "recurrence_s": 60,
+    "first_delay_s": 8,
+    "triggers": []
+   },
+   {
+    "idx": 5,
+    "key": "jGLgjPgdwCMOZUEKWyPsbMwVfKyNjXYu",
+    "func": "0x37E5E0",
+    "task": "swizzle variant (hyp.)",
+    "recurrence_s": 60,
+    "first_delay_s": 5,
+    "triggers": []
+   },
+   {
+    "idx": 6,
+    "key": "fYQgEwZLpTrySwskQdhllXslqcOijHaO",
+    "func": "0x3B7188",
+    "task": "Frida ports / JB port sweep",
+    "recurrence_s": 0,
+    "first_delay_s": 4,
+    "triggers": []
+   },
+   {
+    "idx": 7,
+    "key": "BOChgKJKZtWVucCOdzxvsfRrWNfpQlaD",
+    "func": "0x3BB510",
+    "task": "hook frameworks",
+    "recurrence_s": 15,
+    "first_delay_s": 1,
+    "triggers": []
+   },
+   {
+    "idx": 8,
+    "key": "VrwInXbdvHGPbkboXEdiHoEchSjYAFev",
+    "func": "0x3F32B0",
+    "task": "env / RootHide",
+    "recurrence_s": 0,
+    "first_delay_s": 3,
+    "triggers": []
+   },
+   {
+    "idx": 9,
+    "key": "tZViyZJfPoRhZfDyBULcqpxriqziPVOF",
+    "func": "0x45FCEC",
+    "task": "JB bypass files",
+    "recurrence_s": 0,
+    "first_delay_s": 3,
+    "triggers": []
+   },
+   {
+    "idx": 10,
+    "key": "AAQqMGpvWACTRKjNkhvzAuNwsmQPOaUl",
+    "func": "0x4632D4",
+    "task": "JB bypass modules",
+    "recurrence_s": 0,
+    "first_delay_s": 6,
+    "triggers": []
+   },
+   {
+    "idx": 11,
+    "key": "FqSeSaLYrvvrSnPDggXBgsEtavwgpcqu",
+    "func": "0x455448",
+    "task": "JB cy: lookup",
+    "recurrence_s": 0,
+    "first_delay_s": 4,
+    "triggers": []
+   },
+   {
+    "idx": 12,
+    "key": "aCyyGqcOxQBOgUxACnoOdBxoOycZadEs",
+    "func": "0x456FFC",
+    "task": "JB SSH",
+    "recurrence_s": 0,
+    "first_delay_s": 5,
+    "triggers": []
+   },
+   {
+    "idx": 13,
+    "key": "QhXJArnjNSDFZQGxgfILBUSNmPdRLcKj",
+    "func": "0x45623C",
+    "task": "jbserver XPC",
+    "recurrence_s": 0,
+    "first_delay_s": 5,
+    "triggers": []
+   },
+   {
+    "idx": 14,
+    "key": "WcKSxVotCEPevebEUNOORsGydrrDaJtV",
+    "func": "0x454660",
+    "task": "JB history",
+    "recurrence_s": 0,
+    "first_delay_s": 2,
+    "triggers": []
+   },
+   {
+    "idx": 15,
+    "key": "zyGmBxEpukZfjWBkqrWDMkUmyfqFINKa",
+    "func": "0x46E974",
+    "task": "root-check",
+    "recurrence_s": 0,
+    "first_delay_s": 4,
+    "triggers": []
+   },
+   {
+    "idx": 16,
+    "key": "VmpbhsZacSGvuCKRPpqYOqQyLEirwkBZ",
+    "func": "0x47FAAC",
+    "task": "signature/provisioning",
+    "recurrence_s": 0,
+    "first_delay_s": 3,
+    "triggers": []
+   }
+  ],
+  "triggers": {},
+  "magic": "XYbWFemLlgzBIHibhoZkeZIDbVYgebAo"
+ },
+ "marriot": {
+  "tests": [
+   {
+    "test": "ActiveAntiDebugging",
+    "SecurityTestFirstRunDelay": 5,
+    "SecurityTestRecurrence": 5
+   },
+   {
+    "test": "AntampLcIosTest",
+    "SecurityTestFirstRunDelay": 3,
+    "SecurityTestRecurrence": 0
+   },
+   {
+    "test": "AntiDebuggingTest",
+    "SecurityTestFirstRunDelay": 6,
+    "SecurityTestRecurrence": 0
+   },
+   {
+    "test": "AntiFrida",
+    "SecurityTestFirstRunDelay": 5,
+    "SecurityTestRecurrence": 13
+   },
+   {
+    "test": "AntiFridaCustomMemScan",
+    "SecurityTestFirstRunDelay": 3,
+    "SecurityTestRecurrence": 0
+   },
+   {
+    "test": "AntiFridaCustomSocket",
+    "SecurityTestFirstRunDelay": 11,
+    "SecurityTestRecurrence": 11
+   },
+   {
+    "test": "AntiInjectionIosTest",
+    "SecurityTestFirstRunDelay": 5,
+    "SecurityTestIndices": [
+     1
+    ],
+    "SecurityTestRecurrence": 15,
+    "SecurityTestTriggers": [
+     "ViewDidAppear"
+    ]
+   },
+   {
+    "test": "AntiShellcode",
+    "SecurityTestFirstRunDelay": 5,
+    "SecurityTestRecurrence": 5
+   },
+   {
+    "test": "AntiSwizzlingAllClassesTest",
+    "SecurityTestFirstRunDelay": 5,
+    "SecurityTestRecurrence": 60
+   },
+   {
+    "test": "AntiSwizzlingAppClassesTest",
+    "SecurityTestFirstRunDelay": 2,
+    "SecurityTestRecurrence": 15
+   },
+   {
+    "test": "AntiSwizzlingCustomClassesTest",
+    "SecurityTestFirstRunDelay": 4,
+    "SecurityTestRecurrence": 60
+   },
+   {
+    "test": "AssetsVerify",
+    "SecurityTestFirstRunDelay": 3,
+    "SecurityTestRecurrence": 0
+   },
+   {
+    "test": "DetectBootstrapJBTest",
+    "SecurityTestFirstRunDelay": 5,
+    "SecurityTestIndices": [
+     2
+    ],
+    "SecurityTestRecurrence": -1,
+    "SecurityTestTriggers": [
+     "ViewDidAppear"
+    ]
+   },
+   {
+    "test": "DetectBreakpointInstructionTest",
+    "SecurityTestFirstRunDelay": 3,
+    "SecurityTestRecurrence": 5
+   },
+   {
+    "test": "DetectHookFrameworksIOSTest",
+    "SecurityTestFirstRunDelay": 5,
+    "SecurityTestRecurrence": 15
+   },
+   {
+    "test": "DeviceAttrGeoCalculation",
+    "SecurityTestFirstRunDelay": 3,
+    "SecurityTestRecurrence": 15
+   },
+   {
+    "test": "JailBreakHidingLoadedModule",
+    "SecurityTestFirstRunDelay": 2,
+    "SecurityTestIndices": [
+     3
+    ],
+    "SecurityTestRecurrence": -1,
+    "SecurityTestTriggers": [
+     "ViewDidAppear"
+    ]
+   },
+   {
+    "test": "JailBreakHidingToolsFile",
+    "SecurityTestFirstRunDelay": 1,
+    "SecurityTestIndices": [
+     4
+    ],
+    "SecurityTestRecurrence": -1,
+    "SecurityTestTriggers": [
+     "ViewDidAppear"
+    ]
+   },
+   {
+    "test": "JailBreakLookup",
+    "SecurityTestFirstRunDelay": 3,
+    "SecurityTestIndices": [
+     5
+    ],
+    "SecurityTestRecurrence": -1,
+    "SecurityTestTriggers": [
+     "ViewDidAppear"
+    ]
+   },
+   {
+    "test": "JailBreakSSH",
+    "SecurityTestFirstRunDelay": 3,
+    "SecurityTestIndices": [
+     0
+    ],
+    "SecurityTestRecurrence": -1,
+    "SecurityTestTriggers": [
+     "ViewDidAppear"
+    ]
+   },
+   {
+    "test": "JailbreakCheckTest",
+    "SecurityTestFirstRunDelay": 4,
+    "SecurityTestRecurrence": 0
+   },
+   {
+    "test": "MemoryScan",
+    "SecurityTestFirstRunDelay": 6,
+    "SecurityTestRecurrence": 15
+   }
+  ],
+  "triggers": {
+   "ViewDidAppear": {
+    "modulus": 1,
+    "tests": [
+     "JailBreakSSH",
+     "AntiInjectionIosTest",
+     "DetectBootstrapJBTest",
+     "JailBreakHidingLoadedModule",
+     "JailBreakHidingToolsFile",
+     "JailBreakLookup"
+    ]
+   }
+  }
+ }
+}

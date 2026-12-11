@@ -1,0 +1,1005 @@
+[
+ {
+  "family": "1229571518efd390",
+  "externalID": "AdEnforcementAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "1229571518efd390": [
+    9920,
+    "AD Enforcement Analytics"
+   ],
+   "1229571518efd390_e5a10aabefb5275": [
+    8485,
+    "App still running after exit"
+   ]
+  }
+ },
+ {
+  "family": "ac8a61195cf072c9",
+  "externalID": "NoLocationPermission",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": false,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "ac8a61195cf072c9": [
+    4089,
+    "No valid location permission"
+   ]
+  }
+ },
+ {
+  "family": "#92A29941EE7903A5E75B8CD80FEBAA54C9892FBD81ABD5797844D205C1BA8792",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "#92A29941EE7903A5E75B8CD80FEBAA54C9892FBD81ABD5797844D205C1BA8792": [
+    4238,
+    "This app has been tampered with"
+   ],
+   "#F72BF3FAA49063271C06EAEEFFAC938CB7E1E2945C670E0997DA829A8855A958": [
+    6203,
+    "Application was resigned"
+   ],
+   "#97C8C0CD26DF70643255D9ACD0E658B6DEEB7AEEBAE50BEBCC7F61E8E82F578E": [
+    6271,
+    "Application was tampered with"
+   ],
+   "#9417FD9517C7027E55AB372E97133C8D7D8B71F7B4BB3F6A245C13A8D9553A89": [
+    9807,
+    "Application was resigned"
+   ],
+   "#F0F424B10E660E3972059BFB8075F3FD3D4ECB47D5D521EAB6949FDFEEB48C56": [
+    1759,
+    "Application was resigned"
+   ],
+   "#EBED237E7D3AC1CEC0BEC2E5AE01D85D087CEECA706740F5F3EFDDB8A8CA37A5": [
+    6147,
+    "Application was resigned"
+   ]
+  }
+ },
+ {
+  "family": "#06088AD5F9897EA8C5A5454C3BE0D31503A42D710AFA63359FD9DA36F8D9F86C",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "#1DA1EE5911D03DF2937BC04ED219DBE9E9CC9FFD5C685CE3EE7485CB3ED4FA38": [
+    8633,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#9FE6DB88DFF971A64CE13A14223673B2693C9551A672CF3D2142DF80EDB20056": [
+    155,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#D8305D8F5FD4B8B08C73CE753D33D2A870F809D649B6B041D4E78764B2ADBC55": [
+    8805,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#799D1CF8553B3FAC5FDF6381E7A5579EA7C08DFC2B463D2A99F8190920203EA3": [
+    278,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#06088AD5F9897EA8C5A5454C3BE0D31503A42D710AFA63359FD9DA36F8D9F86C": [
+    5150,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ]
+  }
+ },
+ {
+  "family": "68faa0bdfcdfe01d",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "68faa0bdfcdfe01d": [
+    2781,
+    "An app binary was modified in an attempt to inject dylib or remove one"
+   ],
+   "68faa0bdfcdfe01d_5a324d668df80a8": [
+    6072,
+    "An app binary was modified in an attempt to inject a dylib into a framework"
+   ],
+   "68faa0bdfcdfe01d_5fdc3e9c06e59d2": [
+    9618,
+    "An app binary was modified in an attempt to remove a dylib"
+   ],
+   "68faa0bdfcdfe01d_8101e22725f68af": [
+    927,
+    "An app binary was modified in an attempt to inject a dylib"
+   ],
+   "68faa0bdfcdfe01d_8625441b2a7e85b": [
+    3899,
+    "An app binary was modified in an attempt to remove a dylib from a framework"
+   ]
+  }
+ },
+ {
+  "family": "dbf40d1c4fbf5e2d",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "dbf40d1c4fbf5e2d": [
+    4973,
+    "This app has been tampered with"
+   ],
+   "#06301B64165150CDA96B67C344BFBDAF130A65D23184EDB479411A2B7C838DE9": [
+    479,
+    "Application was resigned"
+   ],
+   "dbf40d1c4fbf5e2d_22a107ad70d4eeb": [
+    3211,
+    "The integrity of libsystem_kernel.dylib is compromised."
+   ],
+   "dbf40d1c4fbf5e2d_82018789c0a3a2e": [
+    4222,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#AC8125D07EDE8D4D22A1FB81405FD16C0C698B0FAD8C12E4594C251BC931BA21": [
+    1080,
+    "Application was resigned"
+   ],
+   "#9BFDC3DA53BE20234DF0E917520F006079B6D84BC1BA1DF5648F8A3DFAECF1C6": [
+    9141,
+    "Application was resigned"
+   ],
+   "#496ABAC416B6977B466765E3E7C5711E7BFD7A0754153BAC6DF3670CC5FFAFDD": [
+    7656,
+    "Application was resigned"
+   ],
+   "dbf40d1c4fbf5e2d_9d0e3e524dbf839": [
+    1161,
+    "An attempt to prevent App Integrity checks from running was detected. This is possibly an attempt to bypass detection"
+   ],
+   "dbf40d1c4fbf5e2d_9f9a8201518ea97": [
+    711,
+    "The app's binary was modified in an attempt to manipulate the code flow"
+   ],
+   "dbf40d1c4fbf5e2d_af32354ba9ec7fe": [
+    3502,
+    "An attempt to prevent App Integrity checks from initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "dbf40d1c4fbf5e2d_d99970598856f4e": [
+    7454,
+    "The app's binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#6B318ED4FB337779BECC7C82B26A0D4907EF1FF120B73F08F040F96C654FCFD3": [
+    403,
+    "Application was resigned"
+   ]
+  }
+ },
+ {
+  "family": "3850ed6979e9bc7f",
+  "externalID": "DebuggerThreatDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "3850ed6979e9bc7f": [
+    7167,
+    "Debugger detected"
+   ],
+   "3850ed6979e9bc7f_197debf77d5d0b2": [
+    5090,
+    "Debugger agent detected"
+   ],
+   "#7BCE3D95E3F2E85463B628BE7A0C774B3899131A50B740E7CF6C04E0918C5804": [
+    740,
+    "Debugger trace detected"
+   ],
+   "#E7F681849997F0168002F6E601DF57A78007E9BCD17D1800649F9B7F7B564F86": [
+    8366,
+    "Java debugger was detected"
+   ],
+   "#D2DB3BC32AA77BCD473DAABD07D5203241D120B4449CA8D1D6B7FB6F0C593151": [
+    3531,
+    "Debugger trace detected"
+   ],
+   "3850ed6979e9bc7f_9a79c7cbc5ba3c5": [
+    8037,
+    "Periodic debugger detected"
+   ],
+   "#95030A849756F21EE12D51236750A95BA5CE9056DFBBCF4C0074A5D43B7FFB41": [
+    832,
+    "Java debugger was detected"
+   ],
+   "#4EBCA44D5EBB37250C9B03749CF99F53A3D27D0665D5E36061BAF9BFEA938F41": [
+    1155,
+    "Debugger trace detected"
+   ]
+  }
+ },
+ {
+  "family": "12f07a24fe3c75ab",
+  "externalID": "DebuggableEntitlement",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "12f07a24fe3c75ab": [
+    6763,
+    "The app is debuggable"
+   ]
+  }
+ },
+ {
+  "family": "#96E6FCD6C07EC85605DDA7A1B0AE7CCA765E720136BD7396B605450544C37723",
+  "externalID": "AppIsDebuggable",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "#96E6FCD6C07EC85605DDA7A1B0AE7CCA765E720136BD7396B605450544C37723": [
+    388,
+    "The app is debuggable"
+   ]
+  }
+ },
+ {
+  "family": "a2b88e464958a591",
+  "externalID": "SubstituteDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "a2b88e464958a591": [
+    7569,
+    "Substitute Daemon Detected"
+   ]
+  }
+ },
+ {
+  "family": "30eb28f2bed79840",
+  "externalID": "SubstrateDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "30eb28f2bed79840": [
+    2016,
+    "Substrate Daemon Detected"
+   ]
+  }
+ },
+ {
+  "family": "bbd82adb95281542",
+  "externalID": "MethodSwizzlingDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "An attack on this mobile application has been detected. To protect the app and your data, the app will close. Please contact your administrator. REF: 6960",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "bbd82adb95281542": [
+    2210,
+    "Method swizzling detected"
+   ],
+   "bbd82adb95281542_39d498aaeea12b2": [
+    4050,
+    "Detected a swizzled class method"
+   ],
+   "bbd82adb95281542_41b56e78a1669b2": [
+    5186,
+    "Detected empty anti_swizzling config"
+   ]
+  }
+ },
+ {
+  "family": "395ac3020f2124ef",
+  "externalID": "MethodSwizzlingDetectedInformational",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "395ac3020f2124ef": [
+    2687,
+    "Method swizzling detected"
+   ]
+  }
+ },
+ {
+  "family": "048f9d9ad21bc137",
+  "externalID": "-",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "048f9d9ad21bc137": [
+    4263,
+    "The integrity of libsystem_kernel.dylib is compromised."
+   ]
+  }
+ },
+ {
+  "family": "79a592ddc6015adf",
+  "externalID": "RootHideBootstrapDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "79a592ddc6015adf": [
+    3775,
+    "RootHide Bootstrap Detected"
+   ]
+  }
+ },
+ {
+  "family": "2b2c98ca9fb278a5",
+  "externalID": "HookFrameworkDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "An attack on this mobile application has been detected. To protect the app and your data, the app will close. Please contact your administrator. REF:6942",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "2b2c98ca9fb278a5": [
+    9493,
+    "Function was hooked"
+   ],
+   "2b2c98ca9fb278a5_4b3c314755c8a68": [
+    3592,
+    "Function was hooked"
+   ]
+  }
+ },
+ {
+  "family": "62fb2dfe750c5340",
+  "externalID": "HookFrameworkError",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "62fb2dfe750c5340": [
+    7504,
+    "-"
+   ],
+   "62fb2dfe750c5340_fd11ca1b9d30b97": [
+    2455,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "03bff1ace72ccc18",
+  "externalID": "RunningUnderInstrumentationInternal",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "03bff1ace72ccc18": [
+    760,
+    "-"
+   ],
+   "#2B4E3BD920704872638FAA98EE8403370FC2A738641EC88D3FA7DFBA0370DFD9": [
+    8683,
+    "SystemSettings"
+   ],
+   "03bff1ace72ccc18_6da4a970ba29db3": [
+    6083,
+    "Apple"
+   ],
+   "#AB5670C1EBEB0B4E295613BD985547B8236E58E38F389007DA86FDD01F5A219C": [
+    7611,
+    "App"
+   ]
+  }
+ },
+ {
+  "family": "083810089218709b",
+  "externalID": "Device Attributes",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "083810089218709b": [
+    8235,
+    "-"
+   ],
+   "083810089218709b_6a8aa5b7d51dd68": [
+    8136,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "9d89423e2abd318e",
+  "externalID": "JailbreakBypassDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected malware in use, like Jailbreak Bypass or similar tools. To protect you, the app will close. Support REF: 6924",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "9d89423e2abd318e": [
+    3454,
+    "A tweak used to conceal Jailbreak was detected"
+   ],
+   "9d89423e2abd318e_200d74a4bf5f23d": [
+    2253,
+    "Substitute Daemon Detected"
+   ],
+   "9d89423e2abd318e_45a0ef9ceb41872": [
+    690,
+    "Jailbreak file detected at jailbreak root"
+   ],
+   "9d89423e2abd318e_4bbfe6a21acb632": [
+    4963,
+    "Jailbreak Bypass Detected By Persistence"
+   ],
+   "9d89423e2abd318e_4e2ae000d8e5a6d": [
+    1197,
+    "An attempt to tamper with Jailbreak bypass detection was observed"
+   ],
+   "9d89423e2abd318e_4f16f3752ef2aae": [
+    5102,
+    "Jailbreak root path detected"
+   ],
+   "9d89423e2abd318e_5217ef2fac590ad": [
+    3469,
+    "Jailbreak was detected due to restricted memory access"
+   ],
+   "9d89423e2abd318e_5a7f4f571eb8cb6": [
+    1590,
+    "A tweak used to conceal Jailbreak was found on the device"
+   ],
+   "9d89423e2abd318e_5b6b2bd8f92c51e": [
+    7854,
+    "A tweak used to conceal Jailbreak was loaded into memory"
+   ],
+   "9d89423e2abd318e_7b5426b5089ae3d": [
+    3597,
+    "SSH Server Detected"
+   ],
+   "9d89423e2abd318e_7ddd151c57e2366": [
+    9942,
+    "Substrate Daemon Detected"
+   ],
+   "9d89423e2abd318e_b59486668b28110": [
+    3760,
+    "Jailbreak Bypass Detected Mismatch"
+   ],
+   "9d89423e2abd318e_d1003e2cff2aa35": [
+    7989,
+    "RootHide Bootstrap Detected"
+   ],
+   "9d89423e2abd318e_e09c266404c9ad5": [
+    7045,
+    "Jailbreak was detected due to bad memory protection handling"
+   ],
+   "9d89423e2abd318e_f57c8b779319016": [
+    2870,
+    "Jailbreak Bypass Detected By OS"
+   ]
+  }
+ },
+ {
+  "family": "8ff36bfd928515f5",
+  "externalID": "JailbreakBypassAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "8ff36bfd928515f5": [
+    7621,
+    "Jailbreak Bypass Info"
+   ],
+   "8ff36bfd928515f5_87f9979eb7648b4": [
+    1060,
+    "Jailbreak Bypass Info By Mismatch"
+   ],
+   "8ff36bfd928515f5_eb14efac3089875": [
+    2277,
+    "Jailbreak Bypass Info By OS"
+   ]
+  }
+ },
+ {
+  "family": "68e8d8774d68dcb4",
+  "externalID": "JailbrokenDevice",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected this iOS device is jailbroken. To protect you, the app will close. Please disable or remove jailbreak tools. Support REF: 6901",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "68e8d8774d68dcb4": [
+    3252,
+    "Device is jailbroken or has jailbreak hiding apps"
+   ],
+   "68e8d8774d68dcb4_0ad5f2326e379e4": [
+    5604,
+    "Permissive sandbox;"
+   ],
+   "68e8d8774d68dcb4_173ed2b541834d7": [
+    8503,
+    "Permissive syscalls;"
+   ],
+   "68e8d8774d68dcb4_189c7f1d84a745c": [
+    7628,
+    "Compromised system library;"
+   ],
+   "68e8d8774d68dcb4_3b4cf50698f549f": [
+    2143,
+    "Compromised system library;"
+   ],
+   "68e8d8774d68dcb4_4db0611932b2eca": [
+    2826,
+    "Jailbreak environment variables;"
+   ],
+   "68e8d8774d68dcb4_70fe5293f3daab2": [
+    7186,
+    "Multiple Jailbreak apps;"
+   ],
+   "68e8d8774d68dcb4_95af26e06a480a5": [
+    4901,
+    "Injected dyld libraries;"
+   ],
+   "68e8d8774d68dcb4_a9b3c23e195b380": [
+    3329,
+    "Managed to open Jailbreak URL;"
+   ],
+   "68e8d8774d68dcb4_b55baefa81b3b6c": [
+    6061,
+    "Jailbreak app found;"
+   ],
+   "68e8d8774d68dcb4_d531bd245dbf280": [
+    8048,
+    "Injected library;"
+   ],
+   "68e8d8774d68dcb4_dfa971c91e5ce03": [
+    8387,
+    "Jailbreak symlinks found;"
+   ]
+  }
+ },
+ {
+  "family": "47ef7b2f27fe830c",
+  "externalID": "First use",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "47ef7b2f27fe830c": [
+    716,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "460693409adf7e5c",
+  "externalID": "Upgrade Build",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "460693409adf7e5c": [
+    7612,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "23f1d7050a5a9996",
+  "externalID": "NotInstalledFromOfficialStore",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool cannot be installed from unofficial app stores. To protect you, the app will close. Support REF: 6902",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "23f1d7050a5a9996": [
+    3894,
+    "App is not installed from Apple Store"
+   ],
+   "23f1d7050a5a9996_145455ae80b2a79": [
+    6809,
+    "App is not installed from Apple Store"
+   ],
+   "23f1d7050a5a9996_2fbcbca9bce4826": [
+    4758,
+    "App is not installed from Apple Store"
+   ]
+  }
+ },
+ {
+  "family": "#20AE42B4719B7C9D83AE7503FEA0BA6704DA6E670D34D37B5E2425E403B891FF",
+  "externalID": "NotInstalledFromOfficialStore",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool cannot be installed from unofficial app stores. To protect you, the app will close. Support REF: 6902",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "#20AE42B4719B7C9D83AE7503FEA0BA6704DA6E670D34D37B5E2425E403B891FF": [
+    8374,
+    "App is not installed from Play Store"
+   ]
+  }
+ },
+ {
+  "family": "d245fc480314fc94",
+  "externalID": "SecureSignatureAppResigned",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "8 Ball Pool detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "d245fc480314fc94": [
+    3716,
+    "A change was detected in the app's signature"
+   ],
+   "d245fc480314fc94_20223852b7c7dac": [
+    1452,
+    "A change was detected in the app's signature"
+   ],
+   "d245fc480314fc94_3d08e504945fcad": [
+    4381,
+    "A change was detected in the app's signature"
+   ],
+   "d245fc480314fc94_4618c9ce3b7675c": [
+    2588,
+    "A change was detected in the app's signature"
+   ]
+  }
+ },
+ {
+  "family": "792e6e77d89a8f2b",
+  "externalID": "SecurityThreadManipulation",
+  "enforce": true,
+  "quit": true,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Application has violated security policies and it will be shut down.",
+  "other": {},
+  "mp_extra": {
+   "#71968D095C645A0E88D0ACB8A42ED32B4330D290EC96FA4B02BDB4A6B215C457": true
+  },
+  "events": {
+   "792e6e77d89a8f2b": [
+    1867,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_09d6fcb0477d7f7": [
+    4343,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_0be6ae452d6277d": [
+    3101,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_146e89586c0d1c2": [
+    2738,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_1ad2dcee992ce88": [
+    968,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#98972AB2BEACE27346295C64B3139ADD263957191AB5E7B96D8C1848768E840A": [
+    5595,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_319c221770a62c5": [
+    3061,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_358281609af8b83": [
+    6739,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_3a202a848cd99fe": [
+    9406,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_504b748eae7ae73": [
+    6836,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_5bba5d2286c1801": [
+    4417,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_5cee888abc8f960": [
+    272,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_5e1fb04c241b9ef": [
+    9775,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#8DC5BF6099C9CDA34A41A14D6E33153F177119BD6E418CFD4D6332C36A78AAB6": [
+    2192,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_71db038f662c49b": [
+    3915,
+    "Detected manipulation of signed secure parameter data integrity"
+   ],
+   "#D1D944612F791D62729FAF9ADD5D1D77CDD52F808F56880B0E118F1CA9A9F08F": [
+    492,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_8326cba5b911cce": [
+    4094,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_87f5d6f52ca77a7": [
+    4631,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_8a2a159555e3818": [
+    3336,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_94401f4ec914e60": [
+    3984,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_9799c8356ce5084": [
+    5428,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_aeef61536be15ef": [
+    2912,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_afde6f032dbfedc": [
+    7468,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_b5922f4d8082e7a": [
+    9322,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_ba81535f337dd3d": [
+    6285,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#1A69151A4D099E5485DBD242973305436770957B1506206487D8EE6DE9B76DC9": [
+    6546,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_bc216722b29a7d7": [
+    1799,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_c6f0a9749c1472e": [
+    5134,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_d7fbd5d89737329": [
+    3577,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_ebc09be57ebbfb5": [
+    2677,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_fce77279dedb5cb": [
+    9739,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ]
+  }
+ },
+ {
+  "family": "6023e37a1f400563",
+  "externalID": "SecurityThreadManipulationAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "6023e37a1f400563": [
+    9459,
+    "Security threads analytics data"
+   ]
+  }
+ }
+]

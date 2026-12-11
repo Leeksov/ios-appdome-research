@@ -1,0 +1,8 @@
+# core (every command except `deflat`)
+cryptography>=3.4
+# `deflat` (CFF engine in adtool/cff/)
+lief>=0.14
+capstone>=5.0
+unicorn>=2.0
+# tests
+pytest>=7

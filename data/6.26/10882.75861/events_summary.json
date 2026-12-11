@@ -1,0 +1,1932 @@
+[
+ {
+  "family": "#4FF7FB26FE1AE05BF336410637CA090298113D861C96CE64C93649F1B40E5863",
+  "externalID": "ErrorEvent",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "#4FF7FB26FE1AE05BF336410637CA090298113D861C96CE64C93649F1B40E5863": [
+    4725,
+    "The app tried to access an invalid Threat Event"
+   ]
+  }
+ },
+ {
+  "family": "47ef7b2f27fe830cd51a535e7b8d7bf8",
+  "externalID": "First use",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "47ef7b2f27fe830cd51a535e7b8d7bf8": [
+    5592,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "460693409adf7e5c8001e6036e00c896",
+  "externalID": "Upgrade Build",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "460693409adf7e5c8001e6036e00c896": [
+    2934,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "#01D17533BA8220FA704D3CA4BA3DA5DED4DF5A6718CF9932B396038943E07D14",
+  "externalID": "AppdomeOfflineSetProfile",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "#01D17533BA8220FA704D3CA4BA3DA5DED4DF5A6718CF9932B396038943E07D14": [
+    7302,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "718c00ca96c8288179b41a83ab469d3f",
+  "externalID": "EncryptedFileAccessed",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "718c00ca96c8288179b41a83ab469d3f": [
+    6303,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "9b181374fd2d1159dcf269d4fd017200",
+  "externalID": "ActiveDebuggerThreatDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a memory editing or similar tool.To protect you, the app will close. Support REF: 6928",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "ActiveDebuggerThreatDetected-Locales"
+  },
+  "events": {
+   "9b181374fd2d1159dcf269d4fd017200": [
+    4880,
+    "Active debugger threat detected"
+   ],
+   "9b181374fd2d1159dcf269d4fd017200_ce481fb4e4ef4cec4fe83d7a1f195fd2": [
+    1138,
+    "Active debugger threat detected"
+   ]
+  }
+ },
+ {
+  "family": "ac8a61195cf072c903689d8c63419765",
+  "externalID": "NoLocationPermission",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": false,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "ac8a61195cf072c903689d8c63419765": [
+    5109,
+    "No valid location permission"
+   ]
+  }
+ },
+ {
+  "family": "#13697D88D6FFD3B7381F137EEAC68232EBCA9EA4B136192415B1188472CD68A1",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "AppIntegrityError-Locales"
+  },
+  "events": {
+   "#5D37BC602337E82F3575E47B7F91464D07F0230EB1C1AC9BDC788D302F8908EC": [
+    8982,
+    "This app has been tampered with"
+   ],
+   "#AC97A5D7900E3B7DBC17D8FA2CB8210664B6DACDE01DF96929DF8B81A35A8550": [
+    6018,
+    "Application was resigned"
+   ],
+   "dbf40d1c4fbf5e2d7be3d41ce524cf16_22a107ad70d4eeb4f096e4e830db54cc": [
+    6284,
+    "The integrity of libsystem_kernel.dylib is compromised."
+   ],
+   "dbf40d1c4fbf5e2d7be3d41ce524cf16_82018789c0a3a2e4b36627f44c18d51e": [
+    4382,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#13697D88D6FFD3B7381F137EEAC68232EBCA9EA4B136192415B1188472CD68A1": [
+    7179,
+    "Application was resigned"
+   ],
+   "#339DEB91C90E1C73450A60F42255FF207EB444DBCA37C2CAB9397CD90E5E7583": [
+    390,
+    "Application was resigned"
+   ],
+   "#B550DFC5136B8CF198F76C450C57E868E0510F352A7078BB219356A88B0A2221": [
+    3201,
+    "Application was resigned"
+   ],
+   "dbf40d1c4fbf5e2d7be3d41ce524cf16_9d0e3e524dbf8399e14e9c1ecbb1cc5f": [
+    6207,
+    "An attempt to prevent App Integrity checks from running was detected. This is possibly an attempt to bypass detection"
+   ],
+   "dbf40d1c4fbf5e2d7be3d41ce524cf16_af32354ba9ec7fe000757be3fbfa5dfa": [
+    3482,
+    "An attempt to prevent App Integrity checks from initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "dbf40d1c4fbf5e2d7be3d41ce524cf16_d99970598856f4e54dfba86a55988f57": [
+    2807,
+    "The app's binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#C8751E6BDC09C879E5EC6388C4F88AB92277C79E1D644AAD188293950EF9E3A0": [
+    8181,
+    "Application was resigned"
+   ]
+  }
+ },
+ {
+  "family": "#0165576D888FD31DFD2AD56B1D1C475C5F0417DB9D80E019AE16D34075121FBE",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "AppIntegrityError-Locales"
+  },
+  "events": {
+   "#0E50E92BCE259A92DD64DF2CC7608034634731E14BB8942952BD2D4E7C60751B": [
+    6863,
+    "This app has been tampered with"
+   ],
+   "#D4982192FE21AD171E158978B39DA1EEDD7AB1660CDAE69DB22D29FBADF8A94A": [
+    6375,
+    "Application was tampered with"
+   ],
+   "#7BB36A77020CCCDC6D074432A1218450268B5DE8467691DB645C49EE88E7ADE6": [
+    7062,
+    "Application was resigned"
+   ],
+   "#0165576D888FD31DFD2AD56B1D1C475C5F0417DB9D80E019AE16D34075121FBE": [
+    1997,
+    "Application was resigned"
+   ],
+   "#CCB8980D6C312803BCAB94D6DD232B46829DA251CC74F61E63316AC7E17910D5": [
+    5831,
+    "Application was resigned"
+   ]
+  }
+ },
+ {
+  "family": "#A01F5AD107C545912E50D069F9600DC7CA1457D7993A936B406C77783382E946",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "AppIntegrityError-Locales"
+  },
+  "events": {
+   "#BC2406D8ECA8A8001D88AF296BA2A1FE8EEECFF88B2F140BAC60266062845776": [
+    7940,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#A01F5AD107C545912E50D069F9600DC7CA1457D7993A936B406C77783382E946": [
+    6618,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ]
+  }
+ },
+ {
+  "family": "68faa0bdfcdfe01d79b592199b200bf1",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "AppIntegrityError-Locales"
+  },
+  "events": {
+   "68faa0bdfcdfe01d79b592199b200bf1": [
+    9473,
+    "An app binary was modified in an attempt to inject dylib or remove one"
+   ]
+  }
+ },
+ {
+  "family": "#1534C18907E1745DA50BF54050474354E25F38ECE477B3BC20E50A4C0ACA3957",
+  "externalID": "DebuggerThreatDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "DebuggerThreatDetected-Locales"
+  },
+  "events": {
+   "#FC8526AAAC152E61721F8841BE8265A25243845C7EAF83DA54D3EF27BF1CB82F": [
+    5943,
+    "Debugger detected"
+   ],
+   "3850ed6979e9bc7f3998ec73ac706817_197debf77d5d0b29eae92283723fddec": [
+    7676,
+    "Debugger agent detected"
+   ],
+   "#A218939E290085B533AB923FCE88D145CCD9BA4269E8CCD350D7015CA9F683D6": [
+    1057,
+    "Debugger trace detected"
+   ],
+   "#8851B3B51CA468019105252F66D089DB0795B639BCA4298298EE48EFBFCB9081": [
+    651,
+    "Java debugger was detected"
+   ],
+   "3850ed6979e9bc7f3998ec73ac706817_9a79c7cbc5ba3c56afa2889adf238a4f": [
+    6751,
+    "Periodic debugger detected"
+   ],
+   "#1534C18907E1745DA50BF54050474354E25F38ECE477B3BC20E50A4C0ACA3957": [
+    9394,
+    "Java debugger was detected"
+   ],
+   "#9555BF8199DDA9960722D07E54353697BC9D9CEC415F0BCD7BE44EDCA321B904": [
+    2461,
+    "Debugger trace detected"
+   ]
+  }
+ },
+ {
+  "family": "12f07a24fe3c75ab9e3501f1e04a9832",
+  "externalID": "DebuggableEntitlement",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "DebuggableEntitlement-Locales"
+  },
+  "events": {
+   "12f07a24fe3c75ab9e3501f1e04a9832": [
+    8786,
+    "The app is debuggable"
+   ]
+  }
+ },
+ {
+  "family": "bd63e6d74c0833fc593b446cfef0486c",
+  "externalID": "FridaDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected use of Frida or similar tool. To protect you, the app will close. Support REF: 6905-1",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "FridaDetected-Locales"
+  },
+  "events": {
+   "bd63e6d74c0833fc593b446cfef0486c": [
+    7468,
+    "Frida detected on the device"
+   ],
+   "bd63e6d74c0833fc593b446cfef0486c_0e18fbaf5b299b61bd79cc2f7136c824": [
+    1620,
+    "Frida control detected on the device"
+   ],
+   "bd63e6d74c0833fc593b446cfef0486c_3677b6fff9324ab0f6aa28d8a22fc43f": [
+    2367,
+    "Frida region detected on the device"
+   ],
+   "bd63e6d74c0833fc593b446cfef0486c_48215c9c48d2e9e861db67c107ceee20": [
+    5408,
+    "Frida thread detected on the device"
+   ],
+   "#9E8FDE570DAA6E7D7C5769C493ADBD1EA82747EB44BDB854F714E98503E428F3": [
+    468,
+    "Frida installation detected on the device"
+   ],
+   "bd63e6d74c0833fc593b446cfef0486c_7314511e0d4376fc3782457d6a39c675": [
+    1381,
+    "Frida library detected on the device"
+   ],
+   "#F6A5FBF3990F804970D3C0AA1E1EF0A85E17648DD546A6AEA24FF0F2285B4B14": [
+    1444,
+    "Frida function detected on the device"
+   ],
+   "#061DF5B3DC707F54ED403D776449767F50F976A6669EE4D5BBED54C6A2BC6099": [
+    624,
+    "Frida memory control detected on the device"
+   ]
+  }
+ },
+ {
+  "family": "14730750a3da94b27e33fb9591769959",
+  "externalID": "FridaAttachDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected use of Frida or similar tool. To protect you, the app will close. Support REF: 7228",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "14730750a3da94b27e33fb9591769959": [
+    5801,
+    "A Frida-based tool attached to the app, which may indicate an attempt to tamper with or instrument the application."
+   ]
+  }
+ },
+ {
+  "family": "60444f01840f2c195cc548d600cbdad9",
+  "externalID": "FridaCustomDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected use of Frida or similar tool. To protect you, the app will close. Support REF: 6905-1",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "60444f01840f2c195cc548d600cbdad9": [
+    6873,
+    "A non-official build of Frida is detected. This is possibly an attempt to bypass detection"
+   ],
+   "#5E1CBAFF0AC5022D41B8633EF3CB45E3F63E0171FD39E616186BF1C33DA4019F": [
+    1587,
+    "A non-official build of Frida config is detected. This is possibly an attempt to bypass detection"
+   ],
+   "#1A6DB6AE67E01EDA0C429DA70E9656C13BFBDE323FA7D832B15FB78664AD0DAA": [
+    9983,
+    "A non-official build of Frida config is detected. This is possibly an attempt to bypass detection"
+   ]
+  }
+ },
+ {
+  "family": "eb5f540f99f4613aaf9929f49af3468b",
+  "externalID": "FridaSpawnDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected use of Frida or similar tool. To protect you, the app will close. Support REF: 7229",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "eb5f540f99f4613aaf9929f49af3468b": [
+    8395,
+    "A Frida-based tool spawned the app, which may indicate an attempt to tamper with or instrument the application."
+   ]
+  }
+ },
+ {
+  "family": "#28F78774CD17B7C7074C031C0F8711AA163508F6B2957AE69AB16AF856CEBF33",
+  "externalID": "CodeInjectionDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected malware using code injection or similar method with this app. To protect you, the app will close. Support REF: 6907",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "CodeInjectionDetected-Locales"
+  },
+  "events": {
+   "#6E20452BE386D435182F2B3E07BC1046A843FE740644264CA3D32AB3085756C1": [
+    2003,
+    "Memory injection was detected"
+   ],
+   "#673A060A9CCFC3D30491FCA4212584C1F9F099F792BA52296B8FADCAAB429C15": [
+    6768,
+    "Detected presence of injected code in app's memory "
+   ],
+   "5d0c5b352c22a37e3565dfaaa810d873_2d0fd378244aabfb2bddf5d18178f9f5": [
+    1477,
+    "Detected presence of injected code in app's memory "
+   ],
+   "#E2FE000C38077C47D05449BEE571A5633735BAD794A751B6F227327C4D0BEE5B": [
+    9723,
+    "Detected presence of injected code in app's memory "
+   ],
+   "#B84E0B622DE81251A4717B9EDD5144BE722E78281F2E31E389302A5EE232A78E": [
+    9252,
+    "Detected presence of injected code in app's memory "
+   ],
+   "5d0c5b352c22a37e3565dfaaa810d873_40e29de405a874223b4ae03a2dc795d4": [
+    5076,
+    "Library injection has been detected"
+   ],
+   "#C6464BB87A984E58A87FAE1B381E679E8C273EA108FEF81F7947B8ECD54FBF95": [
+    2443,
+    "Detected presence of injected code in app's memory "
+   ],
+   "5d0c5b352c22a37e3565dfaaa810d873_8300e5cd1bd2e7be88bb86ece6689187": [
+    7143,
+    "Task Injection code check was triggered but was prevented from completing. This is possibly an attempt to bypass detection"
+   ],
+   "#FC97FA1BA25F1ADB8B6EEC365075208E1F6AAAA48DEF148C26E7A0A09A64503A": [
+    4605,
+    "Library injection has been detected"
+   ],
+   "#B25BB4591CC87C678F9F3D888A1FE1568C245DF83F9FB0971FA589172846A639": [
+    2748,
+    "Library injection has been detected"
+   ],
+   "#28F78774CD17B7C7074C031C0F8711AA163508F6B2957AE69AB16AF856CEBF33": [
+    7525,
+    "Detected presence of injected code in app's memory "
+   ]
+  }
+ },
+ {
+  "family": "a2b88e464958a591bf808c696e13f0ef",
+  "externalID": "SubstituteDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "a2b88e464958a591bf808c696e13f0ef": [
+    6591,
+    "Substitute Daemon Detected"
+   ]
+  }
+ },
+ {
+  "family": "30eb28f2bed79840b540b11a89c23472",
+  "externalID": "SubstrateDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "30eb28f2bed79840b540b11a89c23472": [
+    8306,
+    "Substrate Daemon Detected"
+   ]
+  }
+ },
+ {
+  "family": "bbd82adb9528154211ef4d5774139ed5",
+  "externalID": "MethodSwizzlingDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "An attack on this mobile application has been detected. To protect the app and your data, the app will close. Please contact your administrator.",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "bbd82adb9528154211ef4d5774139ed5": [
+    9461,
+    "Method swizzling detected"
+   ],
+   "bbd82adb9528154211ef4d5774139ed5_39d498aaeea12b27247e5632ba8867e1": [
+    9121,
+    "Detected a swizzled class method"
+   ],
+   "bbd82adb9528154211ef4d5774139ed5_41b56e78a1669b2686a2c9efe9a0d9a0": [
+    5584,
+    "Detected empty anti_swizzling config"
+   ]
+  }
+ },
+ {
+  "family": "#087F42018DDF7E179B588DD4032C86E0A1901C9BCCF16FB6F507292BA64C7DD9",
+  "externalID": "RuntimeBundleValidationViolation",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a runtime modification. To protect you, the app will close. Support REF: 6904",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "#8B19ECC8D5EC75B0ECB97F22DB119F453D00B248C23DC66E3A4301ED71E01425": [
+    6106,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28aca6c1226b61ce52a_0a172fe808c9f3029d3b6a743d8e4004": [
+    8116,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28aca6c1226b61ce52a_56684db0962787a58a88f8c9cd323038": [
+    8840,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28aca6c1226b61ce52a_63d2d6380070aedd4a72be447afaa400": [
+    3664,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28aca6c1226b61ce52a_71dabfda88a1d099c78fb8c5799ec900": [
+    5072,
+    "File modification has been detected"
+   ],
+   "#B1AE330BB30430D0A6DF1738B33178F9B07A27EEE1C5C13AC902AC22D60D5CDC": [
+    2169,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28aca6c1226b61ce52a_b3aad2cf86061de48896dbe381f9b406": [
+    5110,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28aca6c1226b61ce52a_b8e9bfc6f9cfbf498e7b0c9a8ad3e66e": [
+    2942,
+    "File modification has been detected"
+   ],
+   "#525120B3BAD205BDAE1151F1905EB81A823E9102647ED26529FBEE34D2239F51": [
+    5705,
+    "File modification has been detected"
+   ],
+   "#087F42018DDF7E179B588DD4032C86E0A1901C9BCCF16FB6F507292BA64C7DD9": [
+    4801,
+    "File modification has been detected"
+   ]
+  }
+ },
+ {
+  "family": "048f9d9ad21bc137ee48300e90374d37",
+  "externalID": "-",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "048f9d9ad21bc137ee48300e90374d37": [
+    3751,
+    "The integrity of libsystem_kernel.dylib is compromised."
+   ]
+  }
+ },
+ {
+  "family": "423e66247255eff9998b2a8818b91c2c",
+  "externalID": "SslCertificateValidationFailed",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected an untrusted connection. For your protection, please switch networks, close and reopen the app. Support REF: 6500",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "SslCertificateValidationFailed-Locales",
+   "#B52B345EAE1455608AB7CAD7D07D318F23038FAF54E42D0FA83F2BFD8EF48F76": "mbdRuntimeTrustPolicy",
+   "invalidateSecret": true
+  },
+  "events": {
+   "423e66247255eff9998b2a8818b91c2c": [
+    3564,
+    "Man-In-The-Middle Attack detected"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_08e6ac025720f547097e19902ed63ae4": [
+    3876,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_0da25f574ced8e60a8d2da239f46c540": [
+    5808,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_2d360b8897e19da5bfa8f70e628a588f": [
+    735,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_2db6693e270327855057e36afe176a63": [
+    1779,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_63f8828e60420d4d6fd248f6e2fd661e": [
+    8190,
+    "Man-In-The-Middle Attack detected due to invalid certificate chain. Received a certificate chain with no certs"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_754d768ac18a263bdc664e3cab1dddf2": [
+    8530,
+    "Man-In-The-Middle Attack detected due to the server suggesting to use unknown algorithm"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_ad8426319431d7e3b124b161d0714eb3": [
+    7955,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract public key from certificate in chain"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_c3ea8defea5d72e6003a29b0b65c2e2a": [
+    2426,
+    "Man-In-The-Middle Attack detected due to the server hostname doesn't match received certificate"
+   ],
+   "#A64589B4A6C4C6EDD195182B4CFBC837D112970DCD2F8B412BE9F55D813A8523": [
+    5583,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_c87fb597766566e70b3e3d6885178aad": [
+    8525,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_da14469925c4df66138ba87e717d1e93": [
+    2675,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_dc41c7ee960dc4e791ad4bc6e8aac687": [
+    3767,
+    "Man-In-The-Middle Attack detected due to peer trust evaluation failing"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_f0111eb74daa018a8e43b8c035560867": [
+    2135,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract domain name from SslContext"
+   ],
+   "423e66247255eff9998b2a8818b91c2c_fe176d56f1456b9e07801a236aec327b": [
+    1147,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ]
+  }
+ },
+ {
+  "family": "a1d973a7bab605261d47ed5f648e810b",
+  "externalID": "SslServerCertificatePinningFailed",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "a1d973a7bab605261d47ed5f648e810b": [
+    9355,
+    "SSL Certificate Pinning check has failed"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_05d6c051435868020bf3975c50b92c76": [
+    3382,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_0e0d14b95a294baf731526aea65429eb": [
+    1947,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_1662fd7083a5926ba9283f642453afd3": [
+    1731,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_2fd0dde2a4d0f4432f6ed3821b25e099": [
+    809,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract public key from certificate in chain"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_399c67bc199b3fd3f9fa988fc360245d": [
+    237,
+    "Man-In-The-Middle Attack detected due to the server hostname doesn't match received certificate"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_3ffb32f830b4f4862ae91bf48c9024b0": [
+    1280,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_43abdfd4e28a79445b4beeacb970a573": [
+    9059,
+    "Man-In-The-Middle Attack detected due to invalid certificate chain. Received a certificate chain with no certs"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_6dbd3eab3c14f6877bc77d63a6508299": [
+    7657,
+    "Man-In-The-Middle Attack detected due to the server suggesting to use unknown algorithm"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_73ae8892574722a5022f22fa91122993": [
+    5427,
+    "Man-In-The-Middle Attack detected due to peer trust evaluation failing"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_be172ea561792bfb1278193311c16838": [
+    4840,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_db25a6b598aaaecb7a4b9daf317cb24a": [
+    8346,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_e08dffa9216bb136cae10182e3749f71": [
+    5393,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "a1d973a7bab605261d47ed5f648e810b_f49d1c232351e81095484fad9329d057": [
+    519,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract domain name from SslContext"
+   ],
+   "#A05DBE8E8250DEDDE93558F04F2E81F1BE311BAA0B362C9A30904E988244FE84": [
+    973,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ]
+  }
+ },
+ {
+  "family": "79a592ddc6015adf3ac94a3f6299adfb",
+  "externalID": "RootHideBootstrapDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "79a592ddc6015adf3ac94a3f6299adfb": [
+    6331,
+    "RootHide Bootstrap Detected"
+   ]
+  }
+ },
+ {
+  "family": "#8C44CFC0A3B6B8D56ED87AE0F9174CC3EB56DF1B3E883A2ED6C80E5D32168BA5",
+  "externalID": "ActiveDebuggerThreatDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a memory editing or similar tool.To protect you, the app will close. Support REF: 6928",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "ActiveDebuggerThreatDetected-Locales"
+  },
+  "events": {
+   "#8C44CFC0A3B6B8D56ED87AE0F9174CC3EB56DF1B3E883A2ED6C80E5D32168BA5": [
+    5782,
+    "breakpoint instruction detected"
+   ],
+   "51effd06768a26d694d1b7b750d2d806_98f1196c13bd4b0dca14336658470f1b": [
+    8396,
+    "breakpoint instruction detected"
+   ],
+   "#BF82F6DE172836247C6BD378C762817FAA9F65C3945BCD0564696EDEB09C75EB": [
+    3039,
+    "Failed to access /proc/self/maps"
+   ]
+  }
+ },
+ {
+  "family": "2b2c98ca9fb278a5bf14b3fe9ac8cc95",
+  "externalID": "HookFrameworkDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "An attack on this mobile application has been detected. To protect the app and your data, the app will close. Please contact your administrator. REF:6942",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "2b2c98ca9fb278a5bf14b3fe9ac8cc95": [
+    5509,
+    "Function was hooked"
+   ],
+   "#6D36C0E55272954289C25189FB4528C2E019EDB0D0C0BCC6B76792B704B91F4E": [
+    5968,
+    "Function was hooked by Frida-Gum"
+   ],
+   "#AC899701842660D7AFF3013CAC17EDDF4CF0967F17FC413C8B43E205102F9B01": [
+    5758,
+    "Function was hooked with xHook"
+   ],
+   "#039E8E3740D79EC7F10A6780AFBCB1F82A948C6C68D83A8CD92DD5B85CE803E8": [
+    2481,
+    "Function was hooked by LSPosed"
+   ],
+   "#63632840318930E1D6898CC7FE9C308EA20616C00E57AF1E14AD6227D169A4E2": [
+    5355,
+    "Function was hooked with ByteHook"
+   ],
+   "#DFFA9AF8100CDAF514380EAF789CBB48EF8A100F1D034FA162BE7F70B7F3A1AB": [
+    5910,
+    "Function was hooked with SandHook"
+   ],
+   "#05E6B7BB2B29B83312A89878B2CD968C960D304481514536CED9E91BF3790EB5": [
+    6522,
+    "Function was hooked with ShadowHook"
+   ],
+   "#5119230D7786FE754A9872E73A3D2535C4B3537911C0F74DDE1719718099FF3C": [
+    4647,
+    "Function was hooked with ByteHook or xHook"
+   ],
+   "#3DD4FF2FDAE8CE21FA076CEE37F99ABF371C42BEB4DF974C028908E786A22B44": [
+    8117,
+    "Function was hooked with DobbyHook"
+   ]
+  }
+ },
+ {
+  "family": "f675b33dc35619b55d09dfefd6e7bfd3",
+  "externalID": "HookDetectedWithoutFramework",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "f675b33dc35619b55d09dfefd6e7bfd3": [
+    131,
+    "Function was hooked"
+   ]
+  }
+ },
+ {
+  "family": "62fb2dfe750c5340380de075f2b00c67",
+  "externalID": "HookFrameworkError",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "62fb2dfe750c5340380de075f2b00c67": [
+    8648,
+    "Error detecting hook frameworks"
+   ]
+  }
+ },
+ {
+  "family": "#58822FC20B08D13FA75631A8FDD167A9034CBB2EDDC15ECB77C6602E946FC39F",
+  "externalID": "RunningUnderInstrumentationInternal",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "#58822FC20B08D13FA75631A8FDD167A9034CBB2EDDC15ECB77C6602E946FC39F": [
+    5201,
+    "-"
+   ],
+   "#ED70B609924C26CFDF2EB043105F4CAF01576B95BDA58B4A49A48F98F1FA4E03": [
+    9312,
+    "System settings"
+   ],
+   "#671320C6EC9641843F07B28498577515FC1C139B9B58E6240B531B6EFEF5A2D5": [
+    5620,
+    "Props"
+   ],
+   "03bff1ace72ccc180e28a73a23a10ff1_6da4a970ba29db3a66cff1a452d35be0": [
+    3456,
+    "Apple"
+   ],
+   "#F9C08655D3B119BDE8B07094A215204181832167999CA8074355D36CDCFC6E98": [
+    658,
+    "Backtrace"
+   ],
+   "#78AAA318EC61AA6FC59DD61B20DF3DF2B88304C89A289B8710B4A189081EE0AC": [
+    2912,
+    "App"
+   ]
+  }
+ },
+ {
+  "family": "9a8494dba5ef93a82a4f68d8bd9ac982",
+  "externalID": "EncryptSharedPreferencesUpgrade",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "9a8494dba5ef93a82a4f68d8bd9ac982": [
+    4162,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "35b9a1e3b23f1670aa8bc1f66912a882",
+  "externalID": "EncryptSharedPreferencesSavingFailed",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "35b9a1e3b23f1670aa8bc1f66912a882": [
+    850,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "#A85CE5AEE05EB204F7D53554A76153DC5E5AF8DFB289BBCDAB143E6C69B61AC1",
+  "externalID": "JailbreakBypassDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected malware in use, like Jailbreak Bypass or similar tools. To protect you, the app will close. Support REF: 6924",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "#F38A99A01EDFB7C733BFE38EF6580321E8AD77CAA9D2D88FDDEC0118587BFB17": [
+    7078,
+    "A tweak used to conceal Jailbreak was detected"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_200d74a4bf5f23dfefe82ef7933d5c94": [
+    5204,
+    "Substitute Daemon Detected"
+   ],
+   "#A85CE5AEE05EB204F7D53554A76153DC5E5AF8DFB289BBCDAB143E6C69B61AC1": [
+    2482,
+    "Jailbreak was detected due to non-enforcing sandboxing policy"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_4e2ae000d8e5a6d42830b6a7f11ec220": [
+    64,
+    "An attempt to tamper with Jailbreak bypass detection was observed"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_5217ef2fac590ad1a9669a1c750caba2": [
+    7154,
+    "Jailbreak was detected due to restricted memory access"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_5a7f4f571eb8cb6e611bf4da571bc060": [
+    2096,
+    "A tweak used to conceal Jailbreak was found on the device"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_5b6b2bd8f92c51e7c335d4530a5a1573": [
+    3139,
+    "A tweak used to conceal Jailbreak was loaded into memory"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_7b5426b5089ae3d76930742c7674f9ad": [
+    7277,
+    "SSH Server Detected"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_7ddd151c57e2366604cd1621fb04baa6": [
+    5798,
+    "Substrate Daemon Detected"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_d1003e2cff2aa35e767bf863eb07f642": [
+    8194,
+    "RootHide Bootstrap Detected"
+   ],
+   "9d89423e2abd318e1ac8d53358e08676_e09c266404c9ad5a0ce3dc6c56ad0ca6": [
+    2598,
+    "Jailbreak was detected due to bad memory protection handling"
+   ]
+  }
+ },
+ {
+  "family": "68e8d8774d68dcb498d9a210bd48d0a0",
+  "externalID": "JailbrokenDevice",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected this iOS device is jailbroken. To protect you, the app will close. Please disable or remove jailbreak tools. Support REF: 6901",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "JailbrokenDevice-Locales"
+  },
+  "events": {
+   "68e8d8774d68dcb498d9a210bd48d0a0": [
+    6128,
+    "Device is jailbroken or has jailbreak hiding apps"
+   ]
+  }
+ },
+ {
+  "family": "6f10050eb763f9d060bc8ad3d5ed120a",
+  "externalID": "MobileBotDefensePinToHostCertificatePinningFailed",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected an untrusted connection. For your protection, please switch networks, close and reopen the app. Support REF: 6948",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "6f10050eb763f9d060bc8ad3d5ed120a": [
+    6746,
+    "SSL Certificate Pinning check has failed"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_029be43c4758d50aaff749c9a312cc6a": [
+    3050,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_183755059a78e601c98285d74e0acd5e": [
+    9806,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_20dd7d11eb8480884785d9b12b670da3": [
+    7267,
+    "Man-In-The-Middle Attack detected due to the server hostname doesn't match received certificate"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_48a5a23e2347b2ca43af7321a5dbcae4": [
+    9172,
+    "Man-In-The-Middle Attack detected due to peer trust evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_5dc710dfaa7b14bdbeed12d4f4f9818f": [
+    8911,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract public key from certificate in chain"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_8cd036a0bff840aae3341f58b9352fa0": [
+    5264,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_93d7d717f5bc2bb1a0593b2f96e0756e": [
+    3790,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_a171de0e39efca52ce2ed18932630e85": [
+    7685,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_a298750ecdf8bbab80b080e0676d90ff": [
+    6959,
+    "Man-In-The-Middle Attack detected due to the server suggesting to use unknown algorithm"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_a3cf7aa2a4a63fea119297c44f0b01f2": [
+    2050,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_b394619b3e7e6f554a217b1b46668309": [
+    8073,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_b600a837124fc8efd55623cd29f8bb4e": [
+    7870,
+    "Man-In-The-Middle Attack detected due to invalid certificate chain. Received a certificate chain with no certs"
+   ],
+   "#EC96D2585442B074829E9FA0BB2DEFD908CECA29846F83BC76F22808D774CD53": [
+    2631,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_bc84bda3ad3f3d9fdd2a0ad87f6710ca": [
+    7146,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_bf9efb882ff12839724e6f34cc06657b": [
+    4731,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract domain name from SslContext"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_d49090d8b6e1cb6720f97967411eaf98": [
+    3273,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ],
+   "6f10050eb763f9d060bc8ad3d5ed120a_e64815a4a49dbf6a11f5d350fdd786bf": [
+    3487,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ]
+  }
+ },
+ {
+  "family": "572770db1273e544814d29e473eeaee2",
+  "externalID": "MobileBotDefenseSslInvalidCertificateChain",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "572770db1273e544814d29e473eeaee2": [
+    3490,
+    "An invalid certificate was found in the chain"
+   ],
+   "572770db1273e544814d29e473eeaee2_15857a5c5af060890efde653cef19dc2": [
+    835,
+    "An invalid certificate was found in the chain. A non-leaf certificates that doesn't have the CA Basic constraint was found"
+   ],
+   "572770db1273e544814d29e473eeaee2_7032145ca337810ad50a9c3f04228311": [
+    5009,
+    "An invalid certificate was found in the chain. A leaf certificate that has the CA Basic constraint was found"
+   ],
+   "572770db1273e544814d29e473eeaee2_c7861d7f951408de221ca58eab5d518f": [
+    8175,
+    "An invalid certificate was found in the chain. A non-leaf certificates that doesn't have any basic constraint was found"
+   ],
+   "572770db1273e544814d29e473eeaee2_e7e574c940f3420a4268528a898a40a1": [
+    9905,
+    "An invalid certificate was found in the chain. A leaf certificate that doesn't have any basic constraint was found"
+   ]
+  }
+ },
+ {
+  "family": "d5834ebadb8ce17204e7981238c1df3c",
+  "externalID": "MobileBotDefenseWAFRejectedMBDRequest",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "d5834ebadb8ce17204e7981238c1df3c": [
+    6988,
+    "MobileBotDefense Request has been rejected by the WAF"
+   ]
+  }
+ },
+ {
+  "family": "9bab49484e5c4e7f42deac53b301d468",
+  "externalID": "MobileBotDefenseInitialized",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": false,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "9bab49484e5c4e7f42deac53b301d468": [
+    7160,
+    "Event to mark start of MobileBotDefense"
+   ]
+  }
+ },
+ {
+  "family": "6f0275feeac01ce29c8072188192395b",
+  "externalID": "UpdateMBDMap",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "6f0275feeac01ce29c8072188192395b": [
+    6299,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "ed8350552e0e780156c6cec5643d1af8",
+  "externalID": "NetworkHttpConnectFailed",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "ed8350552e0e780156c6cec5643d1af8": [
+    4856,
+    "Network Proxy is configured on the device"
+   ]
+  }
+ },
+ {
+  "family": "92da239b900f6f8b17581e55adcf76f6",
+  "externalID": "SslNonSslConnection",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected a non secure connection. To protect you, the app will close. For support. REF: 6500-1",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "SslNonSslConnection-Locales"
+  },
+  "events": {
+   "92da239b900f6f8b17581e55adcf76f6": [
+    9718,
+    "The current connection is http and not https"
+   ]
+  }
+ },
+ {
+  "family": "f73a398bc6d85af280ce29e72603bb71",
+  "externalID": "NetworkProxyConfigured",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "There may be a security issue with your Internet connection, or security software on your device has a “web proxy” enabled. Please check your connection and disable any security app web proxy settings. Please contact support if the issue continues.",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null,
+   "locales": "NetworkProxyConfigured-Locales",
+   "#B52B345EAE1455608AB7CAD7D07D318F23038FAF54E42D0FA83F2BFD8EF48F76": "mbdRuntimeTrustPolicy",
+   "invalidateSecret": true
+  },
+  "events": {
+   "f73a398bc6d85af280ce29e72603bb71": [
+    6209,
+    "Network Proxy is configured on the device"
+   ],
+   "f73a398bc6d85af280ce29e72603bb71_3c329c1a54a96127493148aee09a21d0": [
+    9313,
+    "Network Proxy is configured on the device"
+   ],
+   "f73a398bc6d85af280ce29e72603bb71_ca28af1bda7fd99dbb4d3df0cbcdc410": [
+    512,
+    "Malicious Network Proxy is configured on the device"
+   ]
+  }
+ },
+ {
+  "family": "#00255A565F2A4C9764D1A59E0BD4BE29A0099EA8DC60EAC3F8596C1586390A4C",
+  "externalID": "SecurityThreadManipulation",
+  "enforce": true,
+  "quit": true,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Application has violated security policies and it will be shut down.",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "#009EA59403F5ACE4D2B036C464A7DB257F2FD958504E6F6C5322FA8C35D59013": [
+    6891,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_0002df03df1793d353842358927c133f": [
+    2303,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_09d6fcb0477d7f78ea1974bbdfdb4365": [
+    9077,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_0be6ae452d6277da5905c1ad8346339b": [
+    9147,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_146e89586c0d1c2e260fb28670ebcc80": [
+    6000,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#D9C642343641B15457EC3D518624561DCEA1D35ED8B43AE13C36482EBDEE7349": [
+    1136,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_165a826ebbbac6749394e635b13fffc5": [
+    7446,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_1ad2dcee992ce888c1dcdd768324890b": [
+    1547,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#8574C86877DA806A231C9F3D2EFF656D193EE6AD8DF537EBE6273A9B32FD0DFF": [
+    3392,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_1e8c5e3af746e4bb30ff807f4ae80e06": [
+    9094,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_2b7aa1bd29e66563e22af7b57842a664": [
+    7140,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#59F230CA835A00595574601F265B349D77560C6BEE108298E94263A84D05FC7F": [
+    5614,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_3a202a848cd99fefe2bd8310070bd7b4": [
+    260,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#2BA678B7EC6AE53C5B963C66EDCE025FBCA44C66457358FAC364B2F853179A24": [
+    2404,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#830686F3B4228AD25AFAEF3294A643CE1F1C1C94B30CF31D3EED70411D7FD4B9": [
+    3888,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_504b748eae7ae739b02df58c1b7826cb": [
+    7147,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#AB8A0B83551B79563AC7B78B2A44DA86689C9F6424F8ED3AD957C22EA7F0D8B0": [
+    3494,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#F191501D4B8DE09F285308CCE3F90CE9253D39B669E8BD498ADCC7ABEE7F9164": [
+    675,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#00255A565F2A4C9764D1A59E0BD4BE29A0099EA8DC60EAC3F8596C1586390A4C": [
+    1897,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_5cee888abc8f9604e69d034196a8da8a": [
+    8474,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_5e1fb04c241b9ef47c887adbb315bca9": [
+    9801,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#D1C64AD452A76C4A9CF57DAA1EE522E504E431C3EAAEDB898A7E049698ADE80D": [
+    6709,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_6a942fe57c2614bbc98b784a72682c25": [
+    3013,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_6ab9e1bca6f5000c73ea8f32f079a338": [
+    7080,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#87DDFC8B6549E29A6E31E463D9262BDC8579D34B821736D7E1B06CAD738F3D61": [
+    4996,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#2D8B40FC1BA744D3C9A7F40DBB9614BE0847DD50C354F70E9D8257BF507A5556": [
+    553,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_87f5d6f52ca77a7c6ec282187af8513b": [
+    3755,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#27428BB28ED2E05114A03127C7648769821F2679947EDC32743B1616B9B1A435": [
+    4615,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#81D54DD1FBF41E07BE6373DE596FB08BB9BED709FB9392A02ADF1867E7198995": [
+    4940,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#71DDCC08DB4A38DCFD86EBA13B43380D61022D55E2886CF21C4460F198508CAC": [
+    5329,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_945c99758fd33be46ecff7a2b02a7422": [
+    3426,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#553069AF4019F242002551BC3D7EFE2F6B9FF510F8D8230C17C88A8114A377C7": [
+    3821,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_9799c8356ce508421f97cccd757a300e": [
+    3566,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#A2D922634EE52C2A55726B62947B59FE6D049E6A5899FABAFF78A704FDB7FBA3": [
+    8325,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#DD0C17E4EBC6C9A5600586C4029EF2A2C8A30AF23F64A55E079CA81919B408E6": [
+    2894,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_a9f21bcd5e29d1413c15ee3eb128ec2a": [
+    3274,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_afde6f032dbfedcf440f32803f9a18f3": [
+    7507,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_b5922f4d8082e7afb5887e778de199dc": [
+    4892,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_b7c614425c47d9915b6ae130de6c98b0": [
+    4656,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#A7B5A76531D79DC3C776C89970A36EA63C954BF798BA5339014551CD3805CF0F": [
+    4626,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#FF9AFFD494F00BD0566CCF2A5430128F9F8CBD83EC8E32B3E5A7615ECC320C5A": [
+    8680,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#38819B3FD333F5801E8B1D6AC6AF6B3A1F3EC70B4CC3CA2F4448FA8F23B448B0": [
+    7558,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#5823E55AEE07889C6C892D8E19ED748F75E7AC9E58E14711838022F79F2ED844": [
+    1969,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#3FAF6BFF538C6B9F0464E7698CD5DCE6638D40CA20F9474F80909C7088F31672": [
+    6714,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_c6f0a9749c1472e1d159b90eec417618": [
+    2024,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#A0E36F19FB575309E0D48AA475F1C3EB9E2639638805F9A00B35DC1F8058413C": [
+    8860,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_ebc09be57ebbfb5bb417ae18f2e56814": [
+    1588,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#3B20D3652CAA06F98A7DF8CB987E0C02D88BEFFF28634B3C7C9518621E2E53B1": [
+    6620,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b98a0a6bc03e456fb_fce77279dedb5cb04d5acf31615888fa": [
+    5962,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ]
+  }
+ },
+ {
+  "family": "#5CC574CBB226C9E21FFFD0D64A6D16B7131B3E298486160F3560F2A7C3448F58",
+  "externalID": "InjectedShellCodeDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Marriott detected malware attempting to inject shellcode into this app. To protect you, the app will close. Support REF: 6925",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": true,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": true,
+   "notifyViaUrl": false,
+   "#04098082EC0DB69E95651F7BDDDECC17581003D12C3FDD200EB68389E67B04DB": true,
+   "urlToOpen": null
+  },
+  "events": {
+   "#F9E89AD9AB991433830D06E68F438387DC4158A7432092DE78120E1C4FB5B868": [
+    2889,
+    "Detected attempt to run injected code in app's memory "
+   ],
+   "#7C1CDE592D0098942231B595EEF366587B9A7CB36BDF680456E10636A73B4064": [
+    5257,
+    "Detected attempt of an external process to run injected code in app's memory "
+   ],
+   "ecc9dac88c78306c1a76e56058f5e219_9c1374e9609d1be49c396f49c5eb6324": [
+    6500,
+    "Detected attempt of an external process to run injected code in app's memory "
+   ],
+   "#5CC574CBB226C9E21FFFD0D64A6D16B7131B3E298486160F3560F2A7C3448F58": [
+    9115,
+    "Detected attempt to run injected code in app's memory "
+   ]
+  }
+ },
+ {
+  "family": "e234b7eee9f35a3b564ac3ee2569fb4c",
+  "externalID": "InjectedShellCodeAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {
+   "enforce_feature": false,
+   "#4BC6CD0BB77186C19D31B6C25AD41935D02F5917921E77C602FB3A624470891D": false,
+   "messageTypePopup": false,
+   "notifyViaUrl": false,
+   "urlToOpen": null
+  },
+  "events": {
+   "e234b7eee9f35a3b564ac3ee2569fb4c": [
+    1276,
+    "Detected attempt to run injected code in app's memory "
+   ]
+  }
+ }
+]

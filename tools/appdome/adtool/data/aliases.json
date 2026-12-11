@@ -1,0 +1,23 @@
+{
+ "_comment": "Readable 6.26 config key names -> per-build random key names used by 6.27 configs for the same setting (8ballpool 6.27.1, oxide 6.27.12320). Matched by value and getter call sites.",
+ "AntampAppTextHash": ["VBvyupolsanqVxfyGVctQMrzArFUldbT", "PhMrLdiQKGDMnhTyysdOrSWltPfNOCEE"],
+ "AntampDylibLoadCommands": ["dFVjHxnwISgPNOnzPZxXTtfJbLJiqRCd", "TdIcDytZFPOXHFJDLirPefGlBXnjkiWF"],
+ "AntampRpathLoadCommands": ["iAyyvzTpCaYtBuPKowvPwgVSQvGRHAoe", "KArjxJDNBqYQdTbWONBPPxTZAMPBXXId"],
+ "AntiSwizzlingAppSelrefs": ["htrrDBsrasdGbNUUaOSMrYiXOYEuqNfd"],
+ "AntiSwizzlingLoadLibCommands": ["XhlLspORuFqkVargWIlhSkdTmxCmiaIW"],
+ "AntiSwizzlingAppLibs": ["gpgmHlXaMaEBdhzwAviRxtlndNJolUkD"],
+ "AntiSwizzlingAppSignatureIdentifiers": ["fRLAuCJCuhjVaEcSgZLTUysvNWXhcxPk"],
+ "AntiSwizzlingKnownMaliciousSwizzlingLibs": ["PzVVKvAlhTCCMeQIpGPKGZShnUFKKvdk"],
+ "AntiSwizzlingAllowedLibs": ["tgZWcVXvWMIwwPBCTqEAlWwsveKgoLFv"],
+ "AntiSwizzlingStacktraceElements": ["OJnbxdVZowWOaYVIQlokGNuYttGXzCTn"],
+ "AntiSwizzlingCustomClassesOnly": ["mLPAYItMslGsgNonjCHHNYNgBiSzlSvG"],
+ "fusetime_libs": ["lHkXWZJMxYFnoTDboqKltljanwTwyuyE"],
+ "AnalyticsEndpointURL": ["ElyICvuoBZgsQBZefzSfxTKMWeXTJyyW"],
+ "AntiInjectionLibsWhitelist": ["XxuawctQotVtwnsFSOkmwYVjPTYLRqnn"],
+ "AppNonLazyBindingInfo": ["tKREkAxduruVwDenOTaoKZWBMeWxWahm"],
+ "fingerprint_scheme": ["PkBgTtPpoBVSLEEpHgxvHsMGiCylNeWn"],
+ "mobileBotConfig": ["anXatYzCxRqzDFseiHcSfRBZxjoXJiTN"],
+ "disable_dylib_inject_validation": ["SWgqdLdtGEiGMRDnfEcrKSPvXyMDzIUJ"],
+ "disable_rpath_inject_validation": ["dngByCFdoGkNVPqwduzBBuIPnlSxKCnF"],
+ "disable_all_frameworks_dylibs_inject_validation": ["dThKKEJesLtduBEVfpACZPLHsqJFjIJs"]
+}

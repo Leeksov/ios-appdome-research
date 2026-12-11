@@ -1,0 +1,163 @@
+id	emitters	test/entry	config_externalID	config_code	config_message	flags(e=enforce,q=quit,s=show,a=analytics,n=notify)	in_6.27.1	in_6.27.12320
+03bff1ace72ccc180e28a73a23a10ff1_6da4a970ba29db3a66cff1a452d35be0	0x3fb4c8	trusted-env gate (from report path)	RunningUnderInstrumentationInternal	3456	Apple	a	Y	-
+048f9d9ad21bc137ee48300e90374d37	0x1e961c	all hardened wrappers	-	3751	The integrity of libsystem_kernel.dylib is compromised.	eqsa	Y	Y
+12f07a24fe3c75ab9e3501f1e04a9832	0x32d694	AntiDebuggingTest	DebuggableEntitlement	8786	The app is debuggable	eqsa	Y	Y
+1412db2329985a48b51e9183bd8711e9	0x3b0dcc	network hook (cert validator)	-	-	-	-	-	-
+1412db2329985a48b51e9183bd8711e9_1d3087e2cb4e90711e6cf62895653566	0x3b0dcc	network hook (cert validator)	-	-	-	-	-	-
+1412db2329985a48b51e9183bd8711e9_2d1d69dffe6fabb81c524fdbf2ab21a6	0x3b0dcc	network hook (cert validator)	-	-	-	-	-	-
+1412db2329985a48b51e9183bd8711e9_c69addc14c737385cb3d91d18b93957f	0x3b0dcc	network hook (cert validator)	-	-	-	-	-	-
+1412db2329985a48b51e9183bd8711e9_f6e4925cefb9e23ac647dad2141ecd69	0x3b0dcc	network hook (cert validator)	-	-	-	-	-	-
+14730750a3da94b27e33fb9591769959	0x34a40c,0x34a53c	bus95; bus97 (Frida status, from AntiFridaCustomMemScan/Socket)	FridaAttachDetected	5801	A Frida-based tool attached to the app, which may indicate an attempt to tamper with or in	eqsa	-	Y
+198dd70126fef28aca6c1226b61ce52a_0a172fe808c9f3029d3b6a743d8e4004	0x374cb8,0x37e520	AssetsVerify	RuntimeBundleValidationViolation	8116	File modification has been detected	eqsa	-	Y
+198dd70126fef28aca6c1226b61ce52a_56684db0962787a58a88f8c9cd323038	0x37db84	AssetsVerify	RuntimeBundleValidationViolation	8840	File modification has been detected	eqsa	-	Y
+198dd70126fef28aca6c1226b61ce52a_63d2d6380070aedd4a72be447afaa400	0x37e0c0	AssetsVerify	RuntimeBundleValidationViolation	3664	File modification has been detected	eqsa	-	Y
+198dd70126fef28aca6c1226b61ce52a_71dabfda88a1d099c78fb8c5799ec900	0x375124	AssetsVerify	RuntimeBundleValidationViolation	5072	File modification has been detected	eqsa	-	Y
+198dd70126fef28aca6c1226b61ce52a_b3aad2cf86061de48896dbe381f9b406	0x375124	AssetsVerify	RuntimeBundleValidationViolation	5110	File modification has been detected	eqsa	-	Y
+198dd70126fef28aca6c1226b61ce52a_b8e9bfc6f9cfbf498e7b0c9a8ad3e66e	0x375124	AssetsVerify	RuntimeBundleValidationViolation	2942	File modification has been detected	eqsa	-	Y
+2b2c98ca9fb278a5bf14b3fe9ac8cc95	0x3c4808	DetectHookFrameworksIOSTest	HookFrameworkDetected	5509	Function was hooked	eqsa	Y	Y
+2d904310603eedaf8893d57d40f689f8	0xa0e850	network hook (SSL_INSPECT)	-	-	-	-	-	-
+30eb28f2bed79840b540b11a89c23472	0x3614e4	thread (entry unresolved)	SubstrateDetected	8306	Substrate Daemon Detected	a	Y	Y
+35b9a1e3b23f1670aa8bc1f66912a882	0x490688	EUD save	EncryptSharedPreferencesSavingFailed	850	-	a	-	-
+3850ed6979e9bc7f3998ec73ac706817_197debf77d5d0b29eae92283723fddec	0x330968	AntiDebuggingTest (P_TRACED loop)	DebuggerThreatDetected	7676	Debugger agent detected	eqsa	Y	Y
+3850ed6979e9bc7f3998ec73ac706817_9a79c7cbc5ba3c56afa2889adf238a4f	0x32da80	AntiDebuggingTest (unowned caller 0x32de9c)	DebuggerThreatDetected	6751	Periodic debugger detected	eqsa	Y	Y
+395ac3020f2124efbd64701fb75756e0	0x365594	AntiSwizzlingAllClassesTest; AntiSwizzlingAppClassesTest; AntiSwizzlingCustomClassesTest	-	-	-	-	Y	Y
+423e66247255eff9998b2a8818b91c2c	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	3564	Man-In-The-Middle Attack detected	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_08e6ac025720f547097e19902ed63ae4	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	3876	Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certific	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_0da25f574ced8e60a8d2da239f46c540	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	5808	Man-In-The-Middle Attack detected due to server trust evaluation failing	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_2d360b8897e19da5bfa8f70e628a588f	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	735	An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is pos	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_2db6693e270327855057e36afe176a63	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	1779	Man-In-The-Middle Attack detected due to server certificate evaluation failing	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_63f8828e60420d4d6fd248f6e2fd661e	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	8190	Man-In-The-Middle Attack detected due to invalid certificate chain. Received a certificate	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_754d768ac18a263bdc664e3cab1dddf2	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	8530	Man-In-The-Middle Attack detected due to the server suggesting to use unknown algorithm	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_ad8426319431d7e3b124b161d0714eb3	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	7955	Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract pub	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_c3ea8defea5d72e6003a29b0b65c2e2a	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	2426	Man-In-The-Middle Attack detected due to the server hostname doesn't match received certif	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_c87fb597766566e70b3e3d6885178aad	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	8525	An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is pos	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_da14469925c4df66138ba87e717d1e93	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	2675	Man-In-The-Middle Attack detected due to server certificate evaluation failing	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_dc41c7ee960dc4e791ad4bc6e8aac687	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	3767	Man-In-The-Middle Attack detected due to peer trust evaluation failing	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_f0111eb74daa018a8e43b8c035560867	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	2135	Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract dom	eqsa	-	-
+423e66247255eff9998b2a8818b91c2c_fe176d56f1456b9e07801a236aec327b	0x3a771c	network hook (cert validator/MBD)	SslCertificateValidationFailed	1147	Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certific	eqsa	-	-
+43aae83c8ed4e646a364dffd8b55315b_43aae83c8ed4e646a364dffd8b55315b	0x43c45c	bus 87/88 fingerprint	-	-	-	-	-	-
+460693409adf7e5c8001e6036e00c896	0x198f70,0x28459c	install/upgrade	Upgrade Build	2934	-	a	Y	Y
+47e4b4e940965b338d4e1f01e1ec0f4a	0x9dfe30	network hook (MBD)	-	-	-	-	-	Y
+47ef7b2f27fe830cd51a535e7b8d7bf8	0x198f70,0x28459c	install/upgrade	First use	5592	-	a	Y	Y
+51effd06768a26d694d1b7b750d2d806_98f1196c13bd4b0dca14336658470f1b	0x3b9110	DetectBreakpointInstructionTest	ActiveDebuggerThreatDetected	8396	breakpoint instruction detected	eqsa	-	Y
+572770db1273e544814d29e473eeaee2	0xa377e0	network hook (MBD onResponseInit)	MobileBotDefenseSslInvalidCertificateChain	3490	An invalid certificate was found in the chain	a	-	-
+572770db1273e544814d29e473eeaee2_15857a5c5af060890efde653cef19dc2	0x3ac4e0	network hook (cert validator)	MobileBotDefenseSslInvalidCertificateChain	835	An invalid certificate was found in the chain. A non-leaf certificates that doesn't have t	a	-	-
+572770db1273e544814d29e473eeaee2_7032145ca337810ad50a9c3f04228311	0x3ac4e0	network hook (cert validator)	MobileBotDefenseSslInvalidCertificateChain	5009	An invalid certificate was found in the chain. A leaf certificate that has the CA Basic co	a	-	-
+572770db1273e544814d29e473eeaee2_c7861d7f951408de221ca58eab5d518f	0x3ac4e0	network hook (cert validator)	MobileBotDefenseSslInvalidCertificateChain	8175	An invalid certificate was found in the chain. A non-leaf certificates that doesn't have a	a	-	-
+572770db1273e544814d29e473eeaee2_e7e574c940f3420a4268528a898a40a1	0x3ac4e0	network hook (cert validator)	MobileBotDefenseSslInvalidCertificateChain	9905	An invalid certificate was found in the chain. A leaf certificate that doesn't have any ba	a	-	-
+5d0c5b352c22a37e3565dfaaa810d873_2d0fd378244aabfb2bddf5d18178f9f5	0x35bac8	AntiInjectionIosTest	CodeInjectionDetected	1477	Detected presence of injected code in app's memory 	eqsa	-	Y
+5d0c5b352c22a37e3565dfaaa810d873_40e29de405a874223b4ae03a2dc795d4	0x35b414	AntiInjectionIosTest(stop)	CodeInjectionDetected	5076	Library injection has been detected	eqsa	-	Y
+5d0c5b352c22a37e3565dfaaa810d873_8300e5cd1bd2e7be88bb86ece6689187	0x357ae0	AntiInjection (entry unresolved)	CodeInjectionDetected	7143	Task Injection code check was triggered but was prevented from completing. This is possibl	eqsa	-	-
+60444f01840f2c195cc548d600cbdad9	0x34e90c	bus98	FridaCustomDetected	6873	A non-official build of Frida is detected. This is possibly an attempt to bypass detection	eqsa	-	Y
+62fb2dfe750c5340380de075f2b00c67	0x3d24fc,0x3ee8a4	DetectHookFrameworksIOSTest	HookFrameworkError	8648	Error detecting hook frameworks	a	Y	Y
+68e8d8774d68dcb498d9a210bd48d0a0	0xa0a1a0	JailbreakCheckTest	JailbrokenDevice	6128	Device is jailbroken or has jailbreak hiding apps	eqsa	-	-
+68faa0bdfcdfe01d79b592199b200bf1	0x321b80,0x3248d4	AntampLcIosTest	AppIntegrityError	9473	An app binary was modified in an attempt to inject dylib or remove one	eqsa	-	-
+6f0275feeac01ce29c8072188192395b	0xa0184c	MobileBotDefenseTest	UpdateMBDMap	6299	-	a	-	-
+6f10050eb763f9d060bc8ad3d5ed120a	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	6746	SSL Certificate Pinning check has failed	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_029be43c4758d50aaff749c9a312cc6a	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	3050	Man-In-The-Middle Attack detected due to server trust evaluation failing	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_183755059a78e601c98285d74e0acd5e	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	9806	Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certific	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_20dd7d11eb8480884785d9b12b670da3	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	7267	Man-In-The-Middle Attack detected due to the server hostname doesn't match received certif	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_48a5a23e2347b2ca43af7321a5dbcae4	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	9172	Man-In-The-Middle Attack detected due to peer trust evaluation failing	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_5dc710dfaa7b14bdbeed12d4f4f9818f	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	8911	Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract pub	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_8cd036a0bff840aae3341f58b9352fa0	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	5264	An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is pos	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_93d7d717f5bc2bb1a0593b2f96e0756e	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	3790	Man-In-The-Middle Attack detected due to server certificate evaluation failing	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_a171de0e39efca52ce2ed18932630e85	0xa377e0,0xa393a4	network hook (MBD onDeprecatedTLS); network hook (MBD onResponseInit)	MobileBotDefensePinToHostCertificatePinningFailed	7685	Man-In-The-Middle Attack detected due to server trust evaluation failing	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_a298750ecdf8bbab80b080e0676d90ff	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	6959	Man-In-The-Middle Attack detected due to the server suggesting to use unknown algorithm	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_a3cf7aa2a4a63fea119297c44f0b01f2	0x9e7100	network hook (MBD)	MobileBotDefensePinToHostCertificatePinningFailed	2050	Man-In-The-Middle Attack detected due to server trust evaluation failing	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_b394619b3e7e6f554a217b1b46668309	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	8073	Man-In-The-Middle Attack detected due to server certificate evaluation failing	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_b600a837124fc8efd55623cd29f8bb4e	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	7870	Man-In-The-Middle Attack detected due to invalid certificate chain. Received a certificate	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_bc84bda3ad3f3d9fdd2a0ad87f6710ca	0xa377e0,0xa393a4	network hook (MBD onDeprecatedTLS); network hook (MBD onResponseInit)	MobileBotDefensePinToHostCertificatePinningFailed	7146	Man-In-The-Middle Attack detected due to server trust evaluation failing	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_bf9efb882ff12839724e6f34cc06657b	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	4731	Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract dom	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_d49090d8b6e1cb6720f97967411eaf98	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	3273	Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certific	eqsa	-	-
+6f10050eb763f9d060bc8ad3d5ed120a_e64815a4a49dbf6a11f5d350fdd786bf	0x3a771c	network hook (cert validator/MBD)	MobileBotDefensePinToHostCertificatePinningFailed	3487	An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is pos	eqsa	-	-
+718c00ca96c8288179b41a83ab469d3f	0x2bd570	EFS hooks	EncryptedFileAccessed	6303	-	a	-	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_0002df03df1793d353842358927c133f	0x203204,0x22532c		SecurityThreadManipulation	2303	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_09d6fcb0477d7f78ea1974bbdfdb4365	0x1fa23c		SecurityThreadManipulation	9077	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_0be6ae452d6277da5905c1ad8346339b	0x19bc2c,0x1ceec4,0x1dacb4,0x1f95fc,0x201edc,0x21420c,0x23e44c,0x26a6b4,0x283978,0x2865f0,0x2ba6a0,0x49daf4,0x4b72f8,0x9f66a4,0xa09c1c,0xa1d30c,0xa23654		SecurityThreadManipulation	9147	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_146e89586c0d1c2e260fb28670ebcc80	0x19b510		SecurityThreadManipulation	6000	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_165a826ebbbac6749394e635b13fffc5	0x1cd66c,0x1fc410		SecurityThreadManipulation	7446	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_1ad2dcee992ce888c1dcdd768324890b	0x1dbbbc		SecurityThreadManipulation	1547	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_1e8c5e3af746e4bb30ff807f4ae80e06	0xa21160		SecurityThreadManipulation	9094	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_2b7aa1bd29e66563e22af7b57842a664	0x1cd66c,0x1fc410		SecurityThreadManipulation	7140	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_3a202a848cd99fefe2bd8310070bd7b4	0x494a78		SecurityThreadManipulation	260	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_504b748eae7ae739b02df58c1b7826cb	0x1dd824,0x1ded94		SecurityThreadManipulation	7147	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_5cee888abc8f9604e69d034196a8da8a	0x1dd824,0x1ded94		SecurityThreadManipulation	8474	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_5e1fb04c241b9ef47c887adbb315bca9	0x1dd824		SecurityThreadManipulation	9801	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_6a942fe57c2614bbc98b784a72682c25	0x203204,0x22532c		SecurityThreadManipulation	3013	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_6ab9e1bca6f5000c73ea8f32f079a338	0x1cc66c,0x1feb5c		SecurityThreadManipulation	7080	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_87f5d6f52ca77a7c6ec282187af8513b	0x1fa014		SecurityThreadManipulation	3755	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_945c99758fd33be46ecff7a2b02a7422	0x20005c		SecurityThreadManipulation	3426	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_9799c8356ce508421f97cccd757a300e	0x39aaa8		SecurityThreadManipulation	3566	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_a9f21bcd5e29d1413c15ee3eb128ec2a	0x49c9bc		SecurityThreadManipulation	3274	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_afde6f032dbfedcf440f32803f9a18f3	0x39aaa8		SecurityThreadManipulation	7507	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_b5922f4d8082e7afb5887e778de199dc	0x19c0a0,0x1cf16c,0x1daf70,0x1f9a78,0x2021a0,0x2144cc,0x23e730,0x26a978,0x283df8,0x2868d0,0x2ba960,0x49dda4,0x4b7764,0x9f6b08,0xa0a094,0xa1d5d0,0xa23918		SecurityThreadManipulation	4892	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_b7c614425c47d9915b6ae130de6c98b0	0x203204,0x22532c		SecurityThreadManipulation	4656	Detected manipulation attempts of defense execution mechanisms	eqa	-	-
+792e6e77d89a8f2b98a0a6bc03e456fb_c6f0a9749c1472e1d159b90eec417618	0x494a78		SecurityThreadManipulation	2024	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_ebc09be57ebbfb5bb417ae18f2e56814	0x1dbbbc		SecurityThreadManipulation	1588	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+792e6e77d89a8f2b98a0a6bc03e456fb_fce77279dedb5cb04d5acf31615888fa	0x494a78		SecurityThreadManipulation	5962	Detected manipulation attempts of defense execution mechanisms	eqa	Y	Y
+79a592ddc6015adf3ac94a3f6299adfb	0x3b7528	DetectBootstrapJBTest	RootHideBootstrapDetected	6331	RootHide Bootstrap Detected	a	-	Y
+8bbc13ee4eb62e9707537fd948d5ef20	0x1cfa7c	initAppdomeSecret ext key	-	-	-	-	Y	Y
+92da239b900f6f8b17581e55adcf76f6	0x19caf4,0xa0cbd0,0xa0ffd0	network (http) ; network hook (SSL_INSPECT)	SslNonSslConnection	9718	The current connection is http and not https	eqsa	-	-
+9a8494dba5ef93a82a4f68d8bd9ac982	0x490298	init phase15	EncryptSharedPreferencesUpgrade	4162	-	a	-	-
+9b181374fd2d1159dcf269d4fd017200	0x302810	ActiveAntiDebugging(stop)	ActiveDebuggerThreatDetected	4880	Active debugger threat detected	eqsa	-	Y
+9b181374fd2d1159dcf269d4fd017200_ce481fb4e4ef4cec4fe83d7a1f195fd2	0x300dd8	ActiveAntiDebugging	ActiveDebuggerThreatDetected	1138	Active debugger threat detected	eqsa	-	Y
+9bab49484e5c4e7f42deac53b301d468	0x9f0470	network hook (MBD headers)	MobileBotDefenseInitialized	7160	Event to mark start of MobileBotDefense	n	-	-
+9d89423e2abd318e1ac8d53358e08676_200d74a4bf5f23dfefe82ef7933d5c94	0x3614e4	thread (entry unresolved)	JailbreakBypassDetected	5204	Substitute Daemon Detected	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_4e2ae000d8e5a6d42830b6a7f11ec220	0x50a9cc,0x50b480	JailBreakHidingLoadedModule; JailBreakHidingToolsFile	JailbreakBypassDetected	64	An attempt to tamper with Jailbreak bypass detection was observed	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_5217ef2fac590ad1a9669a1c750caba2	0x50c118	JailBreakLookup	JailbreakBypassDetected	7154	Jailbreak was detected due to restricted memory access	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_5a7f4f571eb8cb6e611bf4da571bc060	0x50a9cc	JailBreakHidingToolsFile	JailbreakBypassDetected	2096	A tweak used to conceal Jailbreak was found on the device	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_5b6b2bd8f92c51e7c335d4530a5a1573	0x50b480	JailBreakHidingLoadedModule	JailbreakBypassDetected	3139	A tweak used to conceal Jailbreak was loaded into memory	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_7b5426b5089ae3d76930742c7674f9ad	0x50d450	JailBreakSSH	JailbreakBypassDetected	7277	SSH Server Detected	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_7ddd151c57e2366604cd1621fb04baa6	0x3614e4	thread (entry unresolved)	JailbreakBypassDetected	5798	Substrate Daemon Detected	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_d1003e2cff2aa35e767bf863eb07f642	0x3b7528	DetectBootstrapJBTest	JailbreakBypassDetected	8194	RootHide Bootstrap Detected	eqsa	Y	Y
+9d89423e2abd318e1ac8d53358e08676_e09c266404c9ad5a0ce3dc6c56ad0ca6	0x50d6ec	JailBreakHidingLoadedModule	JailbreakBypassDetected	2598	Jailbreak was detected due to bad memory protection handling	eqsa	Y	Y
+a1d973a7bab605261d47ed5f648e810b	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	9355	SSL Certificate Pinning check has failed	a	-	-
+a1d973a7bab605261d47ed5f648e810b_05d6c051435868020bf3975c50b92c76	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	3382	An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is pos	a	-	-
+a1d973a7bab605261d47ed5f648e810b_0e0d14b95a294baf731526aea65429eb	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	1947	Man-In-The-Middle Attack detected due to server trust evaluation failing	a	-	-
+a1d973a7bab605261d47ed5f648e810b_1662fd7083a5926ba9283f642453afd3	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	1731	Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certific	a	-	-
+a1d973a7bab605261d47ed5f648e810b_2fd0dde2a4d0f4432f6ed3821b25e099	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	809	Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract pub	a	-	-
+a1d973a7bab605261d47ed5f648e810b_399c67bc199b3fd3f9fa988fc360245d	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	237	Man-In-The-Middle Attack detected due to the server hostname doesn't match received certif	a	-	-
+a1d973a7bab605261d47ed5f648e810b_3ffb32f830b4f4862ae91bf48c9024b0	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	1280	Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certific	a	-	-
+a1d973a7bab605261d47ed5f648e810b_43abdfd4e28a79445b4beeacb970a573	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	9059	Man-In-The-Middle Attack detected due to invalid certificate chain. Received a certificate	a	-	-
+a1d973a7bab605261d47ed5f648e810b_6dbd3eab3c14f6877bc77d63a6508299	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	7657	Man-In-The-Middle Attack detected due to the server suggesting to use unknown algorithm	a	-	-
+a1d973a7bab605261d47ed5f648e810b_73ae8892574722a5022f22fa91122993	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	5427	Man-In-The-Middle Attack detected due to peer trust evaluation failing	a	-	-
+a1d973a7bab605261d47ed5f648e810b_be172ea561792bfb1278193311c16838	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	4840	Man-In-The-Middle Attack detected due to server certificate evaluation failing	a	-	-
+a1d973a7bab605261d47ed5f648e810b_db25a6b598aaaecb7a4b9daf317cb24a	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	8346	An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is pos	a	-	-
+a1d973a7bab605261d47ed5f648e810b_e08dffa9216bb136cae10182e3749f71	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	5393	Man-In-The-Middle Attack detected due to server certificate evaluation failing	a	-	-
+a1d973a7bab605261d47ed5f648e810b_f49d1c232351e81095484fad9329d057	0x3a771c	network hook (cert validator/MBD)	SslServerCertificatePinningFailed	519	Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract dom	a	-	-
+a28327275e93bc9e89a7	0x37e520	AssetsVerify	-	-	-	-	-	-
+a2b88e464958a591bf808c696e13f0ef	0x3614e4	thread (entry unresolved)	SubstituteDetected	6591	Substitute Daemon Detected	a	Y	Y
+a8648a5df17daffbbfb4f39e6bc30c6a_7aa612be0d19e145ae255a4a0c9868da	0x3ac4e0	network hook (cert validator)	-	-	-	-	-	-
+a8648a5df17daffbbfb4f39e6bc30c6a_b83ae7d0978b0dd37ebaaa694e0e4cb9	0x3ac4e0	network hook (cert validator)	-	-	-	-	-	-
+a8648a5df17daffbbfb4f39e6bc30c6a_bac12fc862cf58e9d962fcfe400f7f79	0x3ac4e0	network hook (cert validator)	-	-	-	-	-	-
+a8648a5df17daffbbfb4f39e6bc30c6a_fd28b4cb72525f07de22d4c0107fb72f	0x3ac4e0	network hook (cert validator)	-	-	-	-	-	-
+aa53df3cf8a93cac7f2c29f62c6b7a91	0x3b1ebc	network hook (cert validator)	-	-	-	-	-	-
+aa53df3cf8a93cac7f2c29f62c6b7a91_56883d07f27b811e827491466a0f88a2	0x3b1ebc	network hook (cert validator)	-	-	-	-	-	-
+aa53df3cf8a93cac7f2c29f62c6b7a91_a43b085c134be98e819b712c7481ef72	0x3b1ebc	network hook (cert validator)	-	-	-	-	-	-
+ac8a61195cf072c903689d8c63419765	0x30e588	+[wVyciMTnMGjVw MIjzzG...] location	NoLocationPermission	5109	No valid location permission	n	Y	Y
+bbd82adb9528154211ef4d5774139ed5	0x362984	AntiSwizzlingAllClassesTest; AntiSwizzlingAppClassesTest; AntiSwizzlingCustomClassesTest	MethodSwizzlingDetected	9461	Method swizzling detected	eqsa	-	-
+bbd82adb9528154211ef4d5774139ed5_39d498aaeea12b27247e5632ba8867e1	0x362984,0x365594	AntiSwizzlingAllClassesTest; AntiSwizzlingAppClassesTest; AntiSwizzlingCustomClassesTest	MethodSwizzlingDetected	9121	Detected a swizzled class method	eqsa	Y	Y
+bbd82adb9528154211ef4d5774139ed5_41b56e78a1669b2686a2c9efe9a0d9a0	0x369a2c,0x36a660,0x36abf8,0x36b51c,0x36baa4,0x36bfe0		MethodSwizzlingDetected	5584	Detected empty anti_swizzling config	eqsa	Y	Y
+bd63e6d74c0833fc593b446cfef0486c			FridaDetected	7468	Frida detected on the device	eqsa	-	Y
+bd63e6d74c0833fc593b446cfef0486c_0e18fbaf5b299b61bd79cc2f7136c824	0x349ac4	AntiFrida	FridaDetected	1620	Frida control detected on the device	eqsa	-	Y
+bd63e6d74c0833fc593b446cfef0486c_3677b6fff9324ab0f6aa28d8a22fc43f	0x33efa4	AntiFrida	FridaDetected	2367	Frida region detected on the device	eqsa	-	Y
+bd63e6d74c0833fc593b446cfef0486c_48215c9c48d2e9e861db67c107ceee20	0x336a9c	AntiFrida	FridaDetected	5408	Frida thread detected on the device	eqsa	-	Y
+bd63e6d74c0833fc593b446cfef0486c_7314511e0d4376fc3782457d6a39c675	0x348104	AntiFrida	FridaDetected	1381	Frida library detected on the device	eqsa	-	Y
+be4f45fa77f3917cd6c1c72822cc12f2	0x3af970	network hook (cert validator)	-	-	-	-	-	-
+bfb78557349e24a79f4f71011e842ece	0xa0c634	network hook (SSL_INSPECT)	-	-	-	-	-	-
+d5834ebadb8ce17204e7981238c1df3c	0x9fea90	network hook (MBD onRequestFailed)	MobileBotDefenseWAFRejectedMBDRequest	6988	MobileBotDefense Request has been rejected by the WAF	an	-	Y
+dbf40d1c4fbf5e2d7be3d41ce524cf16_22a107ad70d4eeb4f096e4e830db54cc	0x1e961c	all hardened wrappers	AppIntegrityError	6284	The integrity of libsystem_kernel.dylib is compromised.	eqsa	Y	Y
+dbf40d1c4fbf5e2d7be3d41ce524cf16_82018789c0a3a2e4b36627f44c18d51e	0x326bfc	init phase14 0x326bc8	AppIntegrityError	4382	An app binary was modified in an attempt to manipulate the code flow	eqsa	Y	Y
+dbf40d1c4fbf5e2d7be3d41ce524cf16_9d0e3e524dbf8399e14e9c1ecbb1cc5f	0x326bfc	init phase14 0x326bc8	AppIntegrityError	6207	An attempt to prevent App Integrity checks from running was detected. This is possibly an 	eqsa	Y	Y
+dbf40d1c4fbf5e2d7be3d41ce524cf16_af32354ba9ec7fe000757be3fbfa5dfa	0x326bfc	init phase14 0x326bc8	AppIntegrityError	3482	An attempt to prevent App Integrity checks from initializing was detected. This is possibl	eqsa	Y	Y
+dbf40d1c4fbf5e2d7be3d41ce524cf16_d99970598856f4e54dfba86a55988f57	0x315790	init phase14 0x312cd8	AppIntegrityError	2807	The app's binary was modified in an attempt to manipulate the code flow	eqsa	Y	Y
+e234b7eee9f35a3b564ac3ee2569fb4c	0xa342e8	AntiShellcode	InjectedShellCodeAnalytics	1276	Detected attempt to run injected code in app's memory 	a	-	Y
+e844b79d1f6483df104bd3fe1859e6db	0xa021f4	MobileBotDefenseTest	-	-	-	-	-	Y
+eb5f540f99f4613aaf9929f49af3468b	0x3576ac,0x3577ec	bus95; bus97	FridaSpawnDetected	8395	A Frida-based tool spawned the app, which may indicate an attempt to tamper with or instru	eqsa	-	Y
+ecc9dac88c78306c1a76e56058f5e219_9c1374e9609d1be49c396f49c5eb6324	0xa342e8	AntiShellcode	InjectedShellCodeDetected	6500	Detected attempt of an external process to run injected code in app's memory 	eqsa	-	Y
+ed8350552e0e780156c6cec5643d1af8	0x270ccc	network (HTTP CONNECT parse)	NetworkHttpConnectFailed	4856	Network Proxy is configured on the device	a	-	-
+ed9d0e2eaae14a4bba0f853a071cd8d2	0x2b6228,0x2b81b4,0x2b90b0		-	-	-	-	-	-
+f675b33dc35619b55d09dfefd6e7bfd3	0x3c4808	DetectHookFrameworksIOSTest	HookDetectedWithoutFramework	131	Function was hooked	a	-	-
+f73a398bc6d85af280ce29e72603bb71	0xa180a4	network hook (proxy) -[UsUyhDcb.. onPostCreds]	NetworkProxyConfigured	6209	Network Proxy is configured on the device	eqsa	-	-
+f73a398bc6d85af280ce29e72603bb71_3c329c1a54a96127493148aee09a21d0	0xa14eb4	network hook (proxy)	NetworkProxyConfigured	9313	Network Proxy is configured on the device	eqsa	-	-
+f73a398bc6d85af280ce29e72603bb71_ca28af1bda7fd99dbb4d3df0cbcdc410	0xa14eb4	network hook (proxy)	NetworkProxyConfigured	512	Malicious Network Proxy is configured on the device	eqsa	-	-

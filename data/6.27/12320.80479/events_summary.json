@@ -1,0 +1,1975 @@
+[
+ {
+  "family": "718c00ca96c82881",
+  "externalID": "EncryptedFileAccessed",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {},
+  "events": {
+   "718c00ca96c82881": [
+    2369,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "9b181374fd2d1159",
+  "externalID": "ActiveDebuggerThreatDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "9b181374fd2d1159": [
+    9113,
+    "Active debugger threat detected"
+   ],
+   "9b181374fd2d1159_ce481fb4e4ef4ce": [
+    8814,
+    "Active debugger threat detected"
+   ]
+  }
+ },
+ {
+  "family": "1229571518efd390",
+  "externalID": "AdEnforcementAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "1229571518efd390": [
+    9920,
+    "AD Enforcement Analytics"
+   ],
+   "1229571518efd390_e5a10aabefb5275": [
+    8485,
+    "App still running after exit"
+   ]
+  }
+ },
+ {
+  "family": "43aae83c8ed4e646",
+  "externalID": "ImmutableDeviceID",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": false,
+  "notify": true,
+  "score": 0,
+  "message": "IDAnchor Payload",
+  "other": {
+   "ignoreDuplication": false
+  },
+  "mp_extra": {},
+  "events": {
+   "43aae83c8ed4e646": [
+    2278,
+    "IDAnchor"
+   ]
+  }
+ },
+ {
+  "family": "f4054dc65ca9c50b",
+  "externalID": "DeviceAttributesIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected potential manipulation of the device's identity. To protect your data, the app will now close. REF: 7224",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "f4054dc65ca9c50b": [
+    2923,
+    "Manipulation on the device attributes detected"
+   ],
+   "f4054dc65ca9c50b_26ea3a4d2d56c4d": [
+    5165,
+    "Detected related swizzled class methods"
+   ],
+   "f4054dc65ca9c50b_54a62d3939402bc": [
+    1356,
+    "Detected related swizzled class methods"
+   ],
+   "f4054dc65ca9c50b_6616b6d52b3d51b": [
+    6603,
+    "Detected manipulation of authentication method"
+   ],
+   "#C34DE8072CF5C0934D7A0EDB1DE51AFA77DE826EE99744EDC9A98E697424638E": [
+    3304,
+    "Device Props mismatch manipulation detected"
+   ],
+   "#CC38D09A57BD140AA94E17DAE0D37B4031E7EF9C139F4EEB247529688F8A947F": [
+    6350,
+    "Detected manipulation one of the authentication methods"
+   ],
+   "f4054dc65ca9c50b_e2d2baf8def9b69": [
+    2985,
+    "Detected manipulation of accessibility method"
+   ],
+   "#AE22FB2B709D53B87AA9E00EF9FF9FB6CBA9A29E4D8368AC449B0F2959CD0F84": [
+    2917,
+    "Detected manipulation one of the authentication methods"
+   ]
+  }
+ },
+ {
+  "family": "ac8a61195cf072c9",
+  "externalID": "NoLocationPermission",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": false,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "ac8a61195cf072c9": [
+    4089,
+    "No valid location permission"
+   ]
+  }
+ },
+ {
+  "family": "#59486A1F96882F5080FA1CAA03B99930B72FFCAEA06B89713600E58A1916AD8B",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "#CEA2B357689FB8B2ECDA86A19ACAE68416F61A5FE0AEAF5D84FAD9EA6607BD76": [
+    4238,
+    "This app has been tampered with"
+   ],
+   "#65FBA996D737BF7E3B39306BC433E5CC4FF761193225F7FB9E4D6D438CA660A0": [
+    6203,
+    "Application was resigned"
+   ],
+   "#9944D4E1E9955FFF835641F692E5E061D97800E6D41F80E27D55486C87B72BEA": [
+    6271,
+    "Application was tampered with"
+   ],
+   "#CF1D46D73E6C00C3E85A87036A8DBFB01E0A8993D7BA587BA57AA5EA879FD522": [
+    9807,
+    "Application was resigned"
+   ],
+   "#59486A1F96882F5080FA1CAA03B99930B72FFCAEA06B89713600E58A1916AD8B": [
+    1759,
+    "Application was resigned"
+   ],
+   "#A3DD4970BCC1B9B0EB18FFEB5FF375E65E839269475BD42C5F8DC642AE5F290B": [
+    6147,
+    "Application was resigned"
+   ]
+  }
+ },
+ {
+  "family": "#045F87F9F282BE002947E80CEAE1635467B4B04E0CB54BB9136551D4FC55E699",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "#9596E4947136AE43C41F0244433A8823F3FF30B1D8FC15E792A3813C04C7CC18": [
+    8633,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#5153A6D4CC48AF75241F22A9552FE8DB3B7ECF75C02AEAF118F3AF9D724AD464": [
+    155,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#045F87F9F282BE002947E80CEAE1635467B4B04E0CB54BB9136551D4FC55E699": [
+    8805,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#0D6A70731F90E453E609AF750BBD176CF3AEFE500340D5BF090EE30A48374467": [
+    278,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#B71D7260FAE9C16CF15E728CC89BB2B8DF71C06586F53454018697A0A6507A6E": [
+    5150,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ]
+  }
+ },
+ {
+  "family": "68faa0bdfcdfe01d",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "68faa0bdfcdfe01d": [
+    2781,
+    "An app binary was modified in an attempt to inject dylib or remove one"
+   ],
+   "68faa0bdfcdfe01d_5a324d668df80a8": [
+    6072,
+    "An app binary was modified in an attempt to inject a dylib into a framework"
+   ],
+   "68faa0bdfcdfe01d_5fdc3e9c06e59d2": [
+    9618,
+    "An app binary was modified in an attempt to remove a dylib"
+   ],
+   "68faa0bdfcdfe01d_8101e22725f68af": [
+    927,
+    "An app binary was modified in an attempt to inject a dylib"
+   ],
+   "68faa0bdfcdfe01d_8625441b2a7e85b": [
+    3899,
+    "An app binary was modified in an attempt to remove a dylib from a framework"
+   ]
+  }
+ },
+ {
+  "family": "dbf40d1c4fbf5e2d",
+  "externalID": "AppIntegrityError",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "dbf40d1c4fbf5e2d": [
+    4973,
+    "This app has been tampered with"
+   ],
+   "#4FD702984CEA1A79E3DB9572877943541FAFF1CCEBA53A1D626970480B95C1C6": [
+    479,
+    "Application was resigned"
+   ],
+   "dbf40d1c4fbf5e2d_22a107ad70d4eeb": [
+    3211,
+    "The integrity of libsystem_kernel.dylib is compromised."
+   ],
+   "dbf40d1c4fbf5e2d_82018789c0a3a2e": [
+    4222,
+    "An app binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#37C37B57B80E5196170195D53F49E90858F7499E4B071AA06C611BCFFC65E5A4": [
+    1080,
+    "Application was resigned"
+   ],
+   "#D50DF0677E72322FB5FDDF885295C070A7FC4D11C1AA35A250574995D8EA75B7": [
+    9141,
+    "Application was resigned"
+   ],
+   "#6C8A8E7D44E54EDB135A4E65C71BA8409E0BB6190D90E033A45E7EAD4809E9E4": [
+    7656,
+    "Application was resigned"
+   ],
+   "dbf40d1c4fbf5e2d_9d0e3e524dbf839": [
+    1161,
+    "An attempt to prevent App Integrity checks from running was detected. This is possibly an attempt to bypass detection"
+   ],
+   "dbf40d1c4fbf5e2d_9f9a8201518ea97": [
+    711,
+    "The app's binary was modified in an attempt to manipulate the code flow"
+   ],
+   "dbf40d1c4fbf5e2d_af32354ba9ec7fe": [
+    3502,
+    "An attempt to prevent App Integrity checks from initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "dbf40d1c4fbf5e2d_d99970598856f4e": [
+    7454,
+    "The app's binary was modified in an attempt to manipulate the code flow"
+   ],
+   "#106AD931F4577A9DBBE759439DA6EFB28AC1AE4A3BDC3A0276C00B1D1219887C": [
+    403,
+    "Application was resigned"
+   ]
+  }
+ },
+ {
+  "family": "b58b5a38c8aebba6",
+  "externalID": "AppPlayerDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "b58b5a38c8aebba6": [
+    518,
+    "Detected changes in the app that indicate that it is running within an app player"
+   ],
+   "b58b5a38c8aebba6_05e4607fc567899": [
+    6025,
+    "Detected changes in the app that indicate that it is running within an app player"
+   ],
+   "b58b5a38c8aebba6_09de0740271fffe": [
+    254,
+    "Detected changes in the app that indicate that it is running within an app player"
+   ],
+   "#9481CFD3187FA458DFDA94CDDF5835D4D4FCC70E5B2CB56A678326E8C65F0832": [
+    9941,
+    "EMULATOR_VALUE_DETECTED"
+   ],
+   "b58b5a38c8aebba6_51ee7dfde6aae09": [
+    9513,
+    "Detected changes in the app that indicate that it is running within an app player"
+   ],
+   "#5BCAA4B51C16C3F2E1BFBCBABA686072CBB9028875989653F51F384C7714B577": [
+    1134,
+    "DELETEPROP_MANIPULATED"
+   ],
+   "#83CED9FCA1DD2F5241F87A5039C69941AF8C471F62FBB8CA46CFA1A1D4DA3760": [
+    8607,
+    "EMULATOR_PATH_DETECTED"
+   ],
+   "b58b5a38c8aebba6_d503dbdd57fe3cf": [
+    895,
+    "Detected changes in the app that indicate that it is running within an app player"
+   ],
+   "b58b5a38c8aebba6_d7d8414d76615d7": [
+    2791,
+    "Detected changes in the app that indicate that it is running within an app player"
+   ]
+  }
+ },
+ {
+  "family": "3850ed6979e9bc7f",
+  "externalID": "DebuggerThreatDetected",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "3850ed6979e9bc7f": [
+    7167,
+    "Debugger detected"
+   ],
+   "3850ed6979e9bc7f_197debf77d5d0b2": [
+    5090,
+    "Debugger agent detected"
+   ],
+   "#1848185786B0BC25036BD3C29F9818739CB756881D978ACA7083F66F925E42FC": [
+    740,
+    "Debugger trace detected"
+   ],
+   "#2D8093271EB77737A157D7E150510F7A2D3953BAE7281C17E823E3D9919BDDC7": [
+    8366,
+    "Java debugger was detected"
+   ],
+   "#ECBC4F22BA159D63426CACE369126A759AD4E298FE6913B773EF5F571F94FF7F": [
+    3531,
+    "Debugger trace detected"
+   ],
+   "3850ed6979e9bc7f_9a79c7cbc5ba3c5": [
+    8037,
+    "Periodic debugger detected"
+   ],
+   "#7A1257E4A872F987F1FA35D931580445AA474BB8259D92D9BEB458B41B147DDB": [
+    832,
+    "Java debugger was detected"
+   ],
+   "#F966F49594E19E385CA6448E2F15042C85D6962ED8C402FBE0D1FDC35EFC1397": [
+    1155,
+    "Debugger trace detected"
+   ]
+  }
+ },
+ {
+  "family": "12f07a24fe3c75ab",
+  "externalID": "DebuggableEntitlement",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "12f07a24fe3c75ab": [
+    6763,
+    "The app is debuggable"
+   ]
+  }
+ },
+ {
+  "family": "#956A419F9A997A51128E1ED8A4E5A0212AF9B3013FE3596FC521FAE8C86034F1",
+  "externalID": "AppIsDebuggable",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "#956A419F9A997A51128E1ED8A4E5A0212AF9B3013FE3596FC521FAE8C86034F1": [
+    388,
+    "The app is debuggable"
+   ]
+  }
+ },
+ {
+  "family": "bd63e6d74c0833fc",
+  "externalID": "FridaDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "#2E01419D7C90C4D5A249CD96D045692C5EBD2AFD692987419DE22DA10586ABBD": "mbdRuntimeTrustPolicy",
+   "invalidateSecret": true,
+   "ad_fingerprint": true
+  },
+  "events": {
+   "bd63e6d74c0833fc": [
+    7980,
+    "Frida detected on the device"
+   ],
+   "bd63e6d74c0833fc_0e18fbaf5b299b6": [
+    7782,
+    "Frida control detected on the device"
+   ],
+   "bd63e6d74c0833fc_3677b6fff9324ab": [
+    9419,
+    "Frida region detected on the device"
+   ],
+   "bd63e6d74c0833fc_48215c9c48d2e9e": [
+    2142,
+    "Frida thread detected on the device"
+   ],
+   "#AB4C3AC0E6174BA2CCD53D9B58331A0E7F3FFE88CF9B15110ACA41ED0F2F6A84": [
+    4030,
+    "Frida installation detected on the device"
+   ],
+   "bd63e6d74c0833fc_7314511e0d4376f": [
+    959,
+    "Frida library detected on the device"
+   ]
+  }
+ },
+ {
+  "family": "14730750a3da94b2",
+  "externalID": "FridaAttachDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "14730750a3da94b2": [
+    3394,
+    "A Frida-based tool attached to the app, which may indicate an attempt to tamper with or instrument the application."
+   ]
+  }
+ },
+ {
+  "family": "60444f01840f2c19",
+  "externalID": "FridaCustomDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "60444f01840f2c19": [
+    4905,
+    "A non-official build of Frida is detected. This is possibly an attempt to bypass detection"
+   ],
+   "#0E5C366198517E3CF12488F48AF758AD4B91B99BF33C4934FCEF8C89F4350688": [
+    45,
+    "A non-official build of Frida config is detected. This is possibly an attempt to bypass detection"
+   ],
+   "#A060425024C0FF0C489F5508C0CB8E59AD002DBC23ED310486CA40E56F1E888F": [
+    1448,
+    "A non-official build of Frida config is detected. This is possibly an attempt to bypass detection"
+   ]
+  }
+ },
+ {
+  "family": "eb5f540f99f4613a",
+  "externalID": "FridaSpawnDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "eb5f540f99f4613a": [
+    9626,
+    "A Frida-based tool spawned the app, which may indicate an attempt to tamper with or instrument the application."
+   ]
+  }
+ },
+ {
+  "family": "5d0c5b352c22a37e",
+  "externalID": "CodeInjectionDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "5d0c5b352c22a37e": [
+    7806,
+    "Memory injection was detected"
+   ],
+   "#9DC8DE7E6B6C2C952C5DACE54FA6717D758D09D28DC7DEB480A6CB89C24F7207": [
+    7288,
+    "Detected presence of injected code in app's memory "
+   ],
+   "5d0c5b352c22a37e_2d0fd378244aabf": [
+    3823,
+    "Detected presence of injected code in app's memory "
+   ],
+   "#D64A5553BCB7A301E903EB49C67468DA2304832CBF608682D464D2DF14D6360F": [
+    8152,
+    "Detected presence of injected code in app's memory "
+   ],
+   "#331D683DA55ED84F544B42EE52059B758926CFCEEF61D861F15A6D7799369422": [
+    7825,
+    "Detected presence of injected code in app's memory "
+   ],
+   "5d0c5b352c22a37e_40e29de405a8742": [
+    8802,
+    "Library injection has been detected"
+   ],
+   "#56F85744957DF6B3933B4AF8FAC65F1397AE3FE02D4772A7F249694270D29018": [
+    6075,
+    "Task Injection code check was triggered but was prevented from completing. This is possibly an attempt to bypass detection"
+   ],
+   "#EDF755F6BE8C98C4C41DA76248EA79539C6C92DCDD63BB41D876318FD8FCDEF7": [
+    3076,
+    "Library injection has been detected"
+   ],
+   "#65A97D45961AA33E545BA1BC47E6AC8253C00235387CE1028BBBD7F91FAFEAF2": [
+    1436,
+    "Library injection has been detected"
+   ],
+   "#3AB3E95049C8B0A633A71EA69546DF173CF096DB56608B6A9CFBADF97ED32772": [
+    1277,
+    "Detected presence of injected code in app's memory "
+   ]
+  }
+ },
+ {
+  "family": "4356840ff2192e1a",
+  "externalID": "MemdumpDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "4356840ff2192e1a": [
+    474,
+    "Detected Memory dump attempt"
+   ],
+   "#2A4CDA87687AA55E0D53D3F58B9339D4F37029762B85A5618AC53CA91808A011": [
+    3985,
+    "Detected memory dump attempt of Java/Kotlin code. This behavior is consistant with frida dexdump"
+   ],
+   "4356840ff2192e1a_1ce1e4e82dbeaaa": [
+    2602,
+    "Detected memory dump attempt of a native library's data"
+   ],
+   "#8FFBA5670D86BB211F3C9B0BD3E7EE66EB50D58AFA6E539D8DCE4C31805B7487": [
+    8364,
+    "Detected memory dump attempt of the Il2cpp global metadata file"
+   ],
+   "#2B72C3147153BA0443895175A8EF4E570937EE3BB8FCE60C5E014CD3B9A00E9A": [
+    2771,
+    "Detected memory dump attempt of the app's anonymous data allocations"
+   ],
+   "#DD407DAADE38CDB75FD3852F93734CD20D730E394AB462CAA9B5AC1FA91FFCBA": [
+    8398,
+    "Detected memory dump attempt of the app's anonymous allocations"
+   ],
+   "4356840ff2192e1a_ac528a9d81c982c": [
+    1900,
+    "Detected memory dump attempt of the app's writable data"
+   ],
+   "#2883468BE0838CA04E016831E7E00936104F37A8C982219CE37A9191606C6FC7": [
+    3839,
+    "Detected memory dump attempt of the app's heap"
+   ],
+   "4356840ff2192e1a_ce86dbf03b76975": [
+    6901,
+    "Detected memory dump attempt of the app's data"
+   ],
+   "#B0A5593C7A20DD163AE8FD4C6FC3BD05401327C24348C2E280C3CB2E2AD67C0D": [
+    833,
+    "Detected memory dump attempt of native library's code"
+   ],
+   "#8BC64914F336BC750A97799E36E1C9C45F1DFF44EE4274D276940F287061D0E4": [
+    2586,
+    "Detected memory dump attempt of the app's data. This behavior is consistant with Objection / Fridump"
+   ],
+   "#6C45237D6FE7C92180248C41B1478015C391BEC8992C8E8F510EAD2B56D5A22A": [
+    7615,
+    "Detected memory dump attempt consistent with GameGuardian behavior"
+   ],
+   "#963A666AC14293E4E746B23964C5679C36B7F8FD0F8E2696BEB970F0825ADA22": [
+    8207,
+    "Detected a full memory dump attempt of the app"
+   ],
+   "#3893FF6ACBBBFF7748FF97ACA4841C696431575E527ACD904A1353EEF19FE5C4": [
+    6381,
+    "Detected memory dump attempt of native library's code and data"
+   ]
+  }
+ },
+ {
+  "family": "#74AE6CAACE461845D08D9ED833923B55501C88E8757081C683EC20662E8F3DC1",
+  "externalID": "AntiMemdumpAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "#74AE6CAACE461845D08D9ED833923B55501C88E8757081C683EC20662E8F3DC1": [
+    481,
+    "Anti Memory dump analytics event"
+   ]
+  }
+ },
+ {
+  "family": "a2b88e464958a591",
+  "externalID": "SubstituteDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "a2b88e464958a591": [
+    7569,
+    "Substitute Daemon Detected"
+   ]
+  }
+ },
+ {
+  "family": "30eb28f2bed79840",
+  "externalID": "SubstrateDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "30eb28f2bed79840": [
+    2016,
+    "Substrate Daemon Detected"
+   ]
+  }
+ },
+ {
+  "family": "bbd82adb95281542",
+  "externalID": "MethodSwizzlingDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "bbd82adb95281542": [
+    2210,
+    "Method swizzling detected"
+   ],
+   "bbd82adb95281542_39d498aaeea12b2": [
+    4050,
+    "Detected a swizzled class method"
+   ],
+   "bbd82adb95281542_41b56e78a1669b2": [
+    5186,
+    "Detected empty anti_swizzling config"
+   ]
+  }
+ },
+ {
+  "family": "395ac3020f2124ef",
+  "externalID": "MethodSwizzlingDetectedInformational",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "395ac3020f2124ef": [
+    2687,
+    "Method swizzling detected"
+   ]
+  }
+ },
+ {
+  "family": "198dd70126fef28a",
+  "externalID": "RuntimeBundleValidationViolation",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "198dd70126fef28a": [
+    2474,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28a_0a172fe808c9f30": [
+    3328,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28a_56684db0962787a": [
+    7786,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28a_63d2d6380070aed": [
+    3677,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28a_71dabfda88a1d09": [
+    2473,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28a_7b63347a72366f2": [
+    3346,
+    "File modification has been detected"
+   ],
+   "#158B2020FD6FACF2A309AC130D8134BD08118E18CCB01E4942D4031AA25AFF28": [
+    9695,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28a_b3aad2cf86061de": [
+    6318,
+    "File modification has been detected"
+   ],
+   "198dd70126fef28a_b8e9bfc6f9cfbf4": [
+    2036,
+    "File modification has been detected"
+   ],
+   "#D68EE4FA93C1021F4C190998A3B0802736515BA79C351379AA3AE0C83C6552A8": [
+    8594,
+    "File modification has been detected"
+   ]
+  }
+ },
+ {
+  "family": "048f9d9ad21bc137",
+  "externalID": "-",
+  "enforce": true,
+  "quit": true,
+  "show": true,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "048f9d9ad21bc137": [
+    4263,
+    "The integrity of libsystem_kernel.dylib is compromised."
+   ]
+  }
+ },
+ {
+  "family": "79a592ddc6015adf",
+  "externalID": "RootHideBootstrapDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "79a592ddc6015adf": [
+    3775,
+    "RootHide Bootstrap Detected"
+   ]
+  }
+ },
+ {
+  "family": "51effd06768a26d6",
+  "externalID": "ActiveDebuggerThreatDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "51effd06768a26d6": [
+    6102,
+    "breakpoint instruction detected"
+   ],
+   "51effd06768a26d6_98f1196c13bd4b0": [
+    3136,
+    "breakpoint instruction detected"
+   ],
+   "#3F5B311A65956942EED602888EF88BEC7447B5FD73A6A3B5DE40DC6CA632BBA1": [
+    9418,
+    "Failed to access /proc/self/maps"
+   ]
+  }
+ },
+ {
+  "family": "8fcedd9e3039fc03",
+  "externalID": "CorelliumFileFound",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "8fcedd9e3039fc03": [
+    7683,
+    "App is running on an arm-in-arm Correlium emulator"
+   ]
+  }
+ },
+ {
+  "family": "117ceecb3c383151",
+  "externalID": "CorelliumVirtualHardwareInconsistency",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "117ceecb3c383151": [
+    3633,
+    "App is running on an arm-in-arm Correlium emulator"
+   ]
+  }
+ },
+ {
+  "family": "2b2c98ca9fb278a5",
+  "externalID": "HookFrameworkDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "2b2c98ca9fb278a5": [
+    9493,
+    "Function was hooked"
+   ],
+   "2b2c98ca9fb278a5_4b3c314755c8a68": [
+    3592,
+    "Function was hooked"
+   ]
+  }
+ },
+ {
+  "family": "62fb2dfe750c5340",
+  "externalID": "HookFrameworkError",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "62fb2dfe750c5340": [
+    7504,
+    "-"
+   ],
+   "62fb2dfe750c5340_fd11ca1b9d30b97": [
+    2455,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "a36234bb73fe76fb",
+  "externalID": "SpeedHackDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "a36234bb73fe76fb": [
+    3003,
+    "Manipulation on the OS Clock detected"
+   ],
+   "a36234bb73fe76fb_3514e025ea4e489": [
+    1705,
+    "Manipulation on the OS Clock detected"
+   ],
+   "a36234bb73fe76fb_3c457a70a42e244": [
+    1716,
+    "Manipulation on the OS Clock detected"
+   ],
+   "a36234bb73fe76fb_47771af789e95e6": [
+    3206,
+    "Manipulation on the OS Clock detected"
+   ]
+  }
+ },
+ {
+  "family": "083810089218709b",
+  "externalID": "Device Attributes",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "083810089218709b": [
+    8235,
+    "-"
+   ],
+   "083810089218709b_6a8aa5b7d51dd68": [
+    8136,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "893af61b482f0fdb",
+  "externalID": "DeviceFingerprintChanged",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "ignoreDuplication": false,
+   "analyticsEventName": "Device Attributes",
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "893af61b482f0fdb": [
+    8971,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "c24224b5575a50ca",
+  "externalID": "DeviceFingerprintHeartbeat",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "ignoreDuplication": false,
+   "analyticsEventName": "Device Attributes",
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "c24224b5575a50ca": [
+    106,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "34d84cc6a341917c",
+  "externalID": "DeviceAttributesIntegrityErrorAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "34d84cc6a341917c": [
+    3244,
+    "Manipulation on the device attributes detected"
+   ],
+   "34d84cc6a341917c_188e91e982fa85b": [
+    8107,
+    "Detected related swizzled class methods"
+   ],
+   "#8B9B962389328D12BC737A0F0797F9D51D4C5934E8ECF134E89C8F25C9BA0756": [
+    3988,
+    "Detected WiFi data spoofing via scan results mismatch"
+   ],
+   "#4B03A94E90FD91BF89C0A667D86CCBA46D1969C310F30B415193D142D96CDA52": [
+    1708,
+    "Detected manipulation one of the authentication methods"
+   ],
+   "#209741FD7307C0F6BE28EF441E973D1F115EB1E613673A1A7D9886C13FA73BA8": [
+    2350,
+    "Device Props mismatch manipulation detected"
+   ],
+   "#05F96DA94FD648B1E1CB01FF7AB4DCBD3D50A5CE2BAD9007E3C8F345F689723E": [
+    3681,
+    "Detected manipulation one of the authentication methods"
+   ],
+   "34d84cc6a341917c_dc0c57db2970e15": [
+    7125,
+    "Detected manipulation of authentication method"
+   ],
+   "34d84cc6a341917c_ec359909b198b85": [
+    4453,
+    "Detected manipulation of accessibility method"
+   ],
+   "34d84cc6a341917c_fbc555024f1abd8": [
+    5096,
+    "Detected related swizzled class methods"
+   ]
+  }
+ },
+ {
+  "family": "9d89423e2abd318e",
+  "externalID": "JailbreakBypassDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "9d89423e2abd318e": [
+    3454,
+    "A tweak used to conceal Jailbreak was detected"
+   ],
+   "9d89423e2abd318e_200d74a4bf5f23d": [
+    2253,
+    "Substitute Daemon Detected"
+   ],
+   "9d89423e2abd318e_45a0ef9ceb41872": [
+    690,
+    "Jailbreak file detected at jailbreak root"
+   ],
+   "9d89423e2abd318e_4bbfe6a21acb632": [
+    4963,
+    "Jailbreak Bypass Detected By Persistence"
+   ],
+   "9d89423e2abd318e_4e2ae000d8e5a6d": [
+    1197,
+    "An attempt to tamper with Jailbreak bypass detection was observed"
+   ],
+   "9d89423e2abd318e_4f16f3752ef2aae": [
+    5102,
+    "Jailbreak root path detected"
+   ],
+   "9d89423e2abd318e_5217ef2fac590ad": [
+    3469,
+    "Jailbreak was detected due to restricted memory access"
+   ],
+   "9d89423e2abd318e_5a7f4f571eb8cb6": [
+    1590,
+    "A tweak used to conceal Jailbreak was found on the device"
+   ],
+   "9d89423e2abd318e_5b6b2bd8f92c51e": [
+    7854,
+    "A tweak used to conceal Jailbreak was loaded into memory"
+   ],
+   "9d89423e2abd318e_7b5426b5089ae3d": [
+    3597,
+    "SSH Server Detected"
+   ],
+   "9d89423e2abd318e_7ddd151c57e2366": [
+    9942,
+    "Substrate Daemon Detected"
+   ],
+   "9d89423e2abd318e_b59486668b28110": [
+    3760,
+    "Jailbreak Bypass Detected Mismatch"
+   ],
+   "9d89423e2abd318e_d1003e2cff2aa35": [
+    7989,
+    "RootHide Bootstrap Detected"
+   ],
+   "9d89423e2abd318e_e09c266404c9ad5": [
+    7045,
+    "Jailbreak was detected due to bad memory protection handling"
+   ],
+   "9d89423e2abd318e_f57c8b779319016": [
+    2870,
+    "Jailbreak Bypass Detected By OS"
+   ]
+  }
+ },
+ {
+  "family": "8ff36bfd928515f5",
+  "externalID": "JailbreakBypassAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "8ff36bfd928515f5": [
+    7621,
+    "Jailbreak Bypass Info"
+   ],
+   "8ff36bfd928515f5_87f9979eb7648b4": [
+    1060,
+    "Jailbreak Bypass Info By Mismatch"
+   ],
+   "8ff36bfd928515f5_eb14efac3089875": [
+    2277,
+    "Jailbreak Bypass Info By OS"
+   ]
+  }
+ },
+ {
+  "family": "68e8d8774d68dcb4",
+  "externalID": "JailbrokenDevice",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "#2E01419D7C90C4D5A249CD96D045692C5EBD2AFD692987419DE22DA10586ABBD": "mbdZeroTrustPolicy",
+   "invalidateSecret": true,
+   "ad_fingerprint": true
+  },
+  "events": {
+   "68e8d8774d68dcb4": [
+    3252,
+    "Device is jailbroken or has jailbreak hiding apps"
+   ],
+   "68e8d8774d68dcb4_0ad5f2326e379e4": [
+    5604,
+    "Permissive sandbox;"
+   ],
+   "68e8d8774d68dcb4_173ed2b541834d7": [
+    8503,
+    "Permissive syscalls;"
+   ],
+   "68e8d8774d68dcb4_189c7f1d84a745c": [
+    7628,
+    "Compromised system library;"
+   ],
+   "68e8d8774d68dcb4_3b4cf50698f549f": [
+    2143,
+    "Compromised system library;"
+   ],
+   "68e8d8774d68dcb4_4db0611932b2eca": [
+    2826,
+    "Jailbreak environment variables;"
+   ],
+   "68e8d8774d68dcb4_70fe5293f3daab2": [
+    7186,
+    "Multiple Jailbreak apps;"
+   ],
+   "68e8d8774d68dcb4_95af26e06a480a5": [
+    4901,
+    "Injected dyld libraries;"
+   ],
+   "68e8d8774d68dcb4_a9b3c23e195b380": [
+    3329,
+    "Managed to open Jailbreak URL;"
+   ],
+   "68e8d8774d68dcb4_b55baefa81b3b6c": [
+    6061,
+    "Jailbreak app found;"
+   ],
+   "68e8d8774d68dcb4_d531bd245dbf280": [
+    8048,
+    "Injected library;"
+   ],
+   "68e8d8774d68dcb4_dfa971c91e5ce03": [
+    8387,
+    "Jailbreak symlinks found;"
+   ]
+  }
+ },
+ {
+  "family": "47ef7b2f27fe830c",
+  "externalID": "First use",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "47ef7b2f27fe830c": [
+    716,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "460693409adf7e5c",
+  "externalID": "Upgrade Build",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {
+   "internal": true
+  },
+  "mp_extra": {},
+  "events": {
+   "460693409adf7e5c": [
+    7612,
+    "-"
+   ]
+  }
+ },
+ {
+  "family": "#0E1276B4947F2FC744EEC22BEFDB004FF62B5CAB792809E8EC6E168EF8355EA2",
+  "externalID": "MobileBotDefenseSslInvalidCertificateChain",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "#7646CAD3E2E6BD79558C525BE9446298EDA3014A36F673933477B60B39C6382F": [
+    9973,
+    "An invalid certificate was found in the chain"
+   ],
+   "#38F4E46FF834105B3A98DBCBD858C25A2B3D129B5F672E246F554A676BC123D5": [
+    2584,
+    "An invalid certificate was found in the chain. A non-leaf certificates that doesn't have the CA Basic constraint was found"
+   ],
+   "#0E1276B4947F2FC744EEC22BEFDB004FF62B5CAB792809E8EC6E168EF8355EA2": [
+    2928,
+    "An invalid certificate was found in the chain. A leaf certificate that has the CA Basic constraint was found"
+   ],
+   "#9629165ED3E94D58FEC56779E403DBCFC702016D1CA6CA837AD9B5B7D6BC58C6": [
+    3261,
+    "An invalid certificate was found in the chain. A non-leaf certificates that doesn't have any basic constraint was found"
+   ],
+   "#A10AE49DEF4C496E40D53E732D3AA0CC23EF46603BE96186DBBA101E654ACEA2": [
+    3792,
+    "An invalid certificate was found in the chain. A leaf certificate that doesn't have any basic constraint was found"
+   ]
+  }
+ },
+ {
+  "family": "#029A5376589F231C54F78C797119AFA013E49111A9FE9672FD5740973B494BF1",
+  "externalID": "MobileBotDefensePinToHostCertificatePinningFailed",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {
+   "dynamicEvent": true
+  },
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "#E4DC15EAC5B6655BF9A92EDEAB7B80ED64B8F3080401492FE2ED7D2B12FDF601": [
+    4960,
+    "SSL Certificate Pinning check has failed"
+   ],
+   "#45C3306BCF6D6C43707D8AB2FC16481F9F063F0250462F8461067231070F3C9A": [
+    2352,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "#B707248AEC754C8F5753623573B6A049756BF1DE09FAF1E7F081892535F13BFC": [
+    1488,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ],
+   "#CC5EEED9B663F92021D3772DFDEA0B229125DDAC880149F41B288FC6699F20D8": [
+    5608,
+    "Man-In-The-Middle Attack detected due to the server hostname doesn't match received certificate"
+   ],
+   "#98C0045CACB73970228730F543CF48262CE91B7CF10312FCADE04256F27B3130": [
+    8652,
+    "Man-In-The-Middle Attack detected due to peer trust evaluation failing"
+   ],
+   "#0657BA96BC17B9A9433736D35CD19BE99F20A9AB2DB7A1C711BF106394228E4D": [
+    2395,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract public key from certificate in chain"
+   ],
+   "#0944F491D984DFC4FBF4705FC686CA9F7399CF650E8850F90D8A114D0022ECAE": [
+    490,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ],
+   "#6EEA38C6DDB736D13BE6DD6CF7A3F4EE57F6BF78C90EA9EC572D4B72068C366B": [
+    8907,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "#029A5376589F231C54F78C797119AFA013E49111A9FE9672FD5740973B494BF1": [
+    7075,
+    "A secure connection could not be established and no certificate chain was available to evaluate."
+   ],
+   "#E7D64E73E55159D9F34019B20F1C5AAC7267E2EDB5F7789B16C5F27F5AE6FCFE": [
+    2613,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "#20EAC509D90858AC6B9F0DC4ACA2EAA9FCFECF2D6EE00EB312DCA0CAB80D8C2E": [
+    3930,
+    "Man-In-The-Middle Attack detected due to the server suggesting to use unknown algorithm"
+   ],
+   "#B17340AFF92D2424465C1D994FE838EB3F7D521FECE705BDB08682863B4F62F0": [
+    9006,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "#07FD64834C2A35D689EF10CA5A962707F71721CB8AFE29E3F455BF45FE0FE40C": [
+    1973,
+    "Man-In-The-Middle Attack detected due to server certificate evaluation failing"
+   ],
+   "#E27A92D7759BB7943E72292D44F6DF43AA17783727277E8F2C690B9C97E3A261": [
+    4126,
+    "Man-In-The-Middle Attack detected due to invalid certificate chain. Received a certificate chain with no certs"
+   ],
+   "#1E9F478AE2B6A815735AF361A602D7E90629F3B5D911746E50AD54BC68E60D23": [
+    2233,
+    "Man-In-The-Middle Attack detected due to server trust evaluation failing"
+   ],
+   "#B3850B086159C2BDFE08E9479E8A201883B9ECE869B7C79B978EFE70E790A645": [
+    7027,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Unable to extract domain name from SslContext"
+   ],
+   "#D7CE0E51866880CEA0FA9EC6F750166BA0B4F8A8FF579CD067045023FDF0F2C0": [
+    6182,
+    "Man-In-The-Middle Attack detected due to invalid certificate format. Found a null certificate in chain"
+   ],
+   "#167B9575BD5F8E7BA9DD60510BE123B2939747D2DD8F0B9A9CCAD87DD1E298C8": [
+    1830,
+    "An attempt to prevent Man-In-The-Middle checks were initializing was detected. This is possibly an attempt to bypass detection"
+   ]
+  }
+ },
+ {
+  "family": "47e4b4e940965b33",
+  "externalID": "MobileBotDefenseRateLimitReached",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "OXIDE detected a potential security threat to this app. To protect you, the app will close. Support REF: 7215",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "47e4b4e940965b33": [
+    8243,
+    "Connection rate exceeded the threshold"
+   ]
+  }
+ },
+ {
+  "family": "d5834ebadb8ce172",
+  "externalID": "MobileBotDefenseWAFRejectedMBDRequest",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "d5834ebadb8ce172": [
+    2947,
+    "MobileBotDefense Request has been rejected by the WAF"
+   ]
+  }
+ },
+ {
+  "family": "e844b79d1f6483df",
+  "externalID": "MobileBotDefenseCheck",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": false,
+  "notify": true,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "e844b79d1f6483df": [
+    5295,
+    "A constant signal that there no security event"
+   ]
+  }
+ },
+ {
+  "family": "23f1d7050a5a9996",
+  "externalID": "NotInstalledFromOfficialStore",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "23f1d7050a5a9996": [
+    3894,
+    "App is not installed from Apple Store"
+   ],
+   "23f1d7050a5a9996_145455ae80b2a79": [
+    6809,
+    "App is not installed from Apple Store"
+   ],
+   "23f1d7050a5a9996_2fbcbca9bce4826": [
+    4758,
+    "App is not installed from Apple Store"
+   ]
+  }
+ },
+ {
+  "family": "#6BEF3F08603E6DE0BC5875A3B75A45E512FF09E79A38E530ED0D792065A00047",
+  "externalID": "NotInstalledFromOfficialStore",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "#6BEF3F08603E6DE0BC5875A3B75A45E512FF09E79A38E530ED0D792065A00047": [
+    8374,
+    "App is not installed from Play Store"
+   ]
+  }
+ },
+ {
+  "family": "d245fc480314fc94",
+  "externalID": "SecureSignatureAppResigned",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "d245fc480314fc94": [
+    3716,
+    "A change was detected in the app's signature"
+   ],
+   "d245fc480314fc94_20223852b7c7dac": [
+    1452,
+    "A change was detected in the app's signature"
+   ],
+   "d245fc480314fc94_3d08e504945fcad": [
+    4381,
+    "A change was detected in the app's signature"
+   ],
+   "d245fc480314fc94_4618c9ce3b7675c": [
+    2588,
+    "A change was detected in the app's signature"
+   ]
+  }
+ },
+ {
+  "family": "792e6e77d89a8f2b",
+  "externalID": "SecurityThreadManipulation",
+  "enforce": true,
+  "quit": true,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "Application has violated security policies and it will be shut down.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true
+  },
+  "events": {
+   "792e6e77d89a8f2b": [
+    1867,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_09d6fcb0477d7f7": [
+    4343,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_0be6ae452d6277d": [
+    3101,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_12ba4ac73799437": [
+    8151,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_146e89586c0d1c2": [
+    2738,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_1ad2dcee992ce88": [
+    968,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#907E9E9E17E17A62A9318FC67C5619B3153F5FA2A5E9721D81D3A186CA0BC76D": [
+    5595,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_319c221770a62c5": [
+    3061,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_31d4bc66eb94e69": [
+    2825,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_358281609af8b83": [
+    6739,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_3a202a848cd99fe": [
+    9406,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_504b748eae7ae73": [
+    6836,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_56506cfc0944547": [
+    9591,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_5bacb8f215856ad": [
+    5229,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_5bba5d2286c1801": [
+    4417,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_5cee888abc8f960": [
+    272,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_5e1fb04c241b9ef": [
+    9775,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#31D24025E4E5CA688111E76D9E855AE173A5862424C01A7ACB9A1F4FEB78C798": [
+    2192,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_71db038f662c49b": [
+    3915,
+    "Detected manipulation of signed secure parameter data integrity"
+   ],
+   "#55F8580CEBBE4C41D897F60736B1505A21BB85D84D631F5B81207D51EF320754": [
+    492,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_7d949bfe8caf35c": [
+    7964,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_8326cba5b911cce": [
+    4094,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_87f5d6f52ca77a7": [
+    4631,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_8a2a159555e3818": [
+    3336,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_94401f4ec914e60": [
+    3984,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_9799c8356ce5084": [
+    5428,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#BE5682C2B271086B23BE56A47A3C423A458DDB59B0D3697493A3393BD40AE54F": [
+    6315,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_aeef61536be15ef": [
+    2912,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_afde6f032dbfedc": [
+    7468,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_b5922f4d8082e7a": [
+    9322,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_ba81535f337dd3d": [
+    6285,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "#2A98069DBBA873EC8B2623529315354F5BD9413778DD6C25EB38C8C8577AD879": [
+    6546,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_bc216722b29a7d7": [
+    1799,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_c6f0a9749c1472e": [
+    5134,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_d1ef82bca3adf1b": [
+    5051,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_d7fbd5d89737329": [
+    3577,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_e695b5f175e46b3": [
+    9363,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_ebc09be57ebbfb5": [
+    2677,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_edfaeaf1904034b": [
+    4795,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ],
+   "792e6e77d89a8f2b_fce77279dedb5cb": [
+    9739,
+    "Detected manipulation attempts of defense execution mechanisms"
+   ]
+  }
+ },
+ {
+  "family": "6023e37a1f400563",
+  "externalID": "SecurityThreadManipulationAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "6023e37a1f400563": [
+    9459,
+    "Security threads analytics data"
+   ]
+  }
+ },
+ {
+  "family": "ecc9dac88c78306c",
+  "externalID": "InjectedShellCodeDetected",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "The app has detected a potential security threat on this device. For your protection, the app will close.",
+  "other": {},
+  "mp_extra": {
+   "#279E55644A2224569348402E06E9DE2753CD92EC6411BB1F198D813F565A0118": true,
+   "ad_fingerprint": true,
+   "invalidateSecret": true
+  },
+  "events": {
+   "ecc9dac88c78306c": [
+    6076,
+    "Detected attempt to run injected code in app's memory "
+   ],
+   "#561AB94967A440ED7F732615285AEEBD8EAFDB8676107D65EAA4C4A2F7D41C70": [
+    3601,
+    "Detected attempt of an external process to run injected code in app's memory "
+   ],
+   "ecc9dac88c78306c_9c1374e9609d1be": [
+    6894,
+    "Detected attempt of an external process to run injected code in app's memory "
+   ],
+   "#B78FDE30F2D45CD01A0112CE1E427FEB61E0E9B48FE2F0511EDC893A3FC66208": [
+    797,
+    "Detected attempt to run injected code in app's memory "
+   ]
+  }
+ },
+ {
+  "family": "e234b7eee9f35a3b",
+  "externalID": "InjectedShellCodeAnalytics",
+  "enforce": false,
+  "quit": false,
+  "show": false,
+  "analytics": true,
+  "notify": false,
+  "score": 0,
+  "message": "",
+  "other": {},
+  "mp_extra": {},
+  "events": {
+   "e234b7eee9f35a3b": [
+    6779,
+    "Detected attempt to run injected code in app's memory "
+   ]
+  }
+ }
+]

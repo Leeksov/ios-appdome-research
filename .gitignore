@@ -21,3 +21,10 @@ oxide_1.13.1019_libloader/
 
 # Tweak (separate repo)
 tweak/
+
+# pipeline outputs / derived binaries
+out/
+*.deflat
+*.null
+*.deflat.chunks.json
+pool.bin

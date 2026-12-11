@@ -1,0 +1,151 @@
+id	category	emitter	meaning	string_va
+048f9d9ad21bc137	tamper	0x348e9c	libsystem_kernel symbol stub: 2nd insn != svc #0x80 (bare family id, paired with dbf40d1c_22a1)	0xe47825
+083810089218709b	device	0x53f214	deviceAttributes integrity	0xe5a113
+083810089218709b_6a8aa5b7d51dd68	device	0x53f214	deviceAttributes integrity	0xe5a135
+117ceecb3c383151	virt	0x4b66d0 <- 0x4b4fc8	Corellium: CNTFRQ_EL0 vs measured tick rate deviation >10% (hyp.)	0xe571f4
+1229571518efd390_e5a10aabefb5275	reaction	0x40cf4c (task 0x408bbc)	conditional exit	0xe514c0
+12f07a24fe3c75ab	debug	0x43a638	entitlement get-task-allow	0xe52ee9
+14730750a3da94b2	frida	0x44a134, 0x449bfc	Frida spawn detected (hyp. mapping by string order)	0xe53377,0xe53388,0xe53431,0xe53442
+198dd70126fef28a_0a172fe808c9f30	integrity	0x47b1cc	fused file hash (a28327275e93bc9e89a7 table)	0xe55ec0,0xe55efe
+198dd70126fef28a_56684db0962787a	integrity	0x47c6dc	Info.plist changed after fuse (key changed/removed)	0xe55f79,0xe55ff4
+198dd70126fef28a_63d2d6380070aed	integrity	0x47d744	File was modified after fuse	0xe5641b
+198dd70126fef28a_71dabfda88a1d09	integrity	0x47f9c0	changed after fuse to include 64-bit cpu	0xe56484
+198dd70126fef28a_7b63347a72366f2	integrity	0x47d744	failed to read file	0xe56268,0xe562bf,0xe56316,0xe5636d,0xe563c4
+198dd70126fef28a_b3aad2cf86061de	integrity	0x47f9c0	__text section changed after fuse	0xe56570
+198dd70126fef28a_b8e9bfc6f9cfbf4	integrity	0x47f9c0	changed after fuse to 64-bit	0xe564f9
+23f1d7050a5a9996_145455ae80b2a79	signature	0xb8d5e0	application-identifier mismatch	0xe69078
+23f1d7050a5a9996_2fbcbca9bce4826	signature	0xb94cbc	provisioning UUID	0xe691af
+2b2c98ca9fb278a5	hook	0x4bcab0	hook framework (bare)	0xe57333
+2b2c98ca9fb278a5_4b3c314755c8a68	hook	0x4bcab0 (sigs 0x4b7fe4)	DobbyHook/Substrate/Substitute/Ellekit/Fishhook/Libhooker/Frida-Gum	0xe572de
+30eb28f2bed79840	jb	0x465c14	seatbelt special port (bare id)	0xe53ddf
+34d84cc6a341917c_188e91e982fa85b	fp-manip	0x54c7fc	paired id	0xe5a92e
+34d84cc6a341917c_dc0c57db2970e15	fp-manip	0x54b230	paired id	0xe5a677
+34d84cc6a341917c_ec359909b198b85	fp-manip	0x54b230	paired id	0xe5a5d7
+34d84cc6a341917c_fbc555024f1abd8	fp-manip	0x54c7fc	paired id	0xe5a84f
+3850ed6979e9bc7f_197debf77d5d0b2	debug	0x43a0b0 <- 0x43a088 (sleep(1) loop)	sysctl P_TRACED / getppid / isatty	0xe52e92
+3850ed6979e9bc7f_9a79c7cbc5ba3c5	debug	0x438544 <- 0x438928	task_get_exception_ports (dlsym) foreign port	0xe52e19
+395ac3020f2124ef	swizzle	0x46eab0	swizzle bare id	0xe542d8
+4356840ff2192e1a_1ce1e4e82dbeaaa	anti-dump	0x45fa14/0x45c500	is_lib_data_dump	0xe53b68,0xe53b89,0xe53d11
+4356840ff2192e1a_ac528a9d81c982c	anti-dump	0x45fa14/0x45c500	is_writable_data_dump	0xe53a5e,0xe53a7f,0xe53cc8
+4356840ff2192e1a_ce86dbf03b76975	anti-dump	0x45fa14/0x45c500	is_data_dump (read-only data pages accessed)	0xe53980,0xe539a1,0xe53c7a
+43aae83c8ed4e646	device	0x53c3a0,0x540424	device fingerprint event	0xe5a084,0xe5a1b9
+460693409adf7e5c	lifecycle	0x5c7590	install/upgrade	0xe6730e
+47e4b4e940965b33	mbd	0xb80a78 <- 0xb7eff8	MobileBotDefense host event	0xe6889a
+47ef7b2f27fe830c	lifecycle	0x5c7590	install/upgrade	0xe672cc
+51effd06768a26d6_98f1196c13bd4b0	debug	0x4b4d48 <- 0x4b00d8	breakpoint instruction scan in __text of loaded images (marriot: DetectBreakpointInstructionTest)	0xe57194
+5d0c5b352c22a37e_2d0fd378244aabf	frida/injection	0x457938 <- 0x456fd0	anti-gadget-injection thread: thread start code read (vm_read_overwrite) vs AntiInjectionLibsWhitelist	0xe53725
+5d0c5b352c22a37e_40e29de405a8742	frida/injection	0x4580f4 <- 0x456b98	new thread start addr not in any image (dladdr/mach_vm_region/vm_region_64)	0xe53782
+6023e37a1f400563	debug	0x3748a4 <- 0x373b68	HW debug state (BCR/BVR/WCR/WVR) + thread_get_state/task_threads prologue hook	0xe480ba,0xe484e1,0xe484f2
+60444f01840f2c19	frida	0x44a134	Frida server only detected (hyp.)	0xe5345f,0xe53470,0xe5348d
+62fb2dfe750c5340	hook	0x4c1bb4,0x4c2cc8,0x4c3d50,0x4c8f84,0x4daab0,0x4dfdd0,0x4e2a54	shared cache disk vs memory	0xe5740a,0xe57427,0xe57444,0xe57461,0xe5759c,0xe57705,0xe57743,0xe5779d
+62fb2dfe750c5340_fd11ca1b9d30b97	hook	0x4c8f84,0x4cfc28,0x4e0be4	shared cache subcache/linkedit compare	0xe575b9,0xe575eb,0xe57696,0xe576c8,0xe5776b
+68e8d8774d68dcb4_0ad5f2326e379e4	jb-rootcheck	0x5ba9c0	root-check bit	0xe66cf9
+68e8d8774d68dcb4_173ed2b541834d7	jb-rootcheck	0x5ba9c0	root-check bit	0xe66e48
+68e8d8774d68dcb4_189c7f1d84a745c	jb-rootcheck	0x5ba9c0	root-check bit	0xe66f11
+68e8d8774d68dcb4_3b4cf50698f549f	jb-rootcheck	0x5ba9c0	root-check bit	0xe66e05
+68e8d8774d68dcb4_4db0611932b2eca	jb-rootcheck	0x5ba9c0	root-check bit	0xe66ece
+68e8d8774d68dcb4_70fe5293f3daab2	jb-rootcheck	0x5ba9c0	root-check bit	0xe66e8b
+68e8d8774d68dcb4_95af26e06a480a5	jb-rootcheck	0x5ba9c0	root-check bit	0xe66d7f
+68e8d8774d68dcb4_a9b3c23e195b380	jb-rootcheck	0x5ba9c0	root-check bit	0xe66d3c
+68e8d8774d68dcb4_b55baefa81b3b6c	jb-rootcheck	0x5ba9c0	root-check bit	0xe66c63
+68e8d8774d68dcb4_d531bd245dbf280	jb-rootcheck	0x5ba9c0	root-check bit	0xe66dc2
+68e8d8774d68dcb4_dfa971c91e5ce03	jb-rootcheck	0x5ba9c0	root-check bit	0xe66cb6
+68faa0bdfcdfe01d_5a324d668df80a8	injection	0x41add8	AddedDylibs FrameworkName (AntampFrameworksDylibCommands)	0xe52488
+68faa0bdfcdfe01d_5fdc3e9c06e59d2	injection	0x41add8/0x41e700	RemoveDylibs	0xe52438,0xe5256b
+68faa0bdfcdfe01d_8101e22725f68af	injection	0x41add8/0x41e700	AddedDylibs (load cmds vs fused)	0xe523f9,0xe524d5
+68faa0bdfcdfe01d_8625441b2a7e85b	injection	0x41add8	RemovedDylibsHashes	0xe52514
+718c00ca96c82881	efs	0x3d21a8 <- 0x3d2dd4/0x3d6144/0x3d6234	EFS file tracking noSecret action (hyp.)	0xe4a6a7
+792e6e77d89a8f2b_09d6fcb0477d7f7	internal	see refs	internal error / fatal-kill code	0xe469a6,0xe4885c,0xe4887d
+792e6e77d89a8f2b_0be6ae452d6277d	internal	see refs	internal error / fatal-kill code	0xe46943,0xe4771b,0xe47f6c,0xe4801a,0xe48931,0xe48952,0xe49e77,0xe49ed4,0xe4a01a,0xe4a3f9,0xe4a665,0xe51684,0xe516ee,0xe51842,0xe51d46,0xe56ec4,0xe59628,0xe596cd,0xe59ac8,0xe5a156,0xe5b76f,0xe665c5,0xe67269,0xe6785f,0xe67cbc,0xe69467,0xe6987b,0xe69c68,0xe69fe2
+792e6e77d89a8f2b_12ba4ac73799437	internal	see refs	internal error / fatal-kill code	0xe69731,0xe69773,0xe697b5,0xe697d6,0xe697f7
+792e6e77d89a8f2b_146e89586c0d1c2	internal	see refs	internal error / fatal-kill code	0xe4866b,0xe4868c
+792e6e77d89a8f2b_1ad2dcee992ce88	internal	see refs	internal error / fatal-kill code	0xe483fa,0xe48508,0xe48529
+792e6e77d89a8f2b_319c221770a62c5	internal	see refs	internal error / fatal-kill code	0xe476a8,0xe47a7a,0xe47c97,0xe4a117,0xe5688a,0xe6970b
+792e6e77d89a8f2b_31d4bc66eb94e69	internal	see refs	internal error / fatal-kill code	0xe48b22,0xe48b43
+792e6e77d89a8f2b_358281609af8b83	internal	see refs	internal error / fatal-kill code	0xe475cd,0xe475f7,0xe47642,0xe479c9,0xe47a35,0xe47bfe,0xe47c28,0xe48a94,0xe48ab5,0xe4a0d2,0xe5681b,0xe696c6
+792e6e77d89a8f2b_3a202a848cd99fe	internal	see refs	internal error / fatal-kill code	0xe48787,0xe487a8
+792e6e77d89a8f2b_504b748eae7ae73	internal	see refs	internal error / fatal-kill code	0xe4843c,0xe4849f,0xe48596,0xe485b7
+792e6e77d89a8f2b_56506cfc0944547	internal	see refs	internal error / fatal-kill code	0xe48116,0xe48bb0,0xe48bd1
+792e6e77d89a8f2b_5bacb8f215856ad	internal	see refs	internal error / fatal-kill code	0xe69818
+792e6e77d89a8f2b_5bba5d2286c1801	internal	see refs	internal error / fatal-kill code	0xe476d9,0xe4839d,0xe483be,0xe486b2,0xe486d3
+792e6e77d89a8f2b_5cee888abc8f960	internal	see refs	internal error / fatal-kill code	0xe4845d,0xe484c0,0xe485dd,0xe485fe
+792e6e77d89a8f2b_5e1fb04c241b9ef	internal	see refs	internal error / fatal-kill code	0xe4847e,0xe48624,0xe48645
+792e6e77d89a8f2b_71db038f662c49b	internal	see refs	internal error / fatal-kill code	0xe47618,0xe47663,0xe476fa,0xe479ea,0xe47a0b,0xe48a06,0xe48a27,0xe5966a,0xe5968b,0xe596ac,0xe59758,0xe59779,0xe5979a,0xe597bb,0xe597dc,0xe597fd,0xe5981e,0xe59a23,0xe59a44,0xe59a65,0xe59a86,0xe59aa7,0xe59b0a,0xe59c1f,0xe59c4e,0xe59c6f,0xe59c90,0xe59cb1,0xe59cd2,0xe59cf3,0xe5a063,0xe5a095,0xe5a0b6,0xe5a198,0xe5a24c,0xe5a554,0xe5a6c7
+792e6e77d89a8f2b_7d949bfe8caf35c	internal	see refs	internal error / fatal-kill code	0xe46672,0xe48bf7,0xe48c18
+792e6e77d89a8f2b_8326cba5b911cce	internal	see refs	internal error / fatal-kill code	0xe47c52,0xe48adb,0xe48afc,0xe56845
+792e6e77d89a8f2b_87f5d6f52ca77a7	internal	see refs	internal error / fatal-kill code	0xe46985,0xe488a3,0xe488c4
+792e6e77d89a8f2b_8a2a159555e3818	internal	see refs	internal error / fatal-kill code	0xe69839
+792e6e77d89a8f2b_94401f4ec914e60	internal	see refs	internal error / fatal-kill code	0xe69752
+792e6e77d89a8f2b_9799c8356ce5084	internal	see refs	internal error / fatal-kill code	0xe487ce,0xe487ef,0xe567d0
+792e6e77d89a8f2b_aeef61536be15ef	internal	see refs	internal error / fatal-kill code	0xe489bf,0xe489e0,0xe56e1f,0xe56e40,0xe56f2c,0xe56f4d
+792e6e77d89a8f2b_afde6f032dbfedc	internal	see refs	internal error / fatal-kill code	0xe48815,0xe48836,0xe567f1
+792e6e77d89a8f2b_b5922f4d8082e7a	internal	see refs	internal error / fatal-kill code	0xe46964,0xe4773c,0xe47f8d,0xe4803b,0xe488ea,0xe4890b,0xe49e98,0xe49ef5,0xe4a03b,0xe4a41a,0xe4a686,0xe516a5,0xe5170f,0xe51863,0xe51d67,0xe56ee5,0xe59649,0xe596ee,0xe59ae9,0xe5a177,0xe5b790,0xe665e6,0xe6728a,0xe67880,0xe67cdd,0xe69488,0xe6989c,0xe69c89,0xe6a003
+792e6e77d89a8f2b_ba81535f337dd3d	internal	see refs	internal error / fatal-kill code	0xe48a4d,0xe48a6e
+792e6e77d89a8f2b_bc216722b29a7d7	internal	see refs	internal error / fatal-kill code	0xe69794
+792e6e77d89a8f2b_c6f0a9749c1472e	internal	see refs	internal error / fatal-kill code	0xe48740,0xe48761
+792e6e77d89a8f2b_d1ef82bca3adf1b	internal	see refs	internal error / fatal-kill code	0xe5134a,0xe5136b,0xe513ad,0xe5141b,0xe5143c,0xe5147e,0xe52793,0xe527b4,0xe527f6,0xe52d95,0xe52db6,0xe52df8,0xe531e8,0xe53209,0xe5324b,0xe5349e,0xe534bf,0xe53501,0xe5365c,0xe5367d,0xe536bf,0xe53878,0xe53899,0xe538db,0xe538fc,0xe5391d,0xe5395f,0xe53df0,0xe53e11,0xe53e53,0xe53e74,0xe53e95,0xe53ed7,0xe55bf2,0xe55c13,0xe55c55,0xe565de,0xe565ff,0xe56641,0xe56fa6,0xe56fc7,0xe57009,0xe57063,0xe57084,0xe570c6,0xe57216,0xe57237,0xe57279,0xe57386,0xe573a7,0xe573e9,0xe579f7,0xe57a18,0xe57a5a,0xe5a26d,0xe5a28e,0xe5a2d0,0xe667e6,0xe66807,0xe66849,0xe6686a,0xe6688b,0xe668cd,0xe668ee,0xe6690f,0xe66951,0xe66972,0xe66993,0xe669d5,0xe669f6,0xe66a17,0xe66a59,0xe66b0d,0xe66b2e,0xe66b70,0xe6717b,0xe6719c,0xe671de,0xe68c53,0xe68c74,0xe68cb6,0xe693c2,0xe693e3,0xe69425,0xe69639,0xe6965a,0xe6969c,0xe6a0b5,0xe6a0d6,0xe6a118
+792e6e77d89a8f2b_d7fbd5d89737329	internal	see refs	internal error / fatal-kill code	0xe47684,0xe47a56,0xe47c73,0xe47e43,0xe47e64,0xe47e85,0xe47ea6,0xe47ec7,0xe47ee8,0xe47f09,0xe47f2a,0xe47f4b,0xe47fae,0xe47fe4,0xe48978,0xe48999,0xe4a0f3,0xe56866,0xe56d17,0xe56d38,0xe56d59,0xe56d7a,0xe56d9b,0xe56dbc,0xe56ddd,0xe56dfe,0xe56e61,0xe56e82,0xe56ea3,0xe56f06,0xe6808f,0xe688b0,0xe688d1,0xe688f2,0xe69446,0xe696e7
+792e6e77d89a8f2b_e695b5f175e46b3	internal	see refs	internal error / fatal-kill code	0xe6985a
+792e6e77d89a8f2b_ebc09be57ebbfb5	internal	see refs	internal error / fatal-kill code	0xe4841b,0xe4854f,0xe48570
+792e6e77d89a8f2b_edfaeaf1904034b	internal	see refs	internal error / fatal-kill code	0xe48b69,0xe48b8a
+792e6e77d89a8f2b_fce77279dedb5cb	internal	see refs	internal error / fatal-kill code	0xe486f9,0xe4871a
+79a592ddc6015adf	jb/hook	0x4ae798 <- 0x4ac6cc	port sweep (bare id)	0xe57052
+893af61b482f0fdb	device	0x53e63c	ImmutableDeviceID vs previousImmutableDeviceID	0xe5a0d7
+8bbc13ee4eb62e97	crypto	0x3610b8	external encryption key expired	0xe47d2e
+8fcedd9e3039fc03	virt	0x4b6570 <- 0x4b4fc8	Corellium: /System/Library/LaunchDaemons/com.apple.corelliumd.plist	0xe57205
+8ff36bfd928515f5_87f9979eb7648b4	jb	0x4e3ab0	RootHide mt/bt	0xe578ec
+8ff36bfd928515f5_eb14efac3089875	jb	0x4e3ab0	RootHide mt/bt	0xe57884
+9b181374fd2d1159	debug	0x3fea04	active anti-debugging family id	0xe512ad
+9b181374fd2d1159_ce481fb4e4ef4ce	debug	0x3fea04	active anti-debugging: exception-port owner check (mach_port_type) / kill ports / lldb spam	0xe512be
+9d89423e2abd318e_200d74a4bf5f23d	jb	0x465c14	bootstrap_look_up cy:com.saurik.substrated	0xe53d8c
+9d89423e2abd318e_45a0ef9ceb41872	jb	0x5b8b58 <- 0x5b885c	jbroot prefix + jailbreak_bypass_jbroot_file_paths	0xe66ae5
+9d89423e2abd318e_4bbfe6a21acb632	jb-bypass	0x5aa60c	JailbreakBypassHistory jbPersistInfo	0xe66364,0xe6639a
+9d89423e2abd318e_4e2ae000d8e5a6d	jb-bypass	0x5a747c/0x5a81ac	bypass files/modules data	0xe66128,0xe661a4
+9d89423e2abd318e_4f16f3752ef2aae	jb	0x5b6634	Dopamine jbserver XPC root-path	0xe66a95
+9d89423e2abd318e_5217ef2fac590ad	jb	0x5a914c	bootstrap_look_up("cy:") reason 700000	0xe66225
+9d89423e2abd318e_5a7f4f571eb8cb6	jb-bypass	0x5a747c	jailbreak_bypass_file_paths	0xe66159
+9d89423e2abd318e_5b6b2bd8f92c51e	jb-bypass	0x5a81ac	jailbreak_bypass_(substring_)module_paths	0xe661f4
+9d89423e2abd318e_7b5426b5089ae3d	jb	0x5a9e58	raw bind 0.0.0.0:22 EADDRINUSE (SSH)	0xe6624d
+9d89423e2abd318e_7ddd151c57e2366	jb	0x465c14	seatbelt special port + raw MIG	0xe53dbe
+9d89423e2abd318e_b59486668b28110	jb	0x4e3ab0	roothide/dev-mode	0xe578c4
+9d89423e2abd318e_d1003e2cff2aa35	jb/hook	0x4ae504 <- 0x4ac6cc	port sweep bind/connect (marriot: DetectBootstrapJBTest)	0xe5702a
+9d89423e2abd318e_e09c266404c9ad5	jb	0x5aa19c	RWX vm_protect test	0xe66275
+9d89423e2abd318e_f57c8b779319016	jb	0x4e3ab0	roothide/dev-mode	0xe57844
+a2b88e464958a591	jb	0x465c14	substrated lookup (bare id)	0xe53dad
+a36234bb73fe76fb_3514e025ea4e489	time	0x4f150c <- 0x4f04c0	time manipulation + true* location/timezone context	0xe57b5a
+a36234bb73fe76fb_3c457a70a42e244	time	0x4f128c <- 0x4f04c0	gettimeofday sec/usec went back	0xe57b34
+a36234bb73fe76fb_47771af789e95e6	time	0x4f1008 <- 0x4ef9c8	wall clock vs uptime delta	0xe57acc
+ac8a61195cf072c9	env	0x415104	location authorization status (GRANTED/DENIED/NOT_REQUESTED/ERROR)	0xe518fd
+b58b5a38c8aebba6_05e4607fc567899	mac	0x42e38c, 0x43340c	mainBundlePath /Users / PlayCover	0xe5295a,0xe5297b,0xe52b80
+b58b5a38c8aebba6_09de0740271fffe	mac	0x42e38c, 0x43340c	mainBundlePath /Users / PlayCover	0xe528e2,0xe52903,0xe52b58
+b58b5a38c8aebba6_51ee7dfde6aae09	mac	0x42e38c, 0x434ff0	mainExecutablePath / isiOSAppOnMac	0xe52a4e,0xe52a6f,0xe52bd3
+b58b5a38c8aebba6_d503dbdd57fe3cf	mac	0x42e38c, 0x434ff0	mainExecutablePath / isiOSAppOnMac	0xe529d2,0xe529f3,0xe52bab
+b58b5a38c8aebba6_d7d8414d76615d7	mac	0x42e38c, 0x4322c8	PlayCover/PlayTool swizzle of NSProcessInfo isiOSAppOnMac etc (dladdr of IMP)	0xe52847,0xe52868,0xe52ad3
+bbd82adb95281542_39d498aaeea12b2	swizzle	0x46eab0	swizzled methods	0xe5437b
+bbd82adb95281542_41b56e78a1669b2	swizzle	0x474b48,0x4757e4,0x475dc4,0x476924,0x476e60,0x4773e0	swizzle config tampered	0xe54498
+bd63e6d74c0833fc	frida	0x449064	Frida status (Frida / notDetected) metadata id	0xe53274
+bd63e6d74c0833fc_0e18fbaf5b299b6	frida	0x4473c4 <- 0x447138	frida ports: 127.0.0.1 WebSocket handshake GET /ws -> 101	0xe5317c
+bd63e6d74c0833fc_3677b6fff9324ab	frida	0x445b1c <- 0x4411a0	memory regions: *frida*.dylib / *frida-server* / anonymous exec region with tag	0xe530b2
+bd63e6d74c0833fc_48215c9c48d2e9e	frida	0x43c8b0 <- 0x43ae5c	Frida thread names (task_threads + pthread_getname_np)	0xe53000
+bd63e6d74c0833fc_7314511e0d4376f	frida	0x446db8 <- 0x445f24	frida files in /Library/Caches:/tmp:/usr/lib/frida:/private/var/mobile/Containers/Data/Application	0xe53146
+c24224b5575a50ca	device	0x53e63c	ImmutableDeviceID vs previousImmutableDeviceID	0xe5a102
+d245fc480314fc94	signature	0xb8d5e0,0xb91340	signature / min-OS	0xe68e47,0xe68e9d,0xe68ecf,0xe68f0a,0xe68faf,0xe68fe4,0xe69036
+d245fc480314fc94_20223852b7c7dac	signature	0xb94cbc	provisioning UUID	0xe69215
+d245fc480314fc94_3d08e504945fcad	signature	0xb94cbc	provisioning UUID	0xe69168
+d245fc480314fc94_4618c9ce3b7675c	signature	0xb8d5e0	application-identifier mismatch	0xe690ec
+d5834ebadb8ce172	mbd	0xb88888	MobileBotDefense waf_reject_http_status_code	0xe6894c
+dbf40d1c4fbf5e2d_22a107ad70d4eeb	tamper	0x348e9c	svc #0x80 stub check {symbol,reason,addrHex}	0xe477ee
+dbf40d1c4fbf5e2d_82018789c0a3a2e	integrity	0x420984	__TEXT,__text checksum AppChecksumError	0xe52647
+dbf40d1c4fbf5e2d_9d0e3e524dbf839	integrity	0x420984	__TEXT,__text checksum AppChecksumError	0xe525b4
+dbf40d1c4fbf5e2d_9f9a8201518ea97	integrity	0x42ae10	__secstring / modifiedSelectorsNamesChunk	0xe5272b
+dbf40d1c4fbf5e2d_af32354ba9ec7fe	integrity	0x420984	__TEXT,__text checksum AppChecksumError	0xe5260e
+dbf40d1c4fbf5e2d_d99970598856f4e	integrity	0x42aaa8	selrefs_checksums / __objc_methdefs	0xe526f2
+e234b7eee9f35a3b	injection	0xbb9de4	thread-injection bare id	0xe6a139
+e844b79d1f6483df	mbd	0xb8b864 <- 0xb8b76c (task 0xb8975c)	MobileBotDefense map update (UpdateMBDMap) hyp.	0xe68de5
+eb5f540f99f4613a	frida	0x44a134, 0x454250	Frida attach detected (hyp.)	0xe53403,0xe53414,0xe536e0,0xe536f1
+ecc9dac88c78306c_9c1374e9609d1be	injection	0xbb9de4	task_info(TASK_EXTMOD_INFO): task_for_pid/thread_create/thread_set_state counts	0xe6a1a0
+ed9d0e2eaae14a4bba0f853a071cd8d2	not-event	0x3ce3f8,0x3cf90c,0x3d0750	persistency key (not an event)	0xe4a52d,0xe4a57e,0xe4a5f3,0xe4a624
+f4054dc65ca9c50b_26ea3a4d2d56c4d	fp-manip	0x54c7fc	ObjC swizzle of signal APIs	0xe5a700
+f4054dc65ca9c50b_54a62d3939402bc	fp-manip	0x54c7fc	ObjC swizzle of signal APIs	0xe5a8fb
+f4054dc65ca9c50b_6616b6d52b3d51b	fp-manip	0x54b230	same, 2nd API group	0xe5a627
+f4054dc65ca9c50b_e2d2baf8def9b69	fp-manip	0x54b230	auth/accessibility API IMP owner (dladdr/mach_vm_region) PotentialThreatMethod/PotentialAttackerLibrary	0xe5a587

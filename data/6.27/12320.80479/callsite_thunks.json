@@ -1,0 +1,15 @@
+{
+ "resolver": "0xb5ebf8",
+ "blob": "0xd464f0",
+ "key": "0d98d16ec30a4155268263cdddc7ce068c1f726bb061ad9b89bc41dbbfa31848",
+ "iv": "73a9f7d7d43f53c1930cfe12ba5766e0",
+ "table": "0xd064f0",
+ "thunk_count": 65535,
+ "names": {
+  "_objc_release": 65531,
+  "_objc_autoreleasePoolPop": 1,
+  "_objc_autoreleasePoolPush": 1,
+  "_objc_autoreleaseReturnValue": 1,
+  "_objc_retainAutoreleasedReturnValue": 1
+ }
+}

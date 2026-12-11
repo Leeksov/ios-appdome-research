@@ -1,0 +1,61 @@
+detection	6.26.10882 (marriot)	6.27.1 (8ballpool)	6.27.12320 (oxide)	event family
+exception ports foreign receiver	present 0x32DCE8(dlsym)+0x32DA80; 0x30B510 (active module)	present 0x378784	present 0x438928	3850ed69_9a79
+P_TRACED/getppid/isatty loop	present 0x330968	present 0x379EF8	present 0x43A0B0	3850ed69_197d
+ptrace(PT_DENY_ATTACH)	present (BL @0x33117C)	present 0x37A760	present 0x43A61C	-
+get-task-allow	present 0x32D694	present 0x37A464	present 0x43A638	12f07a24
+HW breakpoint/watchpoint watchdog	ABSENT	present 0x2D9038	present 0x3748A4	6023e37a
+thread_get_state/task_threads prologue check	ABSENT	present 0x311E74	present	6023e37a
+active anti-debug (kill exc ports, lldb spam, signal, brk crash, hide symbols)	present 0x300DD8/0x302810/0x309DF0 (ActiveAntiDebugging)	ABSENT	present 0x3FEA04	9b181374
+BRK instruction scan	present 0x3B9110	ABSENT	present 0x4B4D48	51effd06
+libsystem_kernel svc#0x80 stub check	present 0x1E961C	present 0x2E60B8	present 0x348E9C	dbf40d1c_22a1 / 048f9d9a
+mach exception server (task_swap_exception_ports)	present 0x22F180 (init ph.8 0x22EFD4)	present, not started	present 0x34B684	-
+root-check bitmask	present, single event + reason string (0x511040..0x514D08 -> 0xA0A1A0)	present, 11 sub-IDs	present, 11 sub-IDs	68e8d877
+/private/test_no2.txt write	NSFileManager (0x511040)	raw fd	NSFileManager	68e8d877
+JB env scan	DYLD_INSERT_LIBRARIES only	+JB_ROOT_PATH,JB_PINFO_FLAGS,JB_TWEAKLOADER_PATH,JB_SANDBOX_EXTENSIONS	same as 6.27.1	68e8d877
+bootstrap cy: lookup	present 0x50C118 (JailBreakLookup)	present	present	9d89_5217
+substrated / seatbelt port probe	present 0x3614E4/0x36021C	present	present	9d89_7ddd,_200d, 30eb28f2, a2b88e46
+SSH bind :22	present 0x50D308 (JailBreakSSH)	present	present	9d89_7b54
+RWX vm_protect probe	present 0x50D6EC	present	present	9d89_e09c
+JB bypass files	present 0x50A9CC	present	present	9d89_5a7f/_4e2a
+JB bypass modules	present 0x50B480	present	present	9d89_5b6b/_4e2a
+port sweep 1001-65535	present 0x3B7528 (DetectBootstrapJBTest)	present	present	9d89_d100, 79a592dd
+Dopamine jbserver XPC	ABSENT	present	present	9d89_4f16
+jbroot prefix paths	ABSENT	present	present	9d89_45a0
+JailbreakBypassHistory	ABSENT	present	present	9d89_4bbf
+RootHide mtime/boot heuristic + dev-mode	ABSENT	present	present	8ff36bfd, 9d89_b594/_f57c
+hook-framework signatures	present 0x3C4808/0x3C54E8 (+exported hook symbol names 0x3EED8C)	present	present	2b2c98ca, f675b33d (6.26 only)
+dyld shared cache disk vs memory	present 0x3D5834/0x3E24F4/0x3D24FC	present	present	62fb2dfe
+Frida threads/regions/files/ports+WebSocket	present 0x336A9C/0x33EFA4/0x348104/0x349AC4/0x331584	ABSENT	present	bd63e6d7
+Frida :Dfrida:rpc memscan + spawn/attach/custom status	present 0x34A680, bus95/97/98	ABSENT	present	eb5f540f,14730750,60444f01
+Frida socket peers (getpeereid)	present 0x3542E8	ABSENT	present	(status bus)
+injected threads (code whitelist / start outside images)	present 0x35BAC8/0x35B414 (+guard 0x357AE0 _8300)	ABSENT	present (no _8300)	5d0c5b35
+TASK_EXTMOD_INFO shellcode	present 0xA342E8 (AntiShellcode)	ABSENT	present	ecc9dac8, e234b7ee
+ObjC swizzling (App/All/Custom)	present 0x362984/0x365594 + cfg 0x369A2C..	present	present	bbd82adb, 395ac302
+selrefs checksum	present 0x315790	present	present	dbf40d1c_d999
+__text checksum	present 0x326BFC	present	present	dbf40d1c_af32/_9d0e/_8201
+modifiedSelectorsNamesChunk	string only, no ID	present	present	dbf40d1c_9f9a
+dylib/rpath load commands	present 0x3248D4/0x321B80/0x31E028, family-only ID	present, 4 sub-IDs	present, 4 sub-IDs	68faa0bd
+post-fuse file/Info.plist/__text integrity	present AssetsVerify 0x3742B0..0x37E520	ABSENT	present (+_7b63)	198dd701
+signature/provisioning/min-OS	ABSENT	present	present	d245fc48, 23f1d705
+anti-memory-dump	ABSENT	ABSENT	present	4356840f
+exit-survival	ABSENT	present	present	1229571518
+Apple-internal trusted env	present 0x3FB4C8	present	ABSENT	03bff1ac
+Mac/PlayCover, Corellium, time manipulation, fingerprint manipulation, ImmutableDeviceID change	ABSENT	ABSENT	present	b58b5a38,8fcedd9e,117ceecb,a36234bb,f4054dc6,34d84cc6,893af61b,c24224b5
+deviceAttributes integrity	ABSENT	present	present	083810089
+fingerprint event	present 0x43C45C (bus 87/88)	present	present	43aae83c
+location permission	present 0x30E588	present	present	ac8a6119
+proxy detection (system proxy, per-domain malicious proxy)	present 0xA18A14/0xA167F4/0xA14EB4/0xA180A4	ABSENT	ABSENT	f73a398b
+HTTP CONNECT parse failure	present 0x270CCC	ABSENT	ABSENT	ed835055
+non-HTTPS connection	present 0xA0FFD0/0xA0CBD0	ABSENT	ABSENT	92da239b
+TLS 1.2 enforcement	present 0xA0C634	ABSENT	ABSENT	bfb78557
+cipher policy (cipher_list.txt / cipher_spec_whitelist)	present 0xA0E850	ABSENT	ABSENT	2d904310
+certificate validator / pinning (SecTrust + OpenSSL chain, leaf/public-key pin, min RSA/EC/SHA2)	present 0x3AA5B8..0x3B1EBC, 0x3A771C, 0x1E43F8	ABSENT (only OpenSSL anchor pinning of analytics)	ABSENT (keys only)	423e6624, a1d973a7, 572770db, a8648a5d, be4f45fa, 1412db23, aa53df3c
+MBD pin-to-host + TLS/cipher for MBD hosts	present 0x3A771C/0xA377E0/0xA393A4/0x9E7100	ABSENT	ABSENT	6f10050e
+MBD lifecycle/WAF/map	present 0x9F0470/0xA0184C/0x9FEA90/0xA021F4/0x9DFE30	ABSENT	present 0xB88888 (WAF), 0xB80A78 (rate limit), 0xB8B864 (heartbeat, task 26 0xB8975C)	9bab4948,6f0275fe,d5834eba,e844b79d,47e4b4e9
+MBD header injection (RSA-encrypted headers, clean/bad key pair, signed message) + task guard	present 0x9ED698/0x9E96EC (clear names, hard-wired signed message)	ABSENT	present 0xB87CE8->0xB7A008, key choice 0xB74AB4, guard 0xB8975C	792e6e77_d1ef82bc (guard)
+encrypted NSUserDefaults (EUD) + Settings.bundle exclusion	present 0x490298/0x490688/0x491A70	ABSENT	ABSENT	9a8494db, 35b9a1e3
+EFS encrypted file accessed (only if external key enabled, bs bit 0x2: clear in both -> cannot fire)	present 0x2BD570	ABSENT	present 0x3D21A8 (EFS hooks)	718c00ca
+external key expiry	present 0x1CFA7C	present	present	8bbc13ee
+install / upgrade	present 0x198F70/0x28459C	present	present	47ef7b2f, 46069340
+Secure Enclave key (SecKey)	present 0x18D7AC/0x18D318 (no event)	ABSENT	ABSENT	-
+Swift URLSession async / Foundation file I/O hooks	present 0x4FDB1C/0x475A30 via 0x503930	ABSENT	ABSENT	-

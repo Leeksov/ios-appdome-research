@@ -1,143 +1,113 @@
-# Appdome SDK Protection — Full Reverse Engineering
+# Appdome iOS runtime (libloader) — reverse-engineering notes
 
-Full reverse engineering of Appdome SDK v5.26.9654.71427 protection on iOS ARM64 Mach-O binaries (libloader).
+Static reverse engineering of `libloader`, the arm64 dylib that Appdome injects into protected iOS
+apps, across versions **5.26 → 6.26 → 6.27**. The repository documents how the runtime boots, how its
+obfuscation layers work and how to remove them, every detection mechanism found in three 6.26 / 6.27
+builds with addresses and event IDs, the encrypted per-app configuration that drives them, and the
+feature modules built on top (encrypted storage, Mobile Bot Defense, event scoring). Claims are backed
+by addresses, emulation or decryption of the shipped data; inferences are marked as hypotheses.
 
-## Structure
+## Key findings
+
+- **All string layers share one key.** Inline strings, selectors and CFStrings are AES-256-CTR keyed
+  by the first 32 code bytes of the last `__mod_init_func` entry, so a breakpoint on that function
+  corrupts every string ([crypto-keys §1](docs/features/crypto-keys-6.27.md#1-string-selector-and-cfstring-encryption-aes-256-ctr)).
+- **Configuration is fused, encrypted and code-bound.** Detection lists, thresholds, reactions and
+  integrity references live in `0x10FF1CE1` containers; key type 8 is an MD5 over the main
+  executable's and libloader's code, so patching either makes the config undecryptable
+  ([fused-config](docs/features/fused-config.md)).
+- **Reactions are local and descriptor-driven** in 6.26.10882 / 6.27. The kill path is
+  `syslog("mka")` + `exit(-1)` through a hardened wrapper, suppressed only on an Apple-internal
+  "trusted environment" ([events-6.27 §3](docs/architecture/events-6.27.md#3-reactions)).
+- **The app cannot run without libloader.** Its imports are redirected into libloader exports and its
+  GOT is patched at init from fused binding files ([app-side §2](docs/architecture/app-side.md#2-import-redirection)).
+- **Detection coverage depends on the app's profile, not the version.** 8ballpool 6.27.1 lacks the
+  Frida, active anti-debug, post-fuse integrity and network modules that oxide 6.27.12320 and Marriott
+  6.26.10882 have ([detection matrix §7](docs/detections/detection-matrix.md#7-presence-summary)).
+- **Integrity references are plain hashes.** `AntampAppTextHash`, the load-command sets and
+  `selrefs_checksums` are reproduced exactly; FairPlay-decrypted builds pass them
+  ([integrity §1](docs/detections/integrity-6.27.md#1-main-executable-checks-component-10-anti-tamper)).
+- **CFF can be removed at binary level with verification.** The unflattener rewrites 1 383 / 3 505 /
+  4 203 functions (6.26.10882 / 6.27.1 / 6.27.12320), each checked against the original by
+  differential emulation ([cff](docs/obfuscation/cff.md)).
+
+## Versions at a glance
+
+| | 5.26 | 6.26 | 6.27 |
+|---|---|---|---|
+| Builds analysed | 9654.71427 | 1.75068, 10882.75861, 11471.78009 | 1.80302, 12320.80479 |
+| Sample apps (bundle ID, app version) | Oxide `com.catsbit.oxidesurvivalisland`, version unknown | 10882: Marriott Bonvoy `com.marriott.iphoneprod` 10.116.0 (2599) | 1.80302: 8 Ball Pool `com.miniclip.8ballpoolmult` 56.36.1 (5385) · 12320: Oxide `com.catsbit.oxidesurvivalisland` 1.22.1239 (1239) |
+| Language | ObjC / C++ | + Swift (14 `libswift*` deps) | no Swift |
+| Crypto library | CommonCrypto / Security | Security (`SecTrust`, `SecKey`) | OpenSSL 3.5, statically linked (ML-KEM groups) |
+| Import names | AES-256-CBC blob | XOR-32 table in `__ASSETS` | same XOR-32 scheme, same key |
+| Inline strings | custom AES (emulated) | AES-256-CTR, key = `InitFunc_2` code | AES-256-CTR, key = `InitFunc_1` code |
+| Fused config | rulebase (RSA / KDF chain) | `0x10FF1CE1`, AES-256-CTR, scrambled BSON | same |
+| `__DATA` pool | — | — | XOR-32, key bound to `InitFunc_1` code |
+| CFF functions | ~1 000 | ~820 (1 384 after splitting merged ranges) | ~3 500 (6.27.1) / ~4 200 (6.27.12320) |
+| Import-redirection trampolines | main import path | 65 535 (Marriott main executable uses 4 307) | 6.27.1: none · 6.27.12320: 65 535 (oxide uses 5) |
+| Event IDs | `<32 hex>` | `<32 hex>_<32 hex>` | truncated `<16 hex>_<15 hex>` |
+| Reactions | server-side (Threat Scope) | local descriptors; proxy / SSL / pinning modules | local descriptors; no network-protection modules |
+
+Per-version documents and the corrections to older notes: [docs/versions](docs/versions/README.md).
+Sample hashes: [samples.md](samples.md).
+
+## Repository map
 
 ```
+├── README.md            this page
+├── samples.md           sample registry (LIBLOADER_VERSION, size, SHA-256, bundle ID, app version)
+├── CHANGELOG.md         research history
 ├── docs/
-│   ├── 01_overview.md                  # Architecture overview
-│   ├── 02_imports.md                   # Import encryption (AES-256-CBC)
-│   ├── 03_antidebug.md                 # Anti-debug (sysctl, kill_debugger, crypto-traps)
-│   ├── 04_dyld_checks.md              # DYLD checks, dladdr (9242), getenv (155)
-│   ├── 05_strings.md                   # 588 strings decrypted (Unicorn Engine)
-│   ├── 06_secure_enclave.md            # Hardware attestation (ECDSA P-256 SEP)
-│   ├── 07_network.md                   # SSL pinning, hook detection, STM
-│   ├── 08_events.md                    # Event reporting
-│   ├── 09_objc_classes.md              # Obfuscated ObjC classes
-│   ├── 10_libloader_v6_26_1.md         # libloader version diff
-│   ├── 11_diff_ayugram_oxide.md        # OXIDE binary diff
-│   ├── 12_unity_metadata_encryption.md # Unity IL2CPP metadata encryption (EFS)
-│   ├── 13_threat_scope.md              # Threat Scope dynamic enforcement
-│   ├── 14_runtime_killswitch.md        # Runtime killswitch (sub_4012A4 gate)
-│   ├── 15_anti_frida_ssl_init.md       # Anti-Frida, SSL, InitFunc_1 modules
-│   ├── 16_efs_key_derivation_workflow.md
-│   ├── 17_libloader_v6_26_diff.md      # v5.26→v6.26 comprehensive diff
-│   ├── 18_v6_26_security_functions.md   # v6.26 SecKey, biometric, anti-debug map
-│   └── 19_v6_26_kdf_chain.md            # v6.26 KDF chain (seed→RSA→AES key)
-├── scripts/
-│   ├── cff_deflat.py                   # CFF deflattener (IDA microcode optblock_t)
-│   ├── deobfuscate_cff.py              # CFF reading aid (ctree, DOT export)
-│   ├── appdome_import_decryptor.py     # AES-256-CBC import decryptor
-│   ├── appdome_extract_keys.py         # Auto AES key extractor (signature scan)
-│   ├── appdome_unicorn_decrypt.py      # Unicorn ARM64: decrypt all 588 strings
-│   ├── ida_dump_encrypted_strings.py   # IDA script: dump encrypted string addrs
-│   ├── efs_key_extract.py              # Chomper-based EFS key extraction
-│   ├── efs_direct_decrypt.py           # Direct TLV parser approach
-│   ├── decrypt_flag_names.py           # Threat Scope flag name decryptor
-│   ├── decrypt_pool2.py               # Secondary string pool decryptor
-│   └── appdome_v6_import_decrypt.py   # v6.26 XOR-32 import decryptor
-├── data/
-│   ├── decrypted_strings.json          # 588 decrypted strings with addresses
-│   ├── decrypted_strings_pool2.json    # Secondary string pool
-│   ├── cff_functions.json              # 1039 CFF-obfuscated functions catalog
-│   ├── flag_names.json                 # Threat Scope flag names
-│   ├── flag_names_full.json            # Full flag name mapping
-│   ├── Appdome_imports.txt            # 570 resolved import symbols (v5.26)
-│   └── v6.26_imports.txt              # 488 decrypted imports (v6.26, XOR-32)
-├── .gitignore
-└── README.md
+│   ├── glossary.md      terminology used throughout
+│   ├── versions/        per-version maps and deltas; corrections to legacy notes
+│   ├── obfuscation/     layer matrix, imports, strings, CFF unflattening, results
+│   ├── architecture/    boot and init phases, events, network, app-side changes, ObjC surface
+│   ├── detections/      detection matrix; jailbreak, anti-debug, anti-hook / Frida, integrity, environment
+│   └── features/        fused config, keys, EFS / EUD, Mobile Bot Defense, scheduling, Unity, KDF
+├── tools/
+│   ├── appdome/         adtool: deobfuscation and decoding CLI for 6.2x
+│   └── legacy/          5.26 / 6.26 scripts
+└── data/                decoded outputs per build (see data/README.md)
 ```
 
-## CFF Deflattener
+Each `docs/` folder has a `README.md` index. Data files and their schemas: [data/README.md](data/README.md).
 
-`scripts/cff_deflat.py` — IDA Hex-Rays microcode optimizer that removes OLLVM/Hikari-style Control Flow Flattening.
+## Reading order
 
-- Works as `optblock_t` callback at `MMAT_LOCOPT` maturity
-- 89% effective coverage (829/917 deflattable functions), 0 regressions
-- Handles 200+ state monsters with binary-search dispatchers
-- Recursive dispatcher tree walker with range narrowing
-- Forward dataflow + micro-emulator for state resolution
+1. [docs/versions/6.27.md](docs/versions/6.27.md) — what libloader 6.27 is, its boot sequence and obfuscation layers.
+2. [docs/architecture/boot-and-modules-6.27.md](docs/architecture/boot-and-modules-6.27.md) — init phases, components, fusion blocks.
+3. [docs/features/fused-config.md](docs/features/fused-config.md) and [crypto-keys-6.27.md](docs/features/crypto-keys-6.27.md) — configuration and keys.
+4. [docs/architecture/events-6.27.md](docs/architecture/events-6.27.md) — from detection to reaction.
+5. [docs/detections/detection-matrix.md](docs/detections/detection-matrix.md) — every check, then the detail pages it links.
+6. [docs/obfuscation/cff.md](docs/obfuscation/cff.md) — how the CFF-free binaries were produced.
 
-```python
-# In IDA Python console:
-exec(compile(open('scripts/cff_deflat.py', encoding='utf-8').read(), 'cff_deflat.py', 'exec'))
-d = CFFDeflattener()
-d.install()
-# Now decompile any function — CFF will be automatically removed
-```
+Unfamiliar terms: [docs/glossary.md](docs/glossary.md).
 
-## Key Numbers
+## Tools
 
-| Metric | Value |
-|--------|-------|
-| Appdome SDK version | v5.26.9654.71427 |
-| CFF-obfuscated functions | **1039** (deflattener handles 89%) |
-| Encrypted imports | 573 (AES-256-CBC, key at 0xAD4A80) |
-| Decrypted symbols | 754 |
-| Encrypted strings | 588 unique — **100% decrypted** |
-| `dladdr` calls | **9242** (every ObjC method) |
-| `getenv` calls | **155** |
-| Protection modules | 11+ |
-| Swizzled ObjC methods | **53** |
-| Threat Scope event types | 30+ |
+The 6.2x tooling is a single command-line program, `python3 -m adtool <command>`, with commands
+`info`, `imports`, `pool`, `strings`, `selectors`, `config`, `efs`, `eud`, `unity-metadata`,
+`integrity`, `mbd`, `events` and `deflat`. Installation, inputs and outputs:
+[tools/appdome/README.md](tools/appdome/README.md). Inputs must be FairPlay-decrypted, thin arm64
+binaries. `tools/legacy/` keeps the 5.26 / 6.26 scripts.
 
-## Protection Directions
+## Scope and limitations
 
-| Direction | Status | Doc |
-|-----------|--------|-----|
-| Import encryption (AES-256-CBC) | Fully reversed | `02_imports` |
-| Anti-debug (sysctl, crypto-traps) | Fully reversed | `03_antidebug` |
-| DYLD integrity checks | Fully reversed | `04_dyld_checks` |
-| String encryption | 100% decrypted | `05_strings` |
-| Secure Enclave attestation | Fully reversed | `06_secure_enclave` |
-| SSL pinning / hook detection | Fully reversed | `07_network` |
-| Event reporting | Fully reversed | `08_events` |
-| ObjC class obfuscation | Mapped | `09_objc_classes` |
-| Unity metadata encryption | Key chain reversed | `12_unity_metadata` |
-| Threat Scope enforcement | Fully reversed | `13_threat_scope` |
-| Runtime killswitch | Identified | `14_runtime_killswitch` |
-| Anti-Frida / SSL / InitFunc_1 | Reversed | `15_anti_frida_ssl_init` |
-| EFS key derivation | In progress | `16_efs_key_derivation` |
-| CFF obfuscation | 89% deflattened | `cff_deflat.py` |
+- **Samples.** Three 6.26 / 6.27 builds from three App Store apps, plus older 5.26 / 6.26 builds
+  ([samples.md](samples.md)). Behaviour that depends on an app's protection profile is reported per
+  app; other apps may enable features not seen here.
+- **Method.** Static analysis (IDA / Hex-Rays on CFF-free builds), Unicorn emulation of individual
+  functions, and decryption of the shipped configuration. Nothing has been confirmed on a device yet.
+- **Legacy documents** (5.26, 6.26.11471, 6.26.1) predate the current tooling and contain claims that
+  newer analysis corrects; each carries a version note and the corrections are collected in
+  [docs/versions](docs/versions/README.md#corrections-to-legacy-notes).
+- **Open questions** are listed at the end of each document.
 
-## Quick Start
+## Legal and ethics
 
-```bash
-pip install pycryptodome unicorn
-
-# Decrypt all 573 imports:
-python scripts/appdome_import_decryptor.py /path/to/binary \
-    --key-va 0xAD4A80 --iv-va 0xB14AA0 --blob-va 0x9D4A80
-
-# Decrypt all 588 strings via Unicorn:
-python scripts/appdome_unicorn_decrypt.py /path/to/binary \
-    --json /tmp/appdome_strings_dump.json \
-    --out data/decrypted_strings.json
-
-# EFS key extraction (requires Chomper + iOS rootfs):
-python scripts/efs_key_extract.py /path/to/libloader /path/to/ios/rootfs
-```
-
-## Detection Matrix
-
-| Check | Present | Method |
-|-------|---------|--------|
-| sysctl P_TRACED | YES | Poisons AES keys |
-| _kill_debugger | YES | Inside AES-CTR crypto |
-| Exception ports | YES | Mach receive right check |
-| Secure threads | YES | Inside AES-ECB crypto |
-| DYLD image count | YES | Counts all loaded dylibs |
-| DYLD add_image callback | YES | Realtime Mach port monitor |
-| dladdr origin check | YES | 9242 calls |
-| getenv injection check | YES | 155 calls |
-| Encrypted string checks | YES | 583 encrypted jailbreak paths |
-| Secure Enclave ECDSA | YES | P-256 hardware attestation |
-| SSL pinning | YES | SecTrust + certificate chain |
-| Anti-Frida module | YES | APPDOME_ANTI_FRIDA_CUSTOM |
-| Threat Scope scoring | YES | Graduated threshold enforcement |
-| CFF obfuscation | YES | 1039 functions |
-| ptrace | NO | — |
-| csops | NO | — |
-| Apple DeviceCheck | NO | Replaced by Secure Enclave |
-| Inline SVC syscalls | NO | — |
+This is independent security research for interoperability, security assessment, defensive
+engineering and education. No protected application binaries or decrypted app content are distributed. Values extracted from
+the samples (MBD secrets and RSA public keys, application identifiers, provisioning and team IDs, app
+backend hosts, deobfuscation constants and the config, static, EFS and Unity keys) are published as
+found in the shipped binaries and configs so that the results can be reproduced. Use the material only on software you are
+authorised to analyse.
