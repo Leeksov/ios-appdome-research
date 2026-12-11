@@ -57,6 +57,8 @@ action is 3 or 4, or if its path is in the runtime list (`0x3D1F10`).
 
 ## 3. EFS file format
 
+Layout: see [structures.md#efs-file-header](../structures.md#efs-file-header), [structures.md#efs-open-file-entry](../structures.md#efs-open-file-entry).
+
 Parse `O 0x3D849C` / `0x3D86A0`, write `0x3D8954`, new header `0x3D6DD0`.
 
 | Offset | Type | Content |
@@ -175,6 +177,8 @@ protected bundle plists is fixed at build time (probably type 5, since they ship
 manager (`%s/if9rflTffx`); no EFS file layer, no `EfsNs*` hooks, no EUD.
 
 ## 6. Encrypted NSUserDefaults (EUD) — Marriott only
+
+Layout: see [structures.md#eud-store-blob](../structures.md#eud-store-blob).
 
 Oxide has no `EUD$` strings or EUD events; its `NSUserDefaults stringForKey:` hook (`0x56EA80`) belongs
 to the Unity path.

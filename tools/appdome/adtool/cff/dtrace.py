@@ -6,6 +6,7 @@ HEAP=0x40000000; RET=0x60000000
 import os
 _pv=os.environ.get('AD_POOL_VA'); _pf=os.environ.get('AD_POOL_BIN')
 data1=(int(_pv,16),open(_pf,'rb').read()) if _pv and _pf else (0,b'')
+CAVE=int(os.environ.get('CAVE','0x6d0000'),16)
 def mk(b):
     mu=b.uc(); mu.mem_map(0x7f000000-0x200000,0x200000); mu.mem_map(HEAP,0x400000); mu.mem_map(RET,0x1000); (mu.mem_write(*data1) if data1[1] else None)
     cnt=[0]
@@ -22,7 +23,7 @@ def run(b,s,e,seed):
     mu.reg_write(UC_ARM64_REG_SP,0x7f000000-0x1000); mu.reg_write(UC_ARM64_REG_LR,RET); mu.reg_write(UC_ARM64_REG_X29,0)
     T=[]; calls=[0]; jump=[None]
     def code(uc,a,sz,u):
-        if not (s<=a<e or a>=0x6d0000 or a==RET):
+        if not (s<=a<e or a>=CAVE or a==RET):
             calls[0]+=1; T.append(("CALL",a)); uc.reg_write(UC_ARM64_REG_X0, calls[0]*7); jump[0]=uc.reg_read(UC_ARM64_REG_LR); uc.emu_stop(); return
         T.append(a)
     def wr(uc,acc,a,sz,v,u):

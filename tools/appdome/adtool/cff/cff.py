@@ -22,9 +22,16 @@ SNAPFIX=os.environ.get('CFF_NOSNAP')!='1'
 ENTRY_ENV=os.environ.get('CFF_NOENTRYENV')!='1'
 JTCLEAN=os.environ.get('CFF_NOJTCLEAN')!='1'
 MULTI=os.environ.get('CFF_NOMULTI')!='1'
-MULTI_MAX=8
+MULTI_MAX=int(os.environ.get('CFF3_MULTI_MAX','16'))
+REDISP=os.environ.get('CFF3_NOREDISP')!='1'
+ROOM1=os.environ.get('CFF3_NOROOM1')!='1'
 GUARD=os.environ.get('CFF_NOGUARD')!='1'
 HEADMOV=os.environ.get('CFF_NOHEADMOV')!='1'
+X30FIX=os.environ.get('CFF_NOX30')!='1'
+CLOSED=os.environ.get('CFF3_NOCLOSED')!='1'
+SEEDV=os.environ.get('CFF3_NOSEEDV')!='1'
+XVOTE=os.environ.get('CFF3_NOXVOTE')!='1'
+MULTI_C=os.environ.get('CFF3_NOMULTIC')!='1'
 LEAVE_STOP=os.environ.get('CFF_NOLEAVE')!='1'
 KEEPFIX=os.environ.get('CFF_NOKEEPFIX')!='1'
 DBG=os.environ.get('CFF_DBG')=='1'
@@ -51,6 +58,9 @@ def enc_adr(pc,t,rd,page=False):
     return struct.pack("<I",(0x90000000 if page else 0x10000000)|((d&3)<<29)|(((d>>2)&0x7ffff)<<5)|rd)
 
 def regname(md, r): return md.reg_name(r)
+def envreg(r): return isinstance(r,int) and (r<29 or (X30FIX and r==30))
+def ucreg(r):
+    return UC_ARM64_REG_X29 if r==29 else UC_ARM64_REG_X30 if r==30 else UC_ARM64_REG_X0+r
 def canon(n):
     # w8/x8 -> 8 ; others keep name
     if n and n[0] in "wx" and n[1:].isdigit(): return int(n[1:])
@@ -125,15 +135,35 @@ def _cave_multi(self, st, scr, tg, dflt):
     key=("multi",st,scr,tuple(tr),dflt)
     if key in self.memo: return self.memo[key]
     a=self.base+len(self.buf)
-    for v,ta in tr:
+    for n_,(v,ta) in enumerate(tr):
+        if dflt is None and n_==len(tr)-1:
+            self.buf+=enc_b(self.base+len(self.buf),ta); break
         for q in mov_imm(scr,v): self.buf+=q
         self.buf+=struct.pack("<I",0x6B000000|(scr<<16)|(st<<5)|31)
         p=self.base+len(self.buf); self.buf+=enc_bcond(p,p+8,"ne")
         self.buf+=enc_b(self.base+len(self.buf),ta)
-    self.buf+=enc_b(self.base+len(self.buf),dflt)
+    else:
+        self.buf+=enc_b(self.base+len(self.buf),dflt)
     self.chunks.append((a,self.base+len(self.buf),self.owner))
     self.memo[key]=a; return a
 Cave.get_multi=_cave_multi
+def _cave_pmulti(self, prefix, st, scr, tg, dflt):
+    """prefix insns, then compare chain on the state register (default: dflt)"""
+    tr=[(v,self.get(t[0],t[1])) for v,t in tg]
+    a=self.base+len(self.buf)
+    self.emit(prefix)
+    for n_,(v,ta) in enumerate(tr):
+        if dflt is None and n_==len(tr)-1:
+            self.buf+=enc_b(self.base+len(self.buf),ta); break
+        for q in mov_imm(scr,v): self.buf+=q
+        self.buf+=struct.pack("<I",0x6B000000|(scr<<16)|(st<<5)|31)
+        p=self.base+len(self.buf); self.buf+=enc_bcond(p,p+8,"ne")
+        self.buf+=enc_b(self.base+len(self.buf),ta)
+    else:
+        self.buf+=enc_b(self.base+len(self.buf),dflt)
+    self.chunks.append((a,self.base+len(self.buf),self.owner))
+    return a
+Cave.get_pmulti=_cave_pmulti
 def _cave_gmulti(self, st, scr, tg, dflt, keepc):
     """guarded compare chain: if !keepc (state register was left unchanged by `csel st,X,st,keepc`) -> b dflt;
     else st==X: compare chain over the value set of X (default dflt)"""
@@ -153,13 +183,6 @@ def _cave_gmulti(self, st, scr, tg, dflt, keepc):
     self.memo[key]=a; return a
 Cave.get_gmulti=_cave_gmulti
 
-X30FIX=os.environ.get('CFF_NOX30')!='1'
-def ureg(r):
-    """canonical int register -> unicorn id (X0..X28 are contiguous, X29/X30 are not)"""
-    if r==29: return UC_ARM64_REG_X29
-    if r==30: return UC_ARM64_REG_X30
-    return UC_ARM64_REG_X0+r
-def envreg(r): return isinstance(r,int) and (r<29 or (X30FIX and r==30))
 class Func:
     cave_alloc=None
     def cave(self, t):
@@ -264,6 +287,7 @@ class Func:
         tgt=collections.Counter()
         for x in I:
             if x.mnemonic=="b" and x.operands[0].type==ARM64_OP_IMM: tgt[x.operands[0].imm]+=1
+            elif XVOTE and x.mnemonic.startswith("b.") and x.operands[0].type==ARM64_OP_IMM and x.operands[0].imm<x.address: tgt[x.operands[0].imm]+=1
         self.disps=[]
         mv_all=self.imm_moves()
         # epilogue instructions: from last ldp-restore run before ret
@@ -277,20 +301,23 @@ class Func:
             votes=collections.Counter()
             for j,x in enumerate(I):
                 if x.mnemonic=="b" and x.operands[0].type==ARM64_OP_IMM and x.operands[0].imm==head:
+                    xc=None
                     for y in reversed(I[max(0,j-6):j]):
                         if y.mnemonic in("csel","mov","add","sub","movk") and y.operands[0].type==ARM64_OP_REG:
                             n=self.md.reg_name(y.operands[0].reg)
-                            if n[0]=="w": votes[canon(n)]+=1
-                            break
+                            if n[0]=="w": votes[canon(n)]+=1; xc=None; break
+                            if XVOTE and xc is None and n[0]=="x" and n[1:].isdigit(): xc=canon(n)
+                            if not XVOTE: break
+                    if xc is not None: votes[xc]+=1
             if not votes: continue
             st,vc=votes.most_common(1)[0]
-            if vc<3: continue
+            if vc<(2 if XVOTE else 3): continue
             # head must read the state register within a few instructions (following b)
             k=self.byaddr[head]; ok=False; steps=0
             while k is not None and steps<10:
                 x=I[k]; steps+=1
+                if HEADMOV and x.mnemonic=="mov" and st in self.rw(x)[0] and st not in self.rw(x)[1]: k+=1; continue   # copy of the state reg
                 if st in self.rw(x)[0]:
-                    if HEADMOV and x.mnemonic=="mov" and st not in self.rw(x)[1]: k+=1; continue   # copy of the state reg
                     ok = x.mnemonic in ("cmp","cmn","sub","subs","add","adds","tst","eor","and","ands")
                     break
                 if x.mnemonic.startswith("b") or x.mnemonic in("ret","br","cbz","cbnz","tbz","tbnz"): break
@@ -447,22 +474,23 @@ class Func:
         self.mu=mu
 
     FRAME={"x19","x29","sp","x20","x21","x22","x23","x24","x25","x26","x27","x28",19,29,20,21,22,23,24,25,26,27,28}
-    def resolve(self, val, start=None):
+    def resolve(self, val, start=None, seed=None):
         """emulate from head with state=val; return (body_addr, [sidefx insn bytes]) or None"""
         mu=self.mu
         ENV=self.env
         if start is not None and USE_FLOW and ENTRY_ENV:
             S=self.flow.state_at(self.byaddr[start])
             ENV={r:v for r,v in S.items() if envreg(r) and r!=self.st and isinstance(v,int)}
+        if seed: ENV=dict(ENV); ENV.update(seed)
         for r in range(29): mu.reg_write(UC_ARM64_REG_X0+r,0)
         if X30FIX: mu.reg_write(UC_ARM64_REG_X30,0)
         for r,v in ENV.items():
-            if envreg(r): mu.reg_write(ureg(r), v)
+            if envreg(r): mu.reg_write(ucreg(r), v)
         mu.reg_write(UC_ARM64_REG_X29, 0x7f000000-0x4000)
         if 19 not in ENV: mu.reg_write(UC_ARM64_REG_X19, 0x7f000000-0x4000)
         for r,v in ENV.items():
-            if envreg(r): mu.reg_write(ureg(r), v)
-        mu.reg_write(ureg(self.st) if X30FIX else UC_ARM64_REG_X0+self.st, val); mu.reg_write(UC_ARM64_REG_SP, 0x7f000000-0x8000)
+            if envreg(r): mu.reg_write(ucreg(r), v)
+        mu.reg_write(ucreg(self.st), val); mu.reg_write(UC_ARM64_REG_SP, 0x7f000000-0x8000)
         tainted={self.st}; ptemp=set(); pend=[]; fx=[]; result=[None]; steps=[0]; dwr=set(); seenhead=[0]
         env=set(ENV)
         pdwr=set(); pdirty=set(); snap=[None]
@@ -472,7 +500,7 @@ class Func:
             if SNAPFIX: dwr.difference_update(pdirty); pdirty.clear()
             dwr.update(pdwr); pdwr.clear()
         def regsnap():
-            return [mu.reg_read(UC_ARM64_REG_X0+i) for i in range(29)]+[mu.reg_read(UC_ARM64_REG_NZCV),mu.reg_read(UC_ARM64_REG_X30)]
+            return [mu.reg_read(ucreg(i)) for i in range(31)]+[mu.reg_read(UC_ARM64_REG_NZCV)]
         def addpend(x):
             if not pend: snap[0]=regsnap()
             pend.append(x)
@@ -494,7 +522,13 @@ class Func:
                 if not pend: snap[0]=regsnap()
                 uc.emu_stop()
             if addr==self.head: seenhead[0]+=1
-            if seenhead[0]>1 and addr==self.head and pend: return body()
+            if seenhead[0]>1 and addr==self.head:
+                if REDISP and seenhead[0]<=4 and self.st not in dirty and self.st not in tainted and not any(
+                        q.mnemonic.startswith(("st","ld")) or ({"sp",29} & set(self.rw(q)[0])) for q in pend):
+                    # dispatcher re-entered with a state the dispatcher itself set (two-hop dispatch):
+                    # replay everything executed so far and dispatch again on the new state value
+                    commit(); tainted.add(self.st)
+                elif pend: return body()
             if m in("bl","blr","ret","blraa","blrab"): return body()
             if m=="b":
                 if LEAVE_STOP and x.operands[0].type==ARM64_OP_IMM and x.operands[0].imm==addr: return body()   # `b .` trap
@@ -551,8 +585,8 @@ class Func:
         ldregs=set()
         for x in fx: ldregs|={q for q in self.rw(x)[1] if isinstance(q,int)}
         tgt=result[0]
-        RV=(lambda r: snap[0][r]) if (SNAPFIX and snap[0] is not None) else (lambda r: mu.reg_read(ureg(r)))
-        NZ=snap[0][29] if (SNAPFIX and snap[0] is not None) else mu.reg_read(UC_ARM64_REG_NZCV)
+        RV=(lambda r: snap[0][r]) if (SNAPFIX and snap[0] is not None) else (lambda r: mu.reg_read(ucreg(r)))
+        NZ=snap[0][31] if (SNAPFIX and snap[0] is not None) else mu.reg_read(UC_ARM64_REG_NZCV)
         self.last_regs={r:RV(r) for r in dwr if envreg(r)}
         for r in sorted(q for q in dwr-{self.st}-(set() if SNAPFIX else ldregs) if envreg(q)):
             v=RV(r)
@@ -596,6 +630,7 @@ class Func:
             def get_csel(s,*a): return self.s
             def get_chain(s,*a): return self.s
             def get_multi(s,*a): return self.s
+            def get_pmulti(s,*a): return self.s
             def get_gmulti(s,*a): return self.s
         self.cave_alloc=Dummy()
         for head,st,env in self.disps:
@@ -652,6 +687,10 @@ class Func:
             if key not in cache:
                 cache[key]=self.resolve(v,start); regs[key]=dict(getattr(self,"last_regs",{})); self.whyc[key]=self.why
             return cache[key]
+        def TS(v, start, seed):
+            key=(v,start,tuple(sorted(seed.items())))
+            if key not in cache: cache[key]=self.resolve(v,start,seed)
+            return cache[key]
         sites=[]
         for j,x in enumerate(I):
             if x.mnemonic=="b" and x.operands[0].type==ARM64_OP_IMM and x.operands[0].imm in entries:
@@ -677,6 +716,8 @@ class Func:
             # forward simulate state reg through block
             st=self.st; sv=None; tail_from=None; flagset=None; qcs=None
             body=I[start:jend]
+            if USE_FLOW and self.flow.bof[start] in self.flow.dead:
+                return ('fail',(I[jend].address,"dead-block-covered"))   # unreachable by dataflow: nothing to rewrite
             sv,tail_from,qcs=self.simulate(body, start, seed)
             if sv is None:
                 if not any(st in self.rw(x)[1] for x in body): return None   # dispatcher-internal edge
@@ -704,14 +745,23 @@ class Func:
             if not ok: return ('fail',(region_start,"pcrel"))
             if sv[0]=="c":
                 t=T(sv[1],estart)
+                if t is None and SEEDV and USE_FLOW and len(keep)+1<=slots:
+                    # the dispatcher derives the next state from another register (`mov x11, x8` in a nested
+                    # dispatcher) that holds a small value set here: compare chain on that register
+                    r2=seeded(sv[1],estart,start,jend,ent)
+                    if r2 is not None:
+                        out+=enc_b(pc,r2); pc+=4
+                        while pc<region_end: out+=struct.pack("<I",0xd503201f); pc+=4
+                        self.nseedv=getattr(self,"nseedv",0)+1
+                        return ('ok',(region_start,out))
                 if t is None: return ('fail',(region_start,"noresolve %x %s"%(sv[1],self.whyc.get((sv[1],estart)))))
                 if len(keep)+1>slots: return ('fail',(region_start,"noroom"))
                 out+=enc_b(pc,self.cave(t)); pc+=4
             else:
                 ta,tb=T(sv[2],estart),T(sv[3],estart)
                 if ta is None or tb is None: return ('fail',(region_start,"noresolve csel %s"%(self.whyc.get((sv[2],estart)) if ta is None else self.whyc.get((sv[3],estart)))))
-                if len(keep)+2>slots: return ('fail',(region_start,"noroom2"))
-                if not ta[1] and not tb[1]:
+                if len(keep)+(1 if ROOM1 else 2)>slots: return ('fail',(region_start,"noroom2"))
+                if not ta[1] and not tb[1] and len(keep)+2<=slots and -(1<<20)<=ta[0]-pc<(1<<20):
                     out+=enc_bcond(pc,ta[0],sv[1]); pc+=4
                     out+=enc_b(pc,tb[0]); pc+=4
                 else:
@@ -768,11 +818,42 @@ class Func:
             if DBG: print("multi",hex(I[j].address),[hex(v_) for v_ in vals],[(hex(a_),hex(t_[0])) for a_,t_ in tg])
             if not tg: return None
             dflt=ent
+            scr=pick_scratch(tg,dflt)
+            if scr is None: return None
+            if CLOSED and not guard and len(tg)==len(vals): dflt=None
+            if guard:
+                ca=self.cave_alloc.get_gmulti(self.st,scr,[(val,t) for val,t in tg],dflt,guard)
+                self.nguard=getattr(self,"nguard",0)+1
+            else:
+                ca=self.cave_alloc.get_multi(self.st,scr,[(val,t) for val,t in tg],dflt)
+            self.nmulti=getattr(self,"nmulti",0)+1
+            return ('ok',(I[j].address,enc_b(I[j].address,ca)))
+
+        def seeded(v,estart,start,jend,ent):
+            fl=self.flow; S=fl.state_at(start)
+            for y in I[start:jend]: fl.step(S,y)
+            for R,rv in S.items():
+                if not (isinstance(R,int) and R<29 and R!=self.st and isinstance(rv,tuple) and rv[0]=="V" and len(rv[1])<=MULTI_MAX): continue
+                vals=sorted({e&0xffffffff for e in rv[1]}) if rv[2]==32 else None
+                if vals is None: continue
+                tg=[]
+                for e in vals:
+                    t=TS(v,estart,{R:e})
+                    if not t: break
+                    tg.append((e,t))
+                else:
+                    dflt=self.cave_alloc.get(ent,[("raw",q) for q in mov_imm(self.st,v)])
+                    scr=pick_scratch(tg,ent,avoid=R)
+                    if scr is None: continue
+                    return self.cave_alloc.get_multi(R,scr,tg,None if CLOSED else dflt)
+            return None
+
+        def pick_scratch(tg,dflt,avoid=None):
             FM=("raw",struct.pack("<I",0xEB1F03FF))
             if self.live_at(dflt,"nzcv") or any(self.live_at(t[0],"nzcv") and FM not in t[1] for _,t in tg): return None
             scr=None
             for c in (16,17,9,10,11,12,13,14,15,8,7,6,5,4,3,2,1,0):
-                if c==self.st: continue
+                if c==self.st or c==avoid: continue
                 if self.live_at(dflt,c) or any(self.live_at(t[0],c) for _,t in tg): continue
                 def rbw(fx_):
                     for f in fx_:
@@ -783,15 +864,18 @@ class Func:
                     return False
                 if any(rbw(t[1]) for _,t in tg): continue
                 scr=c; break
-            if DBG: print("  scr",scr,"flags",[self.live_at(t[0],"nzcv") for _,t in tg], self.live_at(dflt,"nzcv"))
-            if scr is None: return None
-            if guard:
-                ca=self.cave_alloc.get_gmulti(self.st,scr,[(val,t) for val,t in tg],dflt,guard)
-                self.nguard=getattr(self,"nguard",0)+1
-            else:
-                ca=self.cave_alloc.get_multi(self.st,scr,[(val,t) for val,t in tg],dflt)
-            self.nmulti=getattr(self,"nmulti",0)+1
-            return ('ok',(I[j].address,enc_b(I[j].address,ca)))
+            return scr
+
+        def flow_vals(seq,start):
+            fl=self.flow; S=fl.state_at(start)
+            for y in seq: fl.step(S,y)
+            v=S.get(self.st)
+            if isinstance(v,int): return [v&0xffffffff]
+            if isinstance(v,tuple) and v[0]=="L": return [v[1]]
+            if isinstance(v,tuple) and v[0]=="V":
+                vs=sorted({e&0xffffffff for e in v[1]})
+                return vs if len(vs)<=MULTI_MAX else None
+            return None
 
         res={}
         for j in sites:
@@ -896,23 +980,34 @@ class Func:
                 seq=P+ch
                 if not any(self.st in self.rw(y)[1] for y in seq): continue
                 sv,_tf,qcs=self.simulate(seq, start, {})
-                if sv is None: continue
-                if sv[0]=="s" and any("nzcv" in self.rw(y)[1] for y in seq[qcs+1:]): continue
-                if sv[0]=="c":
+                prefix=([x] if ft else [])+ch
+                spec=None
+                if sv is None: pass
+                elif sv[0]=="s" and any("nzcv" in self.rw(y)[1] for y in seq[qcs+1:]): pass
+                elif sv[0]=="c":
                     t=T(sv[1])
-                    if not t: continue
-                    prefix=([x] if ft else [])+ch
-                    cres.append((I[slot].address,("c",prefix,t)))
+                    if t: spec=("c",prefix,t)
                 else:
                     ta,tb=T(sv[2]),T(sv[3])
-                    if not ta or not tb: continue
-                    prefix=([x] if ft else [])+ch
-                    cres.append((I[slot].address,("s",prefix,ta,tb,sv[1])))
+                    if ta and tb: spec=("s",prefix,ta,tb,sv[1])
+                if spec is None and USE_FLOW and MULTI_C:
+                    # path-split: the state after this predecessor + shared tail is a small value set
+                    vs=flow_vals(seq,start)
+                    if vs:
+                        tg=[(v_,T(v_)) for v_ in vs]; tg=[(v_,t_) for v_,t_ in tg if t_]
+                        if tg:
+                            scr=pick_scratch(tg,self.head)
+                            if scr is not None and not any(self.rw(y)[1]&{scr} for y in []):
+                                spec=("m",prefix,scr,tg,CLOSED and len(tg)==len(vs))
+                                self.npmulti=getattr(self,"npmulti",0)+1
+                if spec is None: continue
+                cres.append((I[slot].address,spec))
                 done.append((I[slot].address,I[slot].address+4))
         cpatches=[]
         if not collect:
             for addr,spec in cres:
-                if spec[0]=="c": ca=self.cave_alloc.get_chain(spec[1],"c",spec[2])
+                if spec[0]=="m": ca=self.cave_alloc.get_pmulti(spec[1],self.st,spec[2],spec[3],None if spec[4] else self.head)
+                elif spec[0]=="c": ca=self.cave_alloc.get_chain(spec[1],"c",spec[2])
                 else: ca=self.cave_alloc.get_chain(spec[1],"s",spec[2],spec[3],spec[4])
                 cpatches.append((addr,enc_b(addr,ca)))
         if collect:

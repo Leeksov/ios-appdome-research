@@ -22,6 +22,8 @@ description is in [events](events.md) and [threat-scope](threat-scope.md); the c
 
 ## 1. Pipeline
 
+Layout: see [structures.md#threat-event](../structures.md#threat-event), [structures.md#event-descriptor](../structures.md#event-descriptor), [structures.md#event-hub-entry](../structures.md#event-hub-entry).
+
 ```mermaid
 flowchart TD
     T["Detector task or check"] --> R["ad_report_threat_event 0x43DFEC<br/>(threatCode, nKV, k1, v1, ...)"]

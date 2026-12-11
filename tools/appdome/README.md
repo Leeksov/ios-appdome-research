@@ -136,7 +136,7 @@ in [`adtool/cff/`](adtool/cff/) as subprocesses:
 
 | File | Purpose |
 |---|---|
-| `cff.py`, `dflow.py` | unflattener v2.1 and its constant propagation ([cff](../../docs/obfuscation/cff.md)); `CFF_NOFLOW=1` = v1 behaviour |
+| `cff.py`, `dflow.py` | unflattener v3 and its value-set dataflow ([cff](../../docs/obfuscation/cff.md)); `CFF_NOFLOW=1` = v1 behaviour |
 | `splitfuncs.py` | splits IDA ranges that contain several functions (`AD_SPLIT=0` disables) |
 | `deflat_all.py` | unflattens every function and writes the patched Mach-O + `__CFF` trampoline segment |
 | `difftest.py`, `mknull.py`, `dtrace.py` | differential emulation against a baseline (original + empty `__CFF`) and tracing |
@@ -148,7 +148,11 @@ and stay flattened. To apply the results, open `<name>.deflat` in IDA, wait for 
 run `CONFIG="/abs/out/<name>/ida_cfg.json"; exec(open("/abs/out/<name>/ida_apply.py").read())`.
 
 Engine environment variables: `AD_IMPORTS`, `AD_SPLIT`, `AD_NULL_CAVE`, `CFF_NOFLOW`, `CFF_SEED`.
-v2.1 fixes, each disabled with `=1`: `CFF_NOHEADMOV`, `CFF_NOX30`, `CFF_NOISLAND`, `CFF_NOGUARD`.
+Each fix can be disabled with `=1`. v2.1: `CFF_NOHEADMOV`, `CFF_NOX30`, `CFF_NOISLAND`, `CFF_NOGUARD`.
+v3 (dataflow): `CFF3_NOJTMOV`, `CFF3_NOOPTBR`, `CFF3_NODEADROOT`, `CFF3_NOSSLOT`, `CFF3_NOVMEM`,
+`CFF3_NOBITSET`, `CFF3_NOVSPLIT`, `CFF3_NOVTRANS`; v3 (patcher): `CFF3_NOMULTIC`, `CFF3_NOCLOSED`,
+`CFF3_NOROOM1`, `CFF3_NOREDISP`, `CFF3_NOSEEDV`, `CFF3_NOXVOTE`. `dtrace.py` takes `CAVE=<va>` (the `__CFF`
+segment base: 8ballpool `0x6D0000`, oxide `0xF84000`, Marriott `0xDA8000`).
 difftest: `AD_NSEEDS`, `AD_SEED0`, `AD_POOL_VA`, `AD_POOL_BIN`, `AD_DIFFTEST_OUT`.
 
 ## Tests

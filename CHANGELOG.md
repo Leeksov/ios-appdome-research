@@ -3,6 +3,16 @@
 Newest first. Script names in older entries refer to the tool layout of the time; the current tools
 are the `adtool` commands described in [tools/appdome/README.md](tools/appdome/README.md).
 
+## 2026-12 — CFF unflattener v3 (final)
+
+* **CFF v3** ([cff §v3](docs/obfuscation/cff.md#v3--final)): dataflow fixes `JTMOV`, `OPTBR`, `DEADROOT`,
+  `SSLOT`/`VMEM`, `BITSET`, `VSPLIT`, `VTRANS`; patcher fixes `MULTIC`, `CLOSED`, `MULTI_MAX` 16, `ROOM1`,
+  `REDISP`, `SEEDV`; dispatcher detection `XVOTE` (switches `CFF3_NO<NAME>=1`).
+* Patched and verified: 8ballpool **4 559 functions / 63 854 transitions** (v2: 3 483 / 54 246), oxide
+  **5 017 / 82 806** (4 203 / 73 645), Marriott **2 165 / 38 416** (v2.1: 1 383 / 24 078). Real
+  unresolved sites 180 / 258 / 1 566 (was 515 / 1 285 / 4 008). Difftest 100 % after excluding 7 / 6 / 2
+  functions; string and selector decryptors byte-identical on all three patched binaries.
+
 ## Unified toolkit (`adtool`)
 
 * All stand-alone scripts in `tools/appdome/` are replaced by one package, `python3 -m adtool <command>`
@@ -60,8 +70,7 @@ are the `adtool` commands described in [tools/appdome/README.md](tools/appdome/R
 * **CFF v2.1** ([cff](docs/obfuscation/cff.md#v21--fixes-found-on-marriott-62610882)): four fixes
   (`CFF_NOHEADMOV`, `CFF_NOX30`, `CFF_NOISLAND`, `CFF_NOGUARD`). Marriott 6.26.10882: **1 383 functions /
   24 078 transitions**, all verified (v1 was 604 / 5 169; 1 exclusion, `0x39A6E8`, hardware timer);
-  8ballpool 3 505 / 55 067. `cff.py` / `dflow.py` in `tools/appdome/` replaced by v2.1. Further
-  improvements are in progress.
+  8ballpool 3 505 / 55 067. `cff.py` / `dflow.py` in `tools/appdome/` replaced by v2.1 (superseded by v3).
 * `at`-bit map, decryptor corrections, Marriott root-check map, framework skip and Info.plist
   check verified in [integrity](docs/detections/integrity-6.27.md) / [jailbreak](docs/detections/jailbreak-6.27.md);
   `dp` / `li` details and EFS `bs` bits added to [boot & modules](docs/architecture/boot-and-modules-6.27.md#3-config-and-state).

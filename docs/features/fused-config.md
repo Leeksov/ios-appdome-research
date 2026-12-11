@@ -25,6 +25,8 @@ All files start with `e1 1c ff 10 01 00 00 00 3c 00 00 00 02 00 00 00`.
 
 ## 2. Container
 
+Layout: see [structures.md#fused-config-container](../structures.md#fused-config-container), [structures.md#fused-bson-record](../structures.md#fused-bson-record).
+
 | Offset | Field |
 |---|---|
 | `+0x00` | `u32` magic `0x10FF1CE1` |
@@ -122,6 +124,8 @@ the exact FairPlay-decrypted, thin arm64 binaries):
 | Marriott (6.26.10882.75861) | `com.marriott.iphoneprod` | `e81413b61cdda1c852354bce72c33479c217a91abdd1b72a82e6b61addf4af0d` | `632e9fc55f4fa8bbfed7516a64437d3c` |
 
 ## 4. Files per app
+
+Layout: see [structures.md#fused-bson-record](../structures.md#fused-bson-record), [structures.md#trigger-table-entry](../structures.md#trigger-table-entry), [structures.md#binding-record](../structures.md#binding-record).
 
 **Body format.** BSON with **scrambled type tags** (246 string, 212 document, 28 array, 89 binary,
 65 bool, 154 null, 126 int32, 33 double, 56/102 int64). Element names are

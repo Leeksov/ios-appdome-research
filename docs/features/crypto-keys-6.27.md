@@ -39,6 +39,8 @@ The static decryption reproduces the per-call-site emulation results for every c
 
 ## 2. Code-bound mode
 
+Layout: see [structures.md#init-registry-entry](../structures.md#init-registry-entry), [structures.md#ad-fuse-const](../structures.md#ad-fuse-const).
+
 Third argument ≠ 0 selects a key bound to libloader's own code:
 
 ```

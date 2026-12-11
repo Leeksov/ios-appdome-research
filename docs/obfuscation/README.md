@@ -30,7 +30,7 @@ flowchart TB
         b2["Import-redirection trampolines (65 535 exports)"]
         b3["Strings, selectors, CFStrings: AES-256-CTR, key = InitFunc_2 code"]
         b4["Fused config: 0x10FF1CE1, AES-256-CTR, scrambled BSON"]
-        b5["CFF (~820 functions)"]
+        b5["CFF (2 165 functions unflattened)"]
         b1 --- b2 --- b3 --- b4 --- b5
     end
     subgraph V627["6.27"]
@@ -40,7 +40,7 @@ flowchart TB
         c3["__DATA pool: XOR-32, key from InitFunc_1 code"]
         c4["Strings, selectors, CFStrings: AES-256-CTR, key = InitFunc_1 code"]
         c5["Fused config + code-bound key mode"]
-        c6["CFF (~3 500 / ~4 200 functions), junk instructions, zeroed log formats"]
+        c6["CFF (4 559 / 5 017 functions), junk instructions, zeroed log formats"]
         c1 --- c2 --- c3 --- c4 --- c5 --- c6
     end
     V526 --> V626 --> V627
@@ -59,7 +59,7 @@ flowchart TB
 | AES tables | reverse(Te) ⊕ `0x55` | Te ⊕ `0x55` | Te ⊕ `0x55`, unmasked once at runtime | [crypto-keys](../features/crypto-keys-6.27.md) |
 | Fused config | rulebase ([efs-key-derivation](../features/efs-key-derivation.md)) | `0x10FF1CE1` container, AES-256-CTR, scrambled BSON, hashed names | same | [fused-config](../features/fused-config.md), `adtool config` |
 | Log format strings | present | not checked | zeroed (`__objc_proplist`) | [6.27 §3](../versions/6.27.md#3-inline-strings-and-objc-selectors) |
-| CFF | ~1 000 functions | ~820 (1 384 after splitting merged ranges; 1 383 / 24 078 transitions unflattened by v2.1) | ~3 500 (8ballpool) / ~4 200 (oxide), jump-table + compare-tree, dirty dispatchers | [cff](cff.md), `adtool deflat` |
+| CFF | ~1 000 functions | 2 165 functions / 38 416 transitions unflattened by v3 | 4 559 / 63 854 (8ballpool), 5 017 / 82 806 (oxide) by v3; jump-table + compare-tree, dirty dispatchers | [cff](cff.md), `adtool deflat` |
 | Junk instructions | not checked | not checked | `mov/and/eor xzr,…` | — |
 | Fake section names | yes ([5.26-oxide-builds-delta](../versions/5.26-oxide-builds-delta.md)) | yes | `__objc_proplist`, `__objc_ctorinfo` (strings), `__objc_varlist` (8ballpool) / `__objc_ctorrefs` (oxide, Marriott) (registry), `__objc_objrefs` (event hub), … hold data | [6.27](../versions/6.27.md), [objc-surface](../architecture/objc-surface-6.27.md) |
 | Integrity-bound keys | `kill_debugger` key poisoning | string key = `InitFunc_2` code | string key = `InitFunc_1` code; code-bound key `SHA1(__text)` ‖ fingerprint; config key type 8 = MD5 of main exe + libloader code | [crypto-keys](../features/crypto-keys-6.27.md), [integrity §3](../detections/integrity-6.27.md#3-silent-code-binding) |
@@ -72,9 +72,9 @@ statically, which also recovers strings used by functions that inline the decryp
 
 | Build | Imports | Strings (call sites) | Selectors | Whole-section sweep | Pool strings | CFF functions / transitions (verified) | Event IDs |
 |---|---|---|---|---|---|---|---|
-| 6.26.10882 | 524 | 1 155 | 4 502 | 6 611 | — | 1 383 / 24 078 (v2.1) | 160 |
-| 6.27.1 | 335 | 1 088 | 950 | 2 413 | 6 083 | 3 483 / 54 246 (v2); 3 505 / 55 067 (v2.1) | ~90 |
-| 6.27.12320 | 374 | 1 791 | 3 503 | 6 054 | 6 190 | 4 203 / 73 645 (v2) | 148 |
+| 6.26.10882 | 524 | 1 155 | 4 502 | 6 611 | — | 2 165 / 38 416 (v3) | 160 |
+| 6.27.1 | 335 | 1 088 | 950 | 2 413 | 6 083 | 4 559 / 63 854 (v3) | ~90 |
+| 6.27.12320 | 374 | 1 791 | 3 503 | 6 054 | 6 190 | 5 017 / 82 806 (v3) | 148 |
 
-Oxide has not been re-run with unflattener v2.1. Outputs for each build are in
+All three builds use unflattener v3 (difftest 100 % after exclusions). Outputs for each build are in
 [`data/`](../../data/README.md).

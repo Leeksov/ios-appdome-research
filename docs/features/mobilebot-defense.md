@@ -54,6 +54,8 @@ code defaults apply: test request off, WKWebView headers off, recovery on.
 
 ## 2. Header algorithm (`0xB7A008` → `0xB6611C`)
 
+Layout: see [structures.md#mbd-header-config-entry](../structures.md#mbd-header-config-entry).
+
 Each `headers_config` entry (parser `0xB75998`, composite parser `0xB76524`) has:
 
 | Field (obfuscated) | Meaning |

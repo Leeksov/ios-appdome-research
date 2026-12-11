@@ -4,12 +4,12 @@ Command: `adtool deflat` ([tools/appdome/README.md](../../tools/appdome/README.m
 unflattener, the whole-function dataflow pass, the function splitter, the differential tester and the
 baseline builder described below.
 
-**v2** adds whole-function forward constant propagation (step 3a). Both 6.27 builds are 100 %
-verified after the exclusion loop: 8ballpool **3 483 functions / 54 246 transitions**, oxide
-**4 203 / 73 645**. The patched 8ballpool reproduces all 1 088 strings and 950 selectors exactly when
-the string emulator is run on it. **v2.1 (current)** ([four fixes](#v21--fixes-found-on-marriott-62610882)) brings 6.26.10882 (Marriott) from the v1
-result (604 / 5 169) to **1 383 functions / 24 078 transitions**, all verified, and 8ballpool to
-3 505 / 55 067. Further improvements are in progress.
+**v3 (final)** ([fixes](#v3--final)) unflattens and verifies 8ballpool 6.27.1 **4 559 functions /
+63 854 transitions**, oxide 6.27.12320 **5 017 / 82 806** and Marriott 6.26.10882 **2 165 / 38 416**;
+difftest passes 100 % after the exclusion loop, and the string and selector decryptors produce
+byte-identical output on all three patched binaries. Earlier steps: **v2** added whole-function forward
+constant propagation (step 3a); **v2.1** added [four fixes](#v21--fixes-found-on-marriott-62610882)
+found on Marriott.
 
 ## Why a binary patcher, not a decompiler plugin
 
@@ -133,11 +133,14 @@ tail calls (`JUMPOUT(...)`): apply the IDA configuration produced by `adtool def
 
 | Build | functions analysed | patched & verified | transitions rewritten | unhandled sites | version |
 |---|---|---|---|---|---|
-| 6.26.10882 | 1 384 | **1 383** (1 excluded) | **24 078** | 4 008 | v2.1 |
+| 6.26.10882 | 2 173 | **2 165** (2 excluded) | **38 416** | 1 566 | **v3** |
+| 6.27.1 | 4 564 | **4 559** (7 excluded) | **63 854** | 180 | **v3** |
+| 6.27.12320 | 5 024 | **5 017** (6 excluded) | **82 806** | 258 | **v3** |
+| 6.26.10882 | 1 384 | 1 383 (1 excluded) | 24 078 | 4 008 | v2.1 |
 | 6.26.10882 (old) | 822 | 604 | 5 169 | 4 722 | v1 |
-| 6.27.1 | 3 492 | **3 483** (100 %) | **54 246** | 515 | v2 |
+| 6.27.1 | 3 492 | 3 483 (100 %) | 54 246 | 515 | v2 |
 | 6.27.1 | 3 512 | 3 505 (5 excluded) | 55 067 | 524 | v2.1 |
-| 6.27.12320 | 4 230 | **4 203** (100 %) | **73 645** | 1 285 | v2 |
+| 6.27.12320 | 4 230 | 4 203 (100 %) | 73 645 | 1 285 | v2 |
 
 v1 → v2 on the same binaries:
 
@@ -222,5 +225,70 @@ Remaining Marriott failure classes (4 008 unhandled sites, 129 more covered by a
 unresolved next state 2 612 (data-dependent or loaded from memory), emulation returns to the head
 1 360, no room for a conditional branch 18, failure at the function start 18. Marriott's 6.26
 dispatchers keep much more state in memory than 6.27, which is why its unresolved share is higher.
+
+## v3 — final
+
+v3 merges the v2.1 fixes and adds the dataflow and patching fixes below. Each can be disabled with
+`CFF3_NO<NAME>=1` (e.g. `CFF3_NOMULTIC=1`); the v2 / v2.1 switches above still apply.
+
+| Fix | Layer | What it does |
+|---|---|---|
+| `JTMOV` | dataflow | jump tables whose index arrives through `mov wI, wS` or is bounded in a predecessor; indirect tail calls (`br` after the epilogue, or of a loaded pointer) are function exits |
+| `OPTBR` | dataflow | optimistic jump tables: an undecodable `br` no longer pollutes every block unless it stays undecodable |
+| `DEADROOT` | dataflow | blocks without predecessors that only move constants and branch ("orphan shells") are dead; hidden function entries (a prologue after a terminator) are roots with a fresh frame. Fixes a v2 unsoundness (entry `0x1EFD9C` received `x5 = 0` from a stub) |
+| `SSLOT` / `VMEM` | dataflow | frame slots that feed the state register survive calls and escapes and may hold value sets |
+| `BITSET` | dataflow | value sets for `and #mask`, `ubfx`, `lsr #31` of unknown data (state = `c ^ bit`) |
+| `VSPLIT` | dataflow | per-target refinement of dispatcher jump-table edges: each target sees only its own states; constant-index tables decode to one entry |
+| `VTRANS` | dataflow | value-set registers include transitive x-register copies of the state |
+| `MULTIC` | patcher | path splitting: shared merge tails (`cmp w8,w10; csel w8,w9,w8,eq`) are duplicated per predecessor into the cave, followed by a compare chain over the resulting small value set |
+| `CLOSED` | patcher | a compare chain over a complete (sound) value set ends in an unconditional branch, with no fallback to the dispatcher |
+| `MULTI_MAX` | patcher | maximum value-set size for compare chains raised from 8 to 16 |
+| `ROOM1` | patcher | a `csel` site with room for only one instruction goes through a cave trampoline (no-room failures → 0); `b.cond` range is checked |
+| `REDISP` | patcher | two-hop dispatch: the dispatcher re-sets the state from constants and loops back to the head |
+| `SEEDV` | patcher | nested dispatcher that derives the next state from another register with a small value set: compare chain on that register |
+| `XVOTE` | detection | dispatcher detection counts x-register state moves and back-edge `b.cond`; finds Marriott dispatchers with fewer than three `b head` (e.g. the Frida status reporter, `ad_sys_exit`, the one-shot root-check reporter) |
+
+Also: sites in blocks that the dataflow proves unreachable are reported as covered, and the Unicorn
+register-ID bug for x29 / x30 is fixed in the difftest as well.
+
+**Before / after** (v2 for the 6.27 builds, v2.1 for Marriott → v3):
+
+| | 8ballpool v2 | v3 | oxide v2 | v3 | Marriott v2.1 | v3 |
+|---|---|---|---|---|---|---|
+| CFF functions analysed | 3 492 | 4 564 | 4 230 | 5 024 | 1 384 | 2 173 |
+| patched + verified | 3 483 | **4 559** | 4 203 | **5 017** | 1 383 | **2 165** |
+| transitions rewritten | 54 246 | **63 854** | 73 645 | **82 806** | 24 078 | **38 416** |
+| real unresolved sites | 515 | **180** | 1 285 | **258** | 4 008 | **1 566** |
+| — unresolved next state (dataflow) | 368 | 131 | 561 | 135 | 2 612 | 1 169 |
+| — returns to the dispatcher head | 98 | 43 | 502 | 122 | 1 360 | 391 |
+| — no room for a branch | 30 | 0 | 159 | 0 | 18 | 0 |
+| — step limit (> 600) | 17 | 1 | 44 | 1 | 0 | 0 |
+| — target == function start | 2 | 5 | 19 | 0 | 18 | 6 |
+
+(The v2.1 fixes alone gave 8ballpool 3 505 / 55 067; they are included in v3.)
+
+**Verification.** Difftest with 3 seeds after the exclusion loop: 4 559 / 4 559, 5 017 / 5 017,
+2 165 / 2 165 (100 %). Excluded functions are left original:
+
+| Build | Excluded | Reason |
+|---|---|---|
+| 6.27.1 | `0x9E090`, `0x9E294`, `0xA5324`, `0x23F1B8`, `0x240BB4`, `0x3A3B30`, `0x3A4890` | hardware timer, or reads its own patched code / the patch area through random pointers (`0x9E090` and `0x9E294` pass when patched alone) |
+| 6.27.12320 | `0x9C61C`, `0x9C77C`, `0xB0990`, `0xC3A48`, `0x28A574`, `0x4897F8` | hardware timer, or reads the rewritten header / its own patched code |
+| 6.26.10882 | `0x22E8A4`, `0x39A6E8` | hardware timer (`0x39A6E8` reads `cntvct_el0`) or reads patched code |
+
+The string and selector decryptors, emulated on the v3 binaries, reproduce the reference output byte for
+byte: 8ballpool 1 088 strings + 950 selectors, oxide 1 791 + 3 503, Marriott 1 155 (`0x207718`) +
+4 502 (`0x20A26C`). `__CFF` segments: 8ballpool `0x6D0000`, oxide `0xF84000`, Marriott `0xDA8000`.
+
+**Remaining sites** (not CFF transitions that v3 can prove; they keep going through the original
+dispatcher):
+
+* `csel` of non-constant operands (a phi of unknown values): 8ballpool 53, oxide 51, Marriott 837;
+* returns to the dispatcher head with a non-constant derived state: 41 / 122 / 391;
+* value sets larger than 16;
+* state copied or computed from non-constant registers;
+* state loaded from object memory — real switch loops, not CFF (e.g. 8ballpool `0x146AE4`, head
+  `0x14705C`, is a genuine record-type switch);
+* frame slots that cannot be proven constant.
 
 Running the tool, including the IDA step with the split function list: [tools/appdome/README.md](../../tools/appdome/README.md).

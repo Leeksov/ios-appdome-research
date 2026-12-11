@@ -19,6 +19,8 @@ Integrity checks fall into three groups:
 
 ## 1. Main-executable checks (component 10, anti-tamper)
 
+Layout: see [structures.md#selrefs-chunk-hash](../structures.md#selrefs-chunk-hash), [structures.md#fusion-blocks](../structures.md#fusion-blocks).
+
 | ID | Check | 8 | O | M | Algorithm | Event |
 |---|---|---|---|---|---|---|
 | I3 | `__TEXT` hash of the protected main executable | `0x3724F0`/`0x372530` → `0x373610` → MD5 `0x33F698` → base64 `0x304D2C` | `0x420984` | `0x326BFC` | `base64(MD5(main[__TEXT,__text start .. __TEXT.vmaddr+vmsize]))`, string compare | `dbf40d1c4fbf5e2d_af32354ba9ec7fe`, `_9d0e3e524dbf839`, `_82018789c0a3a2e` |
@@ -141,6 +143,8 @@ next run, the exit was intercepted: report `1229571518efd390_e5a10aabefb5275` ("
 after exit", *AdEnforcementAnalytics*) and kill again. Emulated.
 
 ## 3. Silent code binding
+
+Layout: see [structures.md#init-registry-entry](../structures.md#init-registry-entry), [structures.md#ad-fuse-const](../structures.md#ad-fuse-const).
 
 | ID | Binding | Effect of a patch / breakpoint |
 |---|---|---|

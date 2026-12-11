@@ -84,6 +84,8 @@ Phase 7 also runs the **binding engine** that patches the main executable's GOT
 
 ## 2. Registry and scheduler
 
+Layout: see [structures.md#init-registry-entry](../structures.md#init-registry-entry), [structures.md#adsectests-entry](../structures.md#adsectests-entry).
+
 * Entry `{int64 rel_handler; int64 rel_phase; int64 rel_slot}`, self-relative, in the fake section
   `__DATA,__objc_varlist` `0x6A0C60..0x6A19C8` (section size `0xD68` = 143 × 24; `__objc_typelist` is a
   different section, `0x685190`, `0x1BACF` bytes). Other builds: oxide `__DATA,__objc_ctorrefs`
@@ -123,6 +125,8 @@ entries (`0xE87A90`). Marriott 6.26 registers 24 **cleartext-named tests** throu
 | 15 | `0x4B6888` Corellium | 29 / 30 | empty / `0xBB8544` `TASK_EXTMOD_INFO` |
 
 ## 3. Config and state
+
+Layout: see [structures.md#fusion-blocks](../structures.md#fusion-blocks), [structures.md#ad-fuse-const](../structures.md#ad-fuse-const).
 
 **Fusion blocks** in `__DATA`, format `tag[2] | 13 71 11 e9 49 0c 3e 5f | u32 len | payload`, patched
 at fuse time:

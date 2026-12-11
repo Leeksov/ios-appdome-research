@@ -86,6 +86,8 @@ probe.
 
 ## 3. RootHide and developer mode (J19, J20)
 
+Layout: see [structures.md#roothide-report](../structures.md#roothide-report).
+
 Driver `0x3E8F10` (8), task `0x3F32B0`; oxide `0x4E3AB0`/`0x4E5218`/`0x4EBDBC`, task `0x4EE02C`.
 Disabled by `disable_detect_roothide=true`. Thresholds and files come from config (§5).
 
@@ -139,6 +141,8 @@ analytics family `8ff36bfd` is emitted. The iOS ranges match the RootHide/Dopami
 *(hypothesis)*.
 
 ## 4. JB-bypass (anti-hiding) detection and history
+
+Layout: see [structures.md#ad-fuse-const](../structures.md#ad-fuse-const).
 
 | ID | What | 8 | O | M | Reason | Sub-ID |
 |---|---|---|---|---|---|---|

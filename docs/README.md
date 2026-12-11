@@ -7,6 +7,7 @@
 | [architecture](architecture/README.md) | boot and init phases, event pipeline, network, app-side changes, ObjC surface |
 | [detections](detections/README.md) | detection matrix and per-category detail pages |
 | [features](features/README.md) | fused config, keys, EFS / EUD, Mobile Bot Defense, scheduling, Unity |
+| [structures](structures.md) | binary and data structure layouts: class diagrams, offset tables, relationships |
 | [glossary](glossary.md) | terminology and notation |
 
 Conventions: addresses are unslid VAs in the named build, written `0x…` with upper-case hex digits;

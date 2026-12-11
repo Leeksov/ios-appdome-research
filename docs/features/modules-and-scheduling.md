@@ -40,6 +40,8 @@ medium for `_3rd` and `63f09f4e`.
 
 ## 2. EVENTS_SCORE
 
+Layout: see [structures.md#event-descriptor](../structures.md#event-descriptor).
+
 Present in oxide and Marriott. 8ballpool parses `messagePolicy.threatEventsScore` in its descriptor
 parser (`8 0x444B24`) but has no engine. Re-implementation:
 `adtool events` ([tools/appdome/README.md](../../tools/appdome/README.md)).
@@ -70,6 +72,8 @@ With all weights at 0 the effective score is always **0**. See also
 [events §3](../architecture/events-6.27.md#3-reactions).
 
 ## 3. Security-check trigger tables
+
+Layout: see [structures.md#trigger-table-entry](../structures.md#trigger-table-entry).
 
 Every detector task has a recurrence, a first-run delay and an optional list of UI triggers.
 

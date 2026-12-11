@@ -36,6 +36,8 @@ config          0xBB7EA8 (pthread_once from 0xBB76F8): path → qword_F7ECB8,
 
 ## 2. Algorithm
 
+Layout: see [structures.md#unity-hidden-metadata-container](../structures.md#unity-hidden-metadata-container).
+
 1. Type-1 key = `SHA256("com.catsbit.oxidesurvivalisland" ‖ "whitelist")` =
    `6cf161988b6e389fcbd2d030e32824445fc75da98a30d9e840e8649f37827fa9`.
 2. `UnityEncIosEncodedKey` (fused-config value, base64) = 92-byte container, magic `0x26010000`, key type 1,

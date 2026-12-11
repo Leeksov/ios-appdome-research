@@ -2,6 +2,8 @@
 
 Terms as used throughout this repository. Where Appdome's own name differs from ours, both are given.
 Function names such as `ad_kill_app` are names assigned during analysis, not symbols from the binary.
+Field layouts of the structures named here (container, EFS header, descriptor, registry entries,
+fusion blocks, …): [structures](structures.md).
 
 ## Builds and notation
 

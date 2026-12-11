@@ -46,6 +46,8 @@ app's own team. `LC_MAIN` is unchanged; no inline code patches.
 
 ## 2. Import redirection
 
+Layout: see [structures.md#trampoline-table](../structures.md#trampoline-table), [structures.md#binding-record](../structures.md#binding-record).
+
 ```mermaid
 flowchart TD
     subgraph FUSE["At fuse time (before App Store submission)"]

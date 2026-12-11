@@ -21,7 +21,15 @@ import os
 VSETS = os.environ.get("CFF_NOVSET") != "1"
 VCAP = 512
 UNBOUNDED_SCAN = os.environ.get("CFF_UNBOUNDED_SCAN") == "1"
+JTMOV = os.environ.get("CFF3_NOJTMOV") != "1"
+DEADROOT = os.environ.get("CFF3_NODEADROOT") != "1"
+SSLOT = os.environ.get("CFF3_NOSSLOT") != "1"
+OPTBR = os.environ.get("CFF3_NOOPTBR") != "1"
 ISLAND = os.environ.get("CFF_NOISLAND") != "1"
+BITSET = os.environ.get("CFF3_NOBITSET") != "1"
+VSPLIT = os.environ.get("CFF3_NOVSPLIT") != "1"
+VMEM = os.environ.get("CFF3_NOVMEM") != "1"
+VTRANS = os.environ.get("CFF3_NOVTRANS") != "1"
 M32 = 0xffffffff
 M64 = (1 << 64) - 1
 CALLS = {"bl", "blr", "blraa", "blrab", "blraaz", "blrabz", "svc"}
@@ -92,25 +100,55 @@ class Flow:
         # registers that feed the state register (shared `csel wst, w9, ...` tails) also keep value sets
         self.vsrc = set()
         if self.vregs:
-            for x in self.I:
-                if not x.operands or x.operands[0].type != ARM64_OP_REG: continue
-                dn = self.md.reg_name(x.operands[0].reg)
-                if dn[0] != "w" or regw(dn)[0] not in self.vregs: continue
-                wd = struct.unpack("<I", bytes(x.bytes))[0]
-                if (wd & 0x1fe00800) == 0x1a800000 or (x.mnemonic == "mov" and x.operands[1].type == ARM64_OP_REG):
-                    for o in x.operands[1:]:
-                        if o.type == ARM64_OP_REG:
-                            rr = regw(self.md.reg_name(o.reg))
-                            if rr and isinstance(rr[0], int): self.vsrc.add(rr[0])
+            for _it in range(4 if VTRANS else 1):
+                n0 = len(self.vsrc)
+                tgt_ = self.vregs | (self.vsrc if VTRANS else set())
+                for x in self.I:
+                    if not x.operands or x.operands[0].type != ARM64_OP_REG: continue
+                    dn = self.md.reg_name(x.operands[0].reg)
+                    rd_ = regw(dn)
+                    if rd_ is None or rd_[0] not in tgt_: continue
+                    if dn[0] != "w" and not (VTRANS and dn[0] == "x"): continue
+                    wd = struct.unpack("<I", bytes(x.bytes))[0]
+                    if (wd & 0x1fe00800) == 0x1a800000 or (x.mnemonic == "mov" and x.operands[1].type == ARM64_OP_REG):
+                        for o in x.operands[1:]:
+                            if o.type == ARM64_OP_REG:
+                                rr = regw(self.md.reg_name(o.reg))
+                                if rr and isinstance(rr[0], int): self.vsrc.add(rr[0])
+                if len(self.vsrc) == n0: break
             self.vregs |= self.vsrc
+        if JTMOV:
+            # registers feeding jump-table indices (`add w8, w8, w23; ...; ldrb w10, [x19, x8]; add; br`) keep value sets
+            for k, x in enumerate(self.I):
+                if x.mnemonic != "br": continue
+                for j in range(k - 1, max(-1, k - 10), -1):
+                    y = self.I[j]
+                    if y.mnemonic.startswith("b") or y.mnemonic in UNCOND_END: break
+                    if y.mnemonic in ("ldrb", "ldrh", "ldrsw", "ldr") and y.operands[-1].type == ARM64_OP_MEM and y.operands[-1].mem.index:
+                        ir = regw(self.md.reg_name(y.operands[-1].mem.index))
+                        if ir and isinstance(ir[0], int):
+                            self.vregs.add(ir[0])
+                            for q in range(j - 1, max(-1, j - 10), -1):
+                                z = self.I[q]
+                                if z.mnemonic.startswith("b") or z.mnemonic in UNCOND_END: break
+                                if ir[0] in self.F.rw(z)[1]:
+                                    if z.mnemonic in ("add", "sub", "mov", "eor", "orr"):
+                                        for o in z.operands[1:]:
+                                            if o.type == ARM64_OP_REG:
+                                                rr = regw(self.md.reg_name(o.reg))
+                                                if rr and isinstance(rr[0], int): self.vregs.add(rr[0])
+                                    break
+                        break
         self.esc = None  # lowest escaped frame offset
         self._sem = {}
         self.extra_leaders = set()
+        self.sslot = set(); self.esc_exact = set()
+        self.sslot_ins = self.find_sslot_loads() if SSLOT else set()
         for _ in range(8):
             self.build_cfg()
-            e0 = self.esc; nl = len(self.extra_leaders)
+            e0 = self.esc; nl = len(self.extra_leaders); ns = len(self.sslot); ne = len(self.esc_exact)
             self.solve()
-            if self.esc == e0 and len(self.extra_leaders) == nl: break
+            if self.esc == e0 and len(self.extra_leaders) == nl and len(self.sslot) == ns and len(self.esc_exact) == ne: break
         self._cache = {}
 
     def noret(self, x):
@@ -186,11 +224,35 @@ class Flow:
     def note_escape(self, v):
         if isinstance(v, tuple) and v[0] == "S":
             if self.esc is None or v[1] < self.esc: self.esc = v[1]
+            self.esc_exact.add(v[1])
+
+    def find_sslot_loads(self):
+        """frame loads (sp/x29 base) whose value feeds a state register within the block (`ldur w8,[x29,#-0x74]`,
+        `ldr w10,[sp,#c]; csel w8,w9,w10`): these slots hold obfuscator state constants"""
+        I = self.I; md = self.md; out = set()
+        if not self.vregs: return out
+        for k, x in enumerate(I):
+            if x.mnemonic not in ("ldr", "ldur") or len(x.operands) != 2 or x.operands[1].type != ARM64_OP_MEM: continue
+            mem = x.operands[1].mem
+            if mem.index or md.reg_name(mem.base) not in ("sp", "x29", "fp") or x.writeback: continue
+            d = regw(md.reg_name(x.operands[0].reg))
+            if d is None or not isinstance(d[0], int): continue
+            if d[0] in self.vregs: out.add(x.address); continue
+            for y in I[k + 1:k + 12]:
+                r, w = self.F.rw(y)
+                if d[0] in r and any(q in self.vregs for q in w if isinstance(q, int)): out.add(x.address); break
+                if d[0] in w or y.mnemonic.startswith("b") or y.mnemonic in UNCOND_END: break
+        return out
+
+    def keep_sslot(self, k):
+        if (k[1], k[2]) not in self.sslot: return False
+        # an escaped pointer at / just below the slot may legitimately reach it
+        return not any(k[1] - 8 < p <= k[1] for p in self.esc_exact)
 
     def kill_mem(self, st, lo=None, hi=None, escaped=False):
         for k in [k for k in st if isinstance(k, tuple) and k[0] == "m"]:
             if escaped:
-                if self.esc is not None and k[1] + k[2] > self.esc: del st[k]
+                if self.esc is not None and k[1] + k[2] > self.esc and not (SSLOT and self.keep_sslot(k)): del st[k]
             elif lo is None or (k[1] < hi and lo < k[1] + k[2]): del st[k]
 
     def setreg(self, st, r, v, w):
@@ -309,6 +371,11 @@ class Flow:
                             v = self.rd(st, rn, None, allow_s=True)
                             if isinstance(v, tuple): self.note_escape(v)
                             elif v is not None: st[("m", off, sz)] = v & ((1 << (8 * sz)) - 1)
+                            elif VMEM and sz in (4, 8) and (off, sz) in self.sslot:
+                                vs = self.rdv(st, rn, None)
+                                if vs is not None and 1 < len(vs) <= VCAP:
+                                    mk = (1 << (8 * sz)) - 1
+                                    st[("m", off, sz)] = ("V", frozenset(e & mk for e in vs), 8 * sz)
                         off += sz
                 else:
                     for o in regs:
@@ -318,6 +385,7 @@ class Flow:
                     else: self.kill_mem(st, escaped=True)
             else:
                 off = addr[1] if isinstance(addr, tuple) and addr[0] == "S" else None
+                if off is not None and x.address in self.sslot_ins and len(regs) == 1: self.sslot.add((off, sizes[0]))
                 for o, sz in zip(regs, sizes):
                     rn = md.reg_name(o.reg); rwn = regw(rn)
                     if rwn is None: continue
@@ -326,9 +394,11 @@ class Flow:
                         v = st.get(("m", off, sz))
                         if v is None:
                             for k, vv in st.items():
-                                if isinstance(k, tuple) and k[0] == "m" and k[1] == off and k[2] > sz:
+                                if isinstance(k, tuple) and k[0] == "m" and k[1] == off and k[2] > sz and isinstance(vv, int):
                                     v = vv & ((1 << (8 * sz)) - 1); break
-                        if v is not None and m in ("ldrsw", "ldursw", "ldpsw", "ldrsb", "ldursb", "ldrsh", "ldursh"):
+                        if isinstance(v, tuple):
+                            if not (v[0] == "V" and m in ("ldr", "ldur") and v[2] == 8 * sz): v = None
+                        elif v is not None and m in ("ldrsw", "ldursw", "ldpsw", "ldrsb", "ldursb", "ldrsh", "ldursh"):
                             v = sext(v, 8 * sz)
                         off += sz
                     self.setreg(st, rwn[0], v, rwn[1])
@@ -502,6 +572,20 @@ class Flow:
                     if isinstance(v, tuple) and v[0] == "V": return True
             return False
         try:
+            if BITSET and m in ("and", "ands") and len(ops) == 3 and ops[2].type == ARM64_OP_IMM and ops[1].type == ARM64_OP_REG \
+                    and not anyset(ops[1]) and self.rd(st, md.reg_name(ops[1].reg), w) is None:
+                # unknown value masked to a few bits: small value set (data bit -> state `eor w8, w8, w9`)
+                mk = ops[2].imm & mm
+                if 0 < bin(mk).count("1") <= 4:
+                    bits = [1 << b for b in range(w) if mk >> b & 1]
+                    vs = set()
+                    for q in range(1 << len(bits)): vs.add(sum(bt for i_, bt in enumerate(bits) if q >> i_ & 1))
+                    return ("V", frozenset(vs))
+            if BITSET and m in ("ubfx",) and len(ops) == 4 and ops[3].imm <= 4 and self.rd(st, md.reg_name(ops[1].reg), w) is None and not anyset(ops[1]):
+                return ("V", frozenset(range(1 << ops[3].imm)))
+            if BITSET and m == "lsr" and len(ops) == 3 and ops[2].type == ARM64_OP_IMM and ops[2].imm >= w - 4 and ops[2].imm < w \
+                    and self.rd(st, md.reg_name(ops[1].reg), w) is None and not anyset(ops[1]):
+                return ("V", frozenset(range(1 << (w - ops[2].imm))))
             if m == "mov" and len(ops) == 2 and ops[1].type == ARM64_OP_REG and anyset(ops[1]):
                 a = sv(ops[1]); return None if a is None else ("V", a)
             if m in ("add", "sub", "eor", "orr", "and") and len(ops) == 3 and anyset(ops[1], ops[2]):
@@ -593,52 +677,76 @@ class Flow:
         except Exception:
             return None
 
+    def _nb(self, ln):
+        self.nb_why = ln
+        return None
+
     def _decode_br(self, i, IN):
         md = self.md; I = self.I
         s, e = self.blocks[i]
         x = I[e - 1]
-        if x.mnemonic != "br": return None
+        if x.mnemonic != "br": return self._nb(600)
         tr = regw(md.reg_name(x.operands[0].reg))
-        if tr is None: return None
+        if tr is None: return self._nb(602)
         st = dict(IN); hist = []
         for k in range(s, e - 1):
             hist.append(dict(st)); self.step(st, I[k])
         def lastw(reg, before):
             for k in range(before - 1, s - 1, -1):
                 if reg in self.F.rw(I[k])[1]: return k
-            return None
+            return self._nb(609)
         ka = lastw(tr[0], e - 1)
-        if ka is None: return None
+        if ka is None: return self._nb(611)
         ad = I[ka]
-        if ad.mnemonic != "add" or len(ad.operands) != 3 or ad.operands[2].type != ARM64_OP_REG: return None
+        if ad.mnemonic != "add" or len(ad.operands) != 3 or ad.operands[2].type != ARM64_OP_REG: return self._nb(613)
         A = self.rd(hist[ka - s], md.reg_name(ad.operands[1].reg), 64)
-        if not isinstance(A, int): return None
+        if not isinstance(A, int): return self._nb(615)
         eo = ad.operands[2]; sh = 0; sx = False
         if eo.ext:
             if eo.ext == ARM64_EXT_SXTW: sx = True
-            elif eo.ext != ARM64_EXT_UXTW: return None
+            elif eo.ext != ARM64_EXT_UXTW: return self._nb(619)
             sh = eo.shift.value if eo.shift.type else 0
         elif eo.shift.type:
-            if eo.shift.type != ARM64_SFT_LSL: return None
+            if eo.shift.type != ARM64_SFT_LSL: return self._nb(622)
             sh = eo.shift.value
         er = regw(md.reg_name(eo.reg))
         kl = lastw(er[0], ka)
-        if kl is None: return None
+        if kl is None: return self._nb(626)
         ld = I[kl]
         esz = {"ldrb": 1, "ldrh": 2, "ldrsw": 4, "ldr": 4}.get(ld.mnemonic)
-        if esz is None or len(ld.operands) != 2 or ld.operands[1].type != ARM64_OP_MEM or ld.writeback: return None
-        if ld.mnemonic == "ldr" and md.reg_name(ld.operands[0].reg)[0] != "w": return None
+        if esz is None or len(ld.operands) != 2 or ld.operands[1].type != ARM64_OP_MEM or ld.writeback: return self._nb(629)
+        if ld.mnemonic == "ldr" and md.reg_name(ld.operands[0].reg)[0] != "w": return self._nb(630)
         mem = ld.operands[1].mem
-        if not mem.index or mem.disp: return None
+        if not mem.index or mem.disp: return self._nb(632)
         Tab = self.rd(hist[kl - s], md.reg_name(mem.base), 64)
-        if not isinstance(Tab, int): return None
+        if not isinstance(Tab, int): return self._nb(634)
         mo = ld.operands[1]
         scale = mo.shift.value if mo.shift.type == ARM64_SFT_LSL else 0
-        if (1 << scale) != esz and not (scale == 0 and esz == 1): return None
-        if mo.ext and mo.ext != ARM64_EXT_UXTW: return None
+        if (1 << scale) != esz and not (scale == 0 and esz == 1): return self._nb(637)
+        if mo.ext and mo.ext != ARM64_EXT_UXTW: return self._nb(638)
         ir = regw(md.reg_name(mem.index))[0]
+        if VSPLIT:
+            iv = self.rd(hist[kl - s], md.reg_name(mem.index), 64)
+            if isinstance(iv, int) and iv < 4096:
+                # constant index: exactly one entry
+                raw = self.F.b.read(Tab + iv * esz, esz)
+                v = int.from_bytes(raw, "little")
+                if ld.mnemonic == "ldrsw": v = sext(v, 32)
+                if sx: v = sext(v, 32)
+                t = (A + (v << sh)) & M64
+                return [t] if t in self.byaddr else self._nb(9999)
         N = self._bound(i, ir) if lastw(ir, kl) is None else None
         masked = False
+        if N is None and JTMOV:
+            # index zero-extended by a 32-bit register move (`mov wI, wS`) from a register bounded in the predecessors
+            kd = lastw(ir, kl)
+            if kd is not None:
+                y = I[kd]
+                if y.mnemonic == "mov" and len(y.operands) == 2 and y.operands[1].type == ARM64_OP_REG \
+                        and md.reg_name(y.operands[0].reg).startswith("w") and md.reg_name(y.operands[1].reg).startswith("w"):
+                    sr = regw(md.reg_name(y.operands[1].reg))[0]
+                    if isinstance(sr, int) and lastw(sr, kd) is None:
+                        N = self._bound(i, sr, zext=True)
         if N is None:
             # index masked in this block: and #(2^k-1) / uxtb / ubfx -> N = 2^k (superset of the real table)
             kd = lastw(ir, kl)
@@ -651,7 +759,7 @@ class Flow:
                 elif ym == "ubfx" and y.operands[3].imm <= 12: N = 1 << y.operands[3].imm; masked = True
         out = set()
         if N is not None:
-            if N > 4096: return None
+            if N > 4096: return self._nb(664)
             raw = self.F.b.read(Tab, N * esz)
             for q in range(N):
                 v = int.from_bytes(raw[q * esz:(q + 1) * esz], "little")
@@ -660,7 +768,7 @@ class Flow:
                 t = (A + (v << sh)) & M64
                 if t not in self.byaddr:
                     if masked: continue
-                    return None
+                    return self._nb(673)
                 out.add(t)
             return sorted(out)
         # unbounded table: use the value set of the index register if known
@@ -677,12 +785,12 @@ class Flow:
                 if t in self.byaddr: out.add(t)     # an index that yields a non-instruction cannot be executed
             self.vsetbr = getattr(self, "vsetbr", 0) + 1
             return sorted(out)
-        if not UNBOUNDED_SCAN: return None
+        if not UNBOUNDED_SCAN: return self._nb(690)
         # unbounded table: the index must be a zero-extended 32-bit value; read entries until the first
         # one that is not an instruction of this function (superset of the real table)
         kd = lastw(ir, kl)
         if kd is None or not md.reg_name(I[kd].operands[0].reg).startswith("w") or I[kd].mnemonic.startswith(("ld", "st")):
-            return None
+            return self._nb(695)
         for q in range(4097):
             try: raw = self.F.b.read(Tab + q * esz, esz)
             except KeyError: break
@@ -694,11 +802,102 @@ class Flow:
             if t not in self.byaddr: break
             out.add(t)
         else:
-            return None
+            return self._nb(707)
         self.unbounded = getattr(self, "unbounded", 0) + 1
         return sorted(out)
 
-    def _bound(self, i, ir):
+    def addr_taken(self):
+        """in-function code addresses materialised by adr / adrp+add (other than jump-table bases).
+        Blocks without predecessors that are not address-taken are dead (no landing pads: the samples have
+        no __gcc_except_tab)."""
+        if getattr(self, "_taken", None) is not None: return self._taken
+        I = self.I; md = self.md; out = set()
+        lo, hi = I[0].address, I[-1].address + 4
+        if getattr(self.F.b, "has_lsda", True) is True and not hasattr(self.F.b, "has_lsda"):
+            try: self.F.b.has_lsda = any(sc.name == "__gcc_except_tab" for sc in self.F.b.b.sections)
+            except Exception: self.F.b.has_lsda = True
+        if self.F.b.has_lsda: self._taken = None; return None
+        for k, x in enumerate(I):
+            t = None
+            if x.mnemonic == "adr": t = x.operands[1].imm
+            elif x.mnemonic == "adrp" and k + 1 < len(I) and I[k + 1].mnemonic == "add" and I[k + 1].operands[1].type == ARM64_OP_REG \
+                    and I[k + 1].operands[1].reg == x.operands[0].reg and I[k + 1].operands[2].type == ARM64_OP_IMM:
+                t = x.operands[1].imm + I[k + 1].operands[2].imm
+            if t is None or not (lo <= t < hi): continue
+            r = x.operands[0].reg; jt = False
+            for y in I[k + 1:k + 10]:
+                if y.mnemonic == "br": jt = True; break
+            if not jt: out.add(t)
+        self._taken = out
+        return out
+
+    def vsplit(self, i, IN):
+        """jump-table edge refinement: if one register holds a small value set at the `br` block entry (or at the
+        entry of its single bounds-check predecessor), decode the table per value and send each target only the
+        states of the values that select it"""
+        r = self._vsplit(i, IN, None)
+        if r is None and len(self.preds[i]) == 1:
+            p = self.preds[i][0]
+            kinds = [(kind, x) for j, kind, x in self.succ[p] if j == i]
+            if len(kinds) == 1 and self._curIN[p] is not None:
+                r = self._vsplit(i, self._curIN[p], (p, kinds[0]))
+        return r
+
+    def _vsplit(self, i, IN, pre):
+        R = [r for r, v in IN.items() if isinstance(r, int) and r in self.vregs and isinstance(v, tuple) and v[0] == "V" and len(v[1]) <= 64]
+        if len(R) != 1: return None
+        r = R[0]; w = IN[r][2]
+        s, e = self.blocks[i]
+        groups = {}; gvals = {}
+        for val in IN[r][1]:
+            st0 = dict(IN); st0[r] = val
+            if pre is not None:
+                p, (kind, x) = pre
+                ps, pe = self.blocks[p]
+                for k in range(ps, pe): self.step(st0, self.I[k])
+                st0 = self.edge(st0, kind, x)
+                if st0 is None: continue
+            d = self.decode_br(i, st0)
+            if d is None or len(d) != 1: return None
+            st1 = dict(st0)
+            for k in range(s, e): self.step(st1, self.I[k])
+            k0 = self.byaddr[d[0]]; j = self.bof[k0]
+            if self.blocks[j][0] != k0: return None
+            groups[j] = st1 if j not in groups else self.meet(groups[j], st1)
+            gvals.setdefault(j, []).append(st1)
+        if not groups: return None
+        out = []
+        for j, st1 in groups.items():
+            # keep value sets of the split register family (a plain meet of single values would drop them)
+            st1 = dict(st1)
+            for q in self.vregs:
+                vs = [g.get(q) for g in gvals[j]]
+                if all(isinstance(v, int) for v in vs) and len(set(vs)) > 1 and len(set(vs)) <= VCAP:
+                    st1[q] = ("V", frozenset(vs), 64 if any(v > M32 for v in vs) else 32)
+            out.append((j, st1))
+        self.nvsplit = getattr(self, "nvsplit", 0) + 1
+        return out
+
+    def tailbr(self, i):
+        """`br xN` whose target is loaded from memory (or follows a frame teardown): leaves the function"""
+        md = self.md; I = self.I
+        s, e = self.blocks[i]; x = I[e - 1]
+        tr = regw(md.reg_name(x.operands[0].reg))
+        if tr is None: return False
+        for k in range(e - 2, max(-1, e - 12), -1):
+            y = I[k]; ym = y.mnemonic
+            if ym in ("ldp", "ldr") and y.operands[-1].type == ARM64_OP_IMM and len(y.operands) >= 2 \
+                    and y.operands[-2].type == ARM64_OP_MEM and md.reg_name(y.operands[-2].mem.base) == "sp":
+                return True      # post-index pop from sp: epilogue
+            if ym == "add" and len(y.operands) == 3 and md.reg_name(y.operands[0].reg) == "sp": return True
+            if tr[0] in self.F.rw(y)[1]:
+                if ym.startswith("ld") and y.operands[-1].type == ARM64_OP_MEM and md.reg_name(y.operands[-1].mem.base) not in ("pc",):
+                    return True
+                return False
+            if ym in ("b", "ret", "br") or ym in CALLS: return False
+        return False
+
+    def _bound(self, i, ir, zext=False):
         md = self.md; I = self.I
         N = None
         if not self.preds[i]: return None
@@ -712,7 +911,7 @@ class Flow:
                 y = I[k]
                 if y.mnemonic == "cmp" and y.operands[0].type == ARM64_OP_REG \
                         and regw(md.reg_name(y.operands[0].reg))[0] == ir and y.operands[1].type == ARM64_OP_IMM:
-                    if regw(md.reg_name(y.operands[0].reg))[1] == 32:
+                    if regw(md.reg_name(y.operands[0].reg))[1] == 32 and not zext and not JTMOV:
                         kd = None
                         for q in range(k - 1, ps - 1, -1):
                             if ir in self.F.rw(I[q])[1]: kd = q; break
@@ -731,7 +930,7 @@ class Flow:
         for k, v in a.items():
             if k in b and b[k] == v: out[k] = v
             elif isinstance(v, tuple) and v[0] == "S": self.note_escape(v)
-            elif VSETS and k in self.vregs and k in b:
+            elif VSETS and k in b and (k in self.vregs or (VMEM and isinstance(k, tuple) and k[0] == "m" and (k[1], k[2]) in self.sslot)):
                 sa = v if isinstance(v, int) else (v[1] if v[0] == "V" else None)
                 bv = b[k]
                 sb = bv if isinstance(bv, int) else (bv[1] if isinstance(bv, tuple) and bv[0] == "V" else None)
@@ -747,18 +946,54 @@ class Flow:
         return out
 
     def solve(self):
+        """optimistic jump tables: a `br` whose table cannot be decoded is first assumed to have no successors;
+        only if it still fails is it re-solved as `jumps anywhere` (stops one undecodable table from polluting
+        every other table / dispatcher of the range)"""
+        self.brfail = set(); self.island_exit = set()
+        while True:
+            nf = self._solve1()
+            if not nf or not OPTBR: break
+            self.brfail |= nf
+
+    def _solve1(self):
+        newfail = set()
         nb = len(self.blocks)
         IN = [None] * nb
         IN[0] = {"sp": ("S", 0)}
-        roots = [i for i in range(nb) if i == 0 or (not self.preds[i] and not self.anybr)]
-        self.brsucc = {i: set() for i in self.anybr}
-        # undecodable `br` in a code island that is not reachable from the function entry (e.g. a block-invoke /
-        # tail-calling stub placed after a noreturn call inside the same IDA range) leaves the function
-        self.island_exit = set()
+        taken = self.addr_taken() if DEADROOT else None
+        def ok_root(i):
+            if taken is None: return True
+            x = self.I[self.blocks[i][0]]
+            if x.address in taken: return True
+            # dead only if the block is an orphan shell: nothing but constant moves, then `b` into this function
+            s0, e0 = self.blocks[i]
+            z = self.I[e0 - 1]
+            last = e0 - 1 if z.mnemonic == "b" else e0
+            if z.mnemonic == "b" and not (z.operands[0].type == ARM64_OP_IMM and z.operands[0].imm in self.byaddr): return True
+            if last == e0 and not self.succ[i]: return True
+            for y in self.I[s0:last]:
+                if y.mnemonic == "nop": continue
+                if y.mnemonic not in ("mov", "movk", "movz", "movn") or not y.operands or y.operands[-1].type != ARM64_OP_IMM: return True
+            return False
+        def prologue_root(i):
+            x = self.I[self.blocks[i][0]]; m, o = x.mnemonic, x.op_str
+            return m in ("pacibsp", "paciasp") or (m == "sub" and o.startswith("sp, sp, #")) or (m == "stp" and "[sp, #-" in o and o.endswith("]!"))
+        # a prologue after a terminator is a (possibly externally called) function entry: always a root, even with preds
+        def hidden_entry(i):
+            s0 = self.blocks[i][0]
+            if not (DEADROOT and i > 0 and prologue_root(i) and (self.I[s0 - 1].mnemonic in ("ret", "retab", "retaa", "b", "br") or self.noret(self.I[s0 - 1]))):
+                return False
+            if not self.preds[i]: return True
+            # with predecessors only an unambiguous frame push counts (`sub sp` also allocates inside bodies)
+            x = self.I[s0]
+            return x.mnemonic in ("pacibsp", "paciasp") or (x.mnemonic == "stp" and x.op_str.endswith("]!"))
+        roots = [i for i in range(nb) if i == 0 or hidden_entry(i) or (not self.preds[i] and not self.anybr and ok_root(i))]
+        self.brsucc = {i: (None if i in self.brfail and i not in self.island_exit else set()) for i in self.anybr}
         self.roots = roots
         for r in roots:
-            if r != 0: IN[r] = {"nofr": True}
+            if r != 0: IN[r] = {"sp": ("S", 0)} if hidden_entry(r) else {"nofr": True}
         import heapq
+        self._curIN = IN
         work = sorted(roots); inw = set(work)
         OUT = [None] * nb
         def run():
@@ -774,15 +1009,23 @@ class Flow:
                     if es is None: continue
                     tgts.append((j, es))
                 if i in self.brsucc and i not in self.island_exit:
-                    if self.brsucc[i] is not None:
+                    if self.brsucc[i] is not None and JTMOV and not self.brsucc[i] and self.tailbr(i):
+                        pass   # indirect tail call / jump out of the function: no successors
+                    elif i in newfail: pass
+                    elif self.brsucc[i] is not None:
                         d = self.decode_br(i, IN[i])
-                        if d is None: self.brsucc[i] = None
+                        if d is None:
+                            self.brwhy = getattr(self, 'brwhy', {}); self.brwhy[i] = getattr(self, 'nb_why', None)
+                            if OPTBR: newfail.add(i)
+                            else: self.brsucc[i] = None
                         else:
                             for a in d:
                                 k = self.byaddr[a]
                                 if self.blocks[self.bof[k]][0] != k: self.extra_leaders.add(k)
                                 self.brsucc[i].add(self.bof[k])
-                    tgts += [(j, st) for j in (range(1, nb) if self.brsucc[i] is None else self.brsucc[i])]
+                    sp_ = self.vsplit(i, IN[i]) if (VSPLIT and self.brsucc[i] and i not in newfail and i not in self.island_exit) else None
+                    if sp_ is not None: tgts += sp_
+                    else: tgts += [(j, st) for j in (range(1, nb) if self.brsucc[i] is None else self.brsucc[i])]
                 for j, es in tgts:
                     old = IN[j]
                     new = self.meet(old, es) if old is not None else dict(es)
@@ -804,19 +1047,22 @@ class Flow:
                 bs = self.brsucc.get(i, ())
                 for j in (range(nb) if bs is None else bs):
                     if j not in R: R.add(j); stk.append(j)
-            ext = [i for i in un if i not in R]
+            ext = [i for i in un if i not in R and ok_root(i)]
             if not ext: break
             if ISLAND:
+                # undecodable `br` in a code island not reachable from the entry (stub after a noreturn call
+                # inside the same IDA range) leaves the function  [ported from agents/cff_marriot]
                 isl = set(); stk = [ext[0]]
                 while stk:
                     i = stk.pop()
                     if i in isl or i in R or IN[i] is not None: continue
                     isl.add(i); stk += [j for j, _, _ in self.succ[i]]
                 for i in isl:
-                    if i in self.brsucc and self.decode_br(i, {}) is None: self.island_exit.add(i)
+                    if i in self.brsucc and self.decode_br(i, {}) is None: self.island_exit.add(i); newfail.discard(i)
             IN[ext[0]] = {"nofr": True}; heapq.heappush(work, ext[0]); inw.add(ext[0]); run()
         self.dead = {i for i in range(nb) if IN[i] is None}
         self.IN = IN; self.OUT = OUT
+        return newfail
 
     # ---------------- queries ----------------
     def state_at(self, k):
